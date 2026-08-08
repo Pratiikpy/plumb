@@ -1,0 +1,29 @@
+  scanning blocks 32,753,115..45,108,855 in 6,178 chunks of 2000
+
+  REFUSAL ARCHAEOLOGY — base (chain 84532)
+  --------------------------------------------------------------------
+  head block            45,108,855
+  historical state      served
+  eth_getLogs cap       2000 blocks
+  range                 32,753,115..45,108,855 (12,355,741 blocks)
+  basis                 the earliest deployment among 124 tokens (block 32753115) to head — the full life of every token in scope
+  chunks                6,178  (74 failed)
+  COVERAGE              98.8022%
+
+  compliance actions found: 42583
+       174  AddressFrozen(address,bool,address)
+       236  TokensFrozen(address,uint256)
+       242  TokensUnfrozen(address,uint256)
+         2  RecoverySuccess(address,address,address)
+     21578  Paused(address)
+     20131  Unpaused(address)
+        44  IdentityRemoved(address,address)
+       176  CountryUpdated(address,uint16)
+  42583 hit(s) were on addresses outside our universe and are kept, not dropped
+
+  claim supported: False
+    42583 compliance action(s) found across 98.8022% of the scanned
+    range, and 74 chunk(s) failed. THIS DOES NOT SUPPORT A 'NEVER
+    HAPPENED' CLAIM. A zero here is an absence of scanning, not an
+    absence of events.
+
