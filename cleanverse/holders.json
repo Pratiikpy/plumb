@@ -1,0 +1,2977 @@
+{
+  "chain": "monad",
+  "chain_id": 10143,
+  "rpc": "https://testnet-rpc.monad.xyz",
+  "scanned": {
+    "from_block": 51776919,
+    "to_block": 51896919,
+    "window": 120000
+  },
+  "tokens": [
+    {
+      "chain": "monad",
+      "token": "0xaC0893567D43C3E7e6e35a72803df05416C1f20D",
+      "symbol": "ausdc",
+      "addresses_seen": 0,
+      "funded": [],
+      "credentialed": [],
+      "log_gaps": [
+        {
+          "from": 51776919,
+          "to": 51778168,
+          "why": "HTTPError: HTTP Error 413: Request Entity Too Large"
+        },
+        {
+          "from": 51778169,
+          "to": 51779418,
+          "why": "HTTPError: HTTP Error 413: Request Entity Too Large"
+        },
+        {
+          "from": 51779419,
+          "to": 51780668,
+          "why": "HTTPError: HTTP Error 413: Request Entity Too Large"
+        },
+        {
+          "from": 51780669,
+          "to": 51781918,
+          "why": "HTTPError: HTTP Error 413: Request Entity Too Large"
+        },
+        {
+          "from": 51781919,
+          "to": 51783168,
+          "why": "HTTPError: HTTP Error 413: Request Entity Too Large"
+        },
+        {
+          "from": 51783169,
+          "to": 51784418,
+          "why": "HTTPError: HTTP Error 413: Request Entity Too Large"
+        },
+        {
+          "from": 51784419,
+          "to": 51785668,
+          "why": "HTTPError: HTTP Error 413: Request Entity Too Large"
+        },
+        {
+          "from": 51785669,
+          "to": 51786918,
+          "why": "HTTPError: HTTP Error 413: Request Entity Too Large"
+        },
+        {
+          "from": 51786919,
+          "to": 51788168,
+          "why": "HTTPError: HTTP Error 413: Request Entity Too Large"
+        },
+        {
+          "from": 51788169,
+          "to": 51789418,
+          "why": "HTTPError: HTTP Error 413: Request Entity Too Large"
+        },
+        {
+          "from": 51789419,
+          "to": 51790668,
+          "why": "HTTPError: HTTP Error 413: Request Entity Too Large"
+        },
+        {
+          "from": 51790669,
+          "to": 51791918,
+          "why": "HTTPError: HTTP Error 413: Request Entity Too Large"
+        },
+        {
+          "from": 51791919,
+          "to": 51793168,
+          "why": "HTTPError: HTTP Error 413: Request Entity Too Large"
+        },
+        {
+          "from": 51793169,
+          "to": 51794418,
+          "why": "HTTPError: HTTP Error 413: Request Entity Too Large"
+        },
+        {
+          "from": 51794419,
+          "to": 51795668,
+          "why": "HTTPError: HTTP Error 413: Request Entity Too Large"
+        },
+        {
+          "from": 51795669,
+          "to": 51796918,
+          "why": "HTTPError: HTTP Error 413: Request Entity Too Large"
+        },
+        {
+          "from": 51796919,
+          "to": 51798168,
+          "why": "HTTPError: HTTP Error 413: Request Entity Too Large"
+        },
+        {
+          "from": 51798169,
+          "to": 51799418,
+          "why": "HTTPError: HTTP Error 413: Request Entity Too Large"
+        },
+        {
+          "from": 51799419,
+          "to": 51800668,
+          "why": "HTTPError: HTTP Error 413: Request Entity Too Large"
+        },
+        {
+          "from": 51800669,
+          "to": 51801918,
+          "why": "HTTPError: HTTP Error 413: Request Entity Too Large"
+        },
+        {
+          "from": 51801919,
+          "to": 51803168,
+          "why": "HTTPError: HTTP Error 413: Request Entity Too Large"
+        },
+        {
+          "from": 51803169,
+          "to": 51804418,
+          "why": "HTTPError: HTTP Error 413: Request Entity Too Large"
+        },
+        {
+          "from": 51804419,
+          "to": 51805668,
+          "why": "HTTPError: HTTP Error 413: Request Entity Too Large"
+        },
+        {
+          "from": 51805669,
+          "to": 51806918,
+          "why": "HTTPError: HTTP Error 413: Request Entity Too Large"
+        },
+        {
+          "from": 51806919,
+          "to": 51808168,
+          "why": "HTTPError: HTTP Error 413: Request Entity Too Large"
+        },
+        {
+          "from": 51808169,
+          "to": 51809418,
+          "why": "HTTPError: HTTP Error 413: Request Entity Too Large"
+        },
+        {
+          "from": 51809419,
+          "to": 51810668,
+          "why": "HTTPError: HTTP Error 413: Request Entity Too Large"
+        },
+        {
+          "from": 51810669,
+          "to": 51811918,
+          "why": "HTTPError: HTTP Error 413: Request Entity Too Large"
+        },
+        {
+          "from": 51811919,
+          "to": 51813168,
+          "why": "HTTPError: HTTP Error 413: Request Entity Too Large"
+        },
+        {
+          "from": 51813169,
+          "to": 51814418,
+          "why": "HTTPError: HTTP Error 413: Request Entity Too Large"
+        },
+        {
+          "from": 51814419,
+          "to": 51815668,
+          "why": "HTTPError: HTTP Error 413: Request Entity Too Large"
+        },
+        {
+          "from": 51815669,
+          "to": 51816918,
+          "why": "HTTPError: HTTP Error 413: Request Entity Too Large"
+        },
+        {
+          "from": 51816919,
+          "to": 51818168,
+          "why": "HTTPError: HTTP Error 413: Request Entity Too Large"
+        },
+        {
+          "from": 51818169,
+          "to": 51819418,
+          "why": "HTTPError: HTTP Error 413: Request Entity Too Large"
+        },
+        {
+          "from": 51819419,
+          "to": 51820668,
+          "why": "HTTPError: HTTP Error 413: Request Entity Too Large"
+        },
+        {
+          "from": 51820669,
+          "to": 51821918,
+          "why": "HTTPError: HTTP Error 413: Request Entity Too Large"
+        },
+        {
+          "from": 51821919,
+          "to": 51823168,
+          "why": "HTTPError: HTTP Error 413: Request Entity Too Large"
+        },
+        {
+          "from": 51823169,
+          "to": 51824418,
+          "why": "HTTPError: HTTP Error 413: Request Entity Too Large"
+        },
+        {
+          "from": 51824419,
+          "to": 51825668,
+          "why": "HTTPError: HTTP Error 413: Request Entity Too Large"
+        },
+        {
+          "from": 51825669,
+          "to": 51826918,
+          "why": "HTTPError: HTTP Error 413: Request Entity Too Large"
+        },
+        {
+          "from": 51826919,
+          "to": 51828168,
+          "why": "HTTPError: HTTP Error 413: Request Entity Too Large"
+        },
+        {
+          "from": 51828169,
+          "to": 51829418,
+          "why": "HTTPError: HTTP Error 413: Request Entity Too Large"
+        },
+        {
+          "from": 51829419,
+          "to": 51830668,
+          "why": "HTTPError: HTTP Error 413: Request Entity Too Large"
+        },
+        {
+          "from": 51830669,
+          "to": 51831918,
+          "why": "HTTPError: HTTP Error 413: Request Entity Too Large"
+        },
+        {
+          "from": 51831919,
+          "to": 51833168,
+          "why": "HTTPError: HTTP Error 413: Request Entity Too Large"
+        },
+        {
+          "from": 51833169,
+          "to": 51834418,
+          "why": "HTTPError: HTTP Error 413: Request Entity Too Large"
+        },
+        {
+          "from": 51834419,
+          "to": 51835668,
+          "why": "HTTPError: HTTP Error 413: Request Entity Too Large"
+        },
+        {
+          "from": 51835669,
+          "to": 51836918,
+          "why": "HTTPError: HTTP Error 413: Request Entity Too Large"
+        },
+        {
+          "from": 51836919,
+          "to": 51838168,
+          "why": "HTTPError: HTTP Error 413: Request Entity Too Large"
+        },
+        {
+          "from": 51838169,
+          "to": 51839418,
+          "why": "HTTPError: HTTP Error 413: Request Entity Too Large"
+        },
+        {
+          "from": 51839419,
+          "to": 51840668,
+          "why": "HTTPError: HTTP Error 413: Request Entity Too Large"
+        },
+        {
+          "from": 51840669,
+          "to": 51841918,
+          "why": "HTTPError: HTTP Error 413: Request Entity Too Large"
+        },
+        {
+          "from": 51841919,
+          "to": 51843168,
+          "why": "HTTPError: HTTP Error 413: Request Entity Too Large"
+        },
+        {
+          "from": 51843169,
+          "to": 51844418,
+          "why": "HTTPError: HTTP Error 413: Request Entity Too Large"
+        },
+        {
+          "from": 51844419,
+          "to": 51845668,
+          "why": "HTTPError: HTTP Error 413: Request Entity Too Large"
+        },
+        {
+          "from": 51845669,
+          "to": 51846918,
+          "why": "HTTPError: HTTP Error 413: Request Entity Too Large"
+        },
+        {
+          "from": 51846919,
+          "to": 51848168,
+          "why": "HTTPError: HTTP Error 413: Request Entity Too Large"
+        },
+        {
+          "from": 51848169,
+          "to": 51849418,
+          "why": "HTTPError: HTTP Error 413: Request Entity Too Large"
+        },
+        {
+          "from": 51849419,
+          "to": 51850668,
+          "why": "HTTPError: HTTP Error 413: Request Entity Too Large"
+        },
+        {
+          "from": 51850669,
+          "to": 51851918,
+          "why": "HTTPError: HTTP Error 413: Request Entity Too Large"
+        },
+        {
+          "from": 51851919,
+          "to": 51853168,
+          "why": "HTTPError: HTTP Error 413: Request Entity Too Large"
+        },
+        {
+          "from": 51853169,
+          "to": 51854418,
+          "why": "HTTPError: HTTP Error 413: Request Entity Too Large"
+        },
+        {
+          "from": 51854419,
+          "to": 51855668,
+          "why": "HTTPError: HTTP Error 413: Request Entity Too Large"
+        },
+        {
+          "from": 51855669,
+          "to": 51856918,
+          "why": "HTTPError: HTTP Error 413: Request Entity Too Large"
+        },
+        {
+          "from": 51856919,
+          "to": 51858168,
+          "why": "HTTPError: HTTP Error 413: Request Entity Too Large"
+        },
+        {
+          "from": 51858169,
+          "to": 51859418,
+          "why": "HTTPError: HTTP Error 413: Request Entity Too Large"
+        },
+        {
+          "from": 51859419,
+          "to": 51860668,
+          "why": "HTTPError: HTTP Error 413: Request Entity Too Large"
+        },
+        {
+          "from": 51860669,
+          "to": 51861918,
+          "why": "HTTPError: HTTP Error 413: Request Entity Too Large"
+        },
+        {
+          "from": 51861919,
+          "to": 51863168,
+          "why": "HTTPError: HTTP Error 413: Request Entity Too Large"
+        },
+        {
+          "from": 51863169,
+          "to": 51864418,
+          "why": "HTTPError: HTTP Error 413: Request Entity Too Large"
+        },
+        {
+          "from": 51864419,
+          "to": 51865668,
+          "why": "HTTPError: HTTP Error 413: Request Entity Too Large"
+        },
+        {
+          "from": 51865669,
+          "to": 51866918,
+          "why": "HTTPError: HTTP Error 413: Request Entity Too Large"
+        },
+        {
+          "from": 51866919,
+          "to": 51868168,
+          "why": "HTTPError: HTTP Error 413: Request Entity Too Large"
+        },
+        {
+          "from": 51868169,
+          "to": 51869418,
+          "why": "HTTPError: HTTP Error 413: Request Entity Too Large"
+        },
+        {
+          "from": 51869419,
+          "to": 51870668,
+          "why": "HTTPError: HTTP Error 413: Request Entity Too Large"
+        },
+        {
+          "from": 51870669,
+          "to": 51871918,
+          "why": "HTTPError: HTTP Error 413: Request Entity Too Large"
+        },
+        {
+          "from": 51871919,
+          "to": 51873168,
+          "why": "HTTPError: HTTP Error 413: Request Entity Too Large"
+        },
+        {
+          "from": 51873169,
+          "to": 51874418,
+          "why": "HTTPError: HTTP Error 413: Request Entity Too Large"
+        },
+        {
+          "from": 51874419,
+          "to": 51875668,
+          "why": "HTTPError: HTTP Error 413: Request Entity Too Large"
+        },
+        {
+          "from": 51875669,
+          "to": 51876918,
+          "why": "HTTPError: HTTP Error 413: Request Entity Too Large"
+        },
+        {
+          "from": 51876919,
+          "to": 51878168,
+          "why": "HTTPError: HTTP Error 413: Request Entity Too Large"
+        },
+        {
+          "from": 51878169,
+          "to": 51879418,
+          "why": "HTTPError: HTTP Error 413: Request Entity Too Large"
+        },
+        {
+          "from": 51879419,
+          "to": 51880668,
+          "why": "HTTPError: HTTP Error 413: Request Entity Too Large"
+        },
+        {
+          "from": 51880669,
+          "to": 51881918,
+          "why": "HTTPError: HTTP Error 413: Request Entity Too Large"
+        },
+        {
+          "from": 51881919,
+          "to": 51883168,
+          "why": "HTTPError: HTTP Error 413: Request Entity Too Large"
+        },
+        {
+          "from": 51883169,
+          "to": 51884418,
+          "why": "HTTPError: HTTP Error 413: Request Entity Too Large"
+        },
+        {
+          "from": 51884419,
+          "to": 51885668,
+          "why": "HTTPError: HTTP Error 413: Request Entity Too Large"
+        },
+        {
+          "from": 51885669,
+          "to": 51886918,
+          "why": "HTTPError: HTTP Error 413: Request Entity Too Large"
+        },
+        {
+          "from": 51886919,
+          "to": 51888168,
+          "why": "HTTPError: HTTP Error 413: Request Entity Too Large"
+        },
+        {
+          "from": 51888169,
+          "to": 51889418,
+          "why": "HTTPError: HTTP Error 413: Request Entity Too Large"
+        },
+        {
+          "from": 51889419,
+          "to": 51890668,
+          "why": "HTTPError: HTTP Error 413: Request Entity Too Large"
+        },
+        {
+          "from": 51890669,
+          "to": 51891918,
+          "why": "HTTPError: HTTP Error 413: Request Entity Too Large"
+        },
+        {
+          "from": 51891919,
+          "to": 51893168,
+          "why": "HTTPError: HTTP Error 413: Request Entity Too Large"
+        },
+        {
+          "from": 51893169,
+          "to": 51894418,
+          "why": "HTTPError: HTTP Error 413: Request Entity Too Large"
+        },
+        {
+          "from": 51894419,
+          "to": 51895668,
+          "why": "HTTPError: HTTP Error 413: Request Entity Too Large"
+        },
+        {
+          "from": 51895669,
+          "to": 51896918,
+          "why": "HTTPError: HTTP Error 413: Request Entity Too Large"
+        }
+      ],
+      "observable": false,
+      "why_not_observable": "no Transfer log in the scanned window \u2014 the holder set is a lower bound, not a finding"
+    },
+    {
+      "chain": "monad",
+      "token": "0x6cbA1135f61BA24867Ef125eFcA46fC7f9FDa835",
+      "symbol": "SPT0001",
+      "addresses_seen": 0,
+      "funded": [],
+      "credentialed": [],
+      "log_gaps": [
+        {
+          "from": 51776919,
+          "to": 51778168,
+          "why": "HTTPError: HTTP Error 413: Request Entity Too Large"
+        },
+        {
+          "from": 51778169,
+          "to": 51779418,
+          "why": "HTTPError: HTTP Error 413: Request Entity Too Large"
+        },
+        {
+          "from": 51779419,
+          "to": 51780668,
+          "why": "HTTPError: HTTP Error 413: Request Entity Too Large"
+        },
+        {
+          "from": 51780669,
+          "to": 51781918,
+          "why": "HTTPError: HTTP Error 413: Request Entity Too Large"
+        },
+        {
+          "from": 51781919,
+          "to": 51783168,
+          "why": "HTTPError: HTTP Error 413: Request Entity Too Large"
+        },
+        {
+          "from": 51783169,
+          "to": 51784418,
+          "why": "HTTPError: HTTP Error 413: Request Entity Too Large"
+        },
+        {
+          "from": 51784419,
+          "to": 51785668,
+          "why": "HTTPError: HTTP Error 413: Request Entity Too Large"
+        },
+        {
+          "from": 51785669,
+          "to": 51786918,
+          "why": "HTTPError: HTTP Error 413: Request Entity Too Large"
+        },
+        {
+          "from": 51786919,
+          "to": 51788168,
+          "why": "HTTPError: HTTP Error 413: Request Entity Too Large"
+        },
+        {
+          "from": 51788169,
+          "to": 51789418,
+          "why": "HTTPError: HTTP Error 413: Request Entity Too Large"
+        },
+        {
+          "from": 51789419,
+          "to": 51790668,
+          "why": "HTTPError: HTTP Error 413: Request Entity Too Large"
+        },
+        {
+          "from": 51790669,
+          "to": 51791918,
+          "why": "HTTPError: HTTP Error 413: Request Entity Too Large"
+        },
+        {
+          "from": 51791919,
+          "to": 51793168,
+          "why": "HTTPError: HTTP Error 413: Request Entity Too Large"
+        },
+        {
+          "from": 51793169,
+          "to": 51794418,
+          "why": "HTTPError: HTTP Error 413: Request Entity Too Large"
+        },
+        {
+          "from": 51794419,
+          "to": 51795668,
+          "why": "HTTPError: HTTP Error 413: Request Entity Too Large"
+        },
+        {
+          "from": 51795669,
+          "to": 51796918,
+          "why": "HTTPError: HTTP Error 413: Request Entity Too Large"
+        },
+        {
+          "from": 51796919,
+          "to": 51798168,
+          "why": "HTTPError: HTTP Error 413: Request Entity Too Large"
+        },
+        {
+          "from": 51798169,
+          "to": 51799418,
+          "why": "HTTPError: HTTP Error 413: Request Entity Too Large"
+        },
+        {
+          "from": 51799419,
+          "to": 51800668,
+          "why": "HTTPError: HTTP Error 413: Request Entity Too Large"
+        },
+        {
+          "from": 51800669,
+          "to": 51801918,
+          "why": "HTTPError: HTTP Error 413: Request Entity Too Large"
+        },
+        {
+          "from": 51801919,
+          "to": 51803168,
+          "why": "HTTPError: HTTP Error 413: Request Entity Too Large"
+        },
+        {
+          "from": 51803169,
+          "to": 51804418,
+          "why": "HTTPError: HTTP Error 413: Request Entity Too Large"
+        },
+        {
+          "from": 51804419,
+          "to": 51805668,
+          "why": "HTTPError: HTTP Error 413: Request Entity Too Large"
+        },
+        {
+          "from": 51805669,
+          "to": 51806918,
+          "why": "HTTPError: HTTP Error 413: Request Entity Too Large"
+        },
+        {
+          "from": 51806919,
+          "to": 51808168,
+          "why": "HTTPError: HTTP Error 413: Request Entity Too Large"
+        },
+        {
+          "from": 51808169,
+          "to": 51809418,
+          "why": "HTTPError: HTTP Error 413: Request Entity Too Large"
+        },
+        {
+          "from": 51809419,
+          "to": 51810668,
+          "why": "HTTPError: HTTP Error 413: Request Entity Too Large"
+        },
+        {
+          "from": 51810669,
+          "to": 51811918,
+          "why": "HTTPError: HTTP Error 413: Request Entity Too Large"
+        },
+        {
+          "from": 51811919,
+          "to": 51813168,
+          "why": "HTTPError: HTTP Error 413: Request Entity Too Large"
+        },
+        {
+          "from": 51813169,
+          "to": 51814418,
+          "why": "HTTPError: HTTP Error 413: Request Entity Too Large"
+        },
+        {
+          "from": 51814419,
+          "to": 51815668,
+          "why": "HTTPError: HTTP Error 413: Request Entity Too Large"
+        },
+        {
+          "from": 51815669,
+          "to": 51816918,
+          "why": "HTTPError: HTTP Error 413: Request Entity Too Large"
+        },
+        {
+          "from": 51816919,
+          "to": 51818168,
+          "why": "HTTPError: HTTP Error 413: Request Entity Too Large"
+        },
+        {
+          "from": 51818169,
+          "to": 51819418,
+          "why": "HTTPError: HTTP Error 413: Request Entity Too Large"
+        },
+        {
+          "from": 51819419,
+          "to": 51820668,
+          "why": "HTTPError: HTTP Error 413: Request Entity Too Large"
+        },
+        {
+          "from": 51820669,
+          "to": 51821918,
+          "why": "HTTPError: HTTP Error 413: Request Entity Too Large"
+        },
+        {
+          "from": 51821919,
+          "to": 51823168,
+          "why": "HTTPError: HTTP Error 413: Request Entity Too Large"
+        },
+        {
+          "from": 51823169,
+          "to": 51824418,
+          "why": "HTTPError: HTTP Error 413: Request Entity Too Large"
+        },
+        {
+          "from": 51824419,
+          "to": 51825668,
+          "why": "HTTPError: HTTP Error 413: Request Entity Too Large"
+        },
+        {
+          "from": 51825669,
+          "to": 51826918,
+          "why": "HTTPError: HTTP Error 413: Request Entity Too Large"
+        },
+        {
+          "from": 51826919,
+          "to": 51828168,
+          "why": "HTTPError: HTTP Error 413: Request Entity Too Large"
+        },
+        {
+          "from": 51828169,
+          "to": 51829418,
+          "why": "HTTPError: HTTP Error 413: Request Entity Too Large"
+        },
+        {
+          "from": 51829419,
+          "to": 51830668,
+          "why": "HTTPError: HTTP Error 413: Request Entity Too Large"
+        },
+        {
+          "from": 51830669,
+          "to": 51831918,
+          "why": "HTTPError: HTTP Error 413: Request Entity Too Large"
+        },
+        {
+          "from": 51831919,
+          "to": 51833168,
+          "why": "HTTPError: HTTP Error 413: Request Entity Too Large"
+        },
+        {
+          "from": 51833169,
+          "to": 51834418,
+          "why": "HTTPError: HTTP Error 413: Request Entity Too Large"
+        },
+        {
+          "from": 51834419,
+          "to": 51835668,
+          "why": "HTTPError: HTTP Error 413: Request Entity Too Large"
+        },
+        {
+          "from": 51835669,
+          "to": 51836918,
+          "why": "HTTPError: HTTP Error 413: Request Entity Too Large"
+        },
+        {
+          "from": 51836919,
+          "to": 51838168,
+          "why": "HTTPError: HTTP Error 413: Request Entity Too Large"
+        },
+        {
+          "from": 51838169,
+          "to": 51839418,
+          "why": "HTTPError: HTTP Error 413: Request Entity Too Large"
+        },
+        {
+          "from": 51839419,
+          "to": 51840668,
+          "why": "HTTPError: HTTP Error 413: Request Entity Too Large"
+        },
+        {
+          "from": 51840669,
+          "to": 51841918,
+          "why": "HTTPError: HTTP Error 413: Request Entity Too Large"
+        },
+        {
+          "from": 51841919,
+          "to": 51843168,
+          "why": "HTTPError: HTTP Error 413: Request Entity Too Large"
+        },
+        {
+          "from": 51843169,
+          "to": 51844418,
+          "why": "HTTPError: HTTP Error 413: Request Entity Too Large"
+        },
+        {
+          "from": 51844419,
+          "to": 51845668,
+          "why": "HTTPError: HTTP Error 413: Request Entity Too Large"
+        },
+        {
+          "from": 51845669,
+          "to": 51846918,
+          "why": "HTTPError: HTTP Error 413: Request Entity Too Large"
+        },
+        {
+          "from": 51846919,
+          "to": 51848168,
+          "why": "HTTPError: HTTP Error 413: Request Entity Too Large"
+        },
+        {
+          "from": 51848169,
+          "to": 51849418,
+          "why": "HTTPError: HTTP Error 413: Request Entity Too Large"
+        },
+        {
+          "from": 51849419,
+          "to": 51850668,
+          "why": "HTTPError: HTTP Error 413: Request Entity Too Large"
+        },
+        {
+          "from": 51850669,
+          "to": 51851918,
+          "why": "HTTPError: HTTP Error 413: Request Entity Too Large"
+        },
+        {
+          "from": 51851919,
+          "to": 51853168,
+          "why": "HTTPError: HTTP Error 413: Request Entity Too Large"
+        },
+        {
+          "from": 51853169,
+          "to": 51854418,
+          "why": "HTTPError: HTTP Error 413: Request Entity Too Large"
+        },
+        {
+          "from": 51854419,
+          "to": 51855668,
+          "why": "HTTPError: HTTP Error 413: Request Entity Too Large"
+        },
+        {
+          "from": 51855669,
+          "to": 51856918,
+          "why": "HTTPError: HTTP Error 413: Request Entity Too Large"
+        },
+        {
+          "from": 51856919,
+          "to": 51858168,
+          "why": "HTTPError: HTTP Error 413: Request Entity Too Large"
+        },
+        {
+          "from": 51858169,
+          "to": 51859418,
+          "why": "HTTPError: HTTP Error 413: Request Entity Too Large"
+        },
+        {
+          "from": 51859419,
+          "to": 51860668,
+          "why": "HTTPError: HTTP Error 413: Request Entity Too Large"
+        },
+        {
+          "from": 51860669,
+          "to": 51861918,
+          "why": "HTTPError: HTTP Error 413: Request Entity Too Large"
+        },
+        {
+          "from": 51861919,
+          "to": 51863168,
+          "why": "HTTPError: HTTP Error 413: Request Entity Too Large"
+        },
+        {
+          "from": 51863169,
+          "to": 51864418,
+          "why": "HTTPError: HTTP Error 413: Request Entity Too Large"
+        },
+        {
+          "from": 51864419,
+          "to": 51865668,
+          "why": "HTTPError: HTTP Error 413: Request Entity Too Large"
+        },
+        {
+          "from": 51865669,
+          "to": 51866918,
+          "why": "HTTPError: HTTP Error 413: Request Entity Too Large"
+        },
+        {
+          "from": 51866919,
+          "to": 51868168,
+          "why": "HTTPError: HTTP Error 413: Request Entity Too Large"
+        },
+        {
+          "from": 51868169,
+          "to": 51869418,
+          "why": "HTTPError: HTTP Error 413: Request Entity Too Large"
+        },
+        {
+          "from": 51869419,
+          "to": 51870668,
+          "why": "HTTPError: HTTP Error 413: Request Entity Too Large"
+        },
+        {
+          "from": 51870669,
+          "to": 51871918,
+          "why": "HTTPError: HTTP Error 413: Request Entity Too Large"
+        },
+        {
+          "from": 51871919,
+          "to": 51873168,
+          "why": "HTTPError: HTTP Error 413: Request Entity Too Large"
+        },
+        {
+          "from": 51873169,
+          "to": 51874418,
+          "why": "HTTPError: HTTP Error 413: Request Entity Too Large"
+        },
+        {
+          "from": 51874419,
+          "to": 51875668,
+          "why": "HTTPError: HTTP Error 413: Request Entity Too Large"
+        },
+        {
+          "from": 51875669,
+          "to": 51876918,
+          "why": "HTTPError: HTTP Error 413: Request Entity Too Large"
+        },
+        {
+          "from": 51876919,
+          "to": 51878168,
+          "why": "HTTPError: HTTP Error 413: Request Entity Too Large"
+        },
+        {
+          "from": 51878169,
+          "to": 51879418,
+          "why": "HTTPError: HTTP Error 413: Request Entity Too Large"
+        },
+        {
+          "from": 51879419,
+          "to": 51880668,
+          "why": "HTTPError: HTTP Error 413: Request Entity Too Large"
+        },
+        {
+          "from": 51880669,
+          "to": 51881918,
+          "why": "HTTPError: HTTP Error 413: Request Entity Too Large"
+        },
+        {
+          "from": 51881919,
+          "to": 51883168,
+          "why": "HTTPError: HTTP Error 413: Request Entity Too Large"
+        },
+        {
+          "from": 51883169,
+          "to": 51884418,
+          "why": "HTTPError: HTTP Error 413: Request Entity Too Large"
+        },
+        {
+          "from": 51884419,
+          "to": 51885668,
+          "why": "HTTPError: HTTP Error 413: Request Entity Too Large"
+        },
+        {
+          "from": 51885669,
+          "to": 51886918,
+          "why": "HTTPError: HTTP Error 413: Request Entity Too Large"
+        },
+        {
+          "from": 51886919,
+          "to": 51888168,
+          "why": "HTTPError: HTTP Error 413: Request Entity Too Large"
+        },
+        {
+          "from": 51888169,
+          "to": 51889418,
+          "why": "HTTPError: HTTP Error 413: Request Entity Too Large"
+        },
+        {
+          "from": 51889419,
+          "to": 51890668,
+          "why": "HTTPError: HTTP Error 413: Request Entity Too Large"
+        },
+        {
+          "from": 51890669,
+          "to": 51891918,
+          "why": "HTTPError: HTTP Error 413: Request Entity Too Large"
+        },
+        {
+          "from": 51891919,
+          "to": 51893168,
+          "why": "HTTPError: HTTP Error 413: Request Entity Too Large"
+        },
+        {
+          "from": 51893169,
+          "to": 51894418,
+          "why": "HTTPError: HTTP Error 413: Request Entity Too Large"
+        },
+        {
+          "from": 51894419,
+          "to": 51895668,
+          "why": "HTTPError: HTTP Error 413: Request Entity Too Large"
+        },
+        {
+          "from": 51895669,
+          "to": 51896918,
+          "why": "HTTPError: HTTP Error 413: Request Entity Too Large"
+        }
+      ],
+      "observable": false,
+      "why_not_observable": "no Transfer log in the scanned window \u2014 the holder set is a lower bound, not a finding"
+    },
+    {
+      "chain": "monad",
+      "token": "0x9E699BDaF6cEDeB7ca2417574a9F64CDeA4f3D1a",
+      "symbol": "mXAUt0",
+      "addresses_seen": 0,
+      "funded": [],
+      "credentialed": [],
+      "log_gaps": [
+        {
+          "from": 51776919,
+          "to": 51778168,
+          "why": "HTTPError: HTTP Error 413: Request Entity Too Large"
+        },
+        {
+          "from": 51778169,
+          "to": 51779418,
+          "why": "HTTPError: HTTP Error 413: Request Entity Too Large"
+        },
+        {
+          "from": 51779419,
+          "to": 51780668,
+          "why": "HTTPError: HTTP Error 413: Request Entity Too Large"
+        },
+        {
+          "from": 51780669,
+          "to": 51781918,
+          "why": "HTTPError: HTTP Error 413: Request Entity Too Large"
+        },
+        {
+          "from": 51781919,
+          "to": 51783168,
+          "why": "HTTPError: HTTP Error 413: Request Entity Too Large"
+        },
+        {
+          "from": 51783169,
+          "to": 51784418,
+          "why": "HTTPError: HTTP Error 413: Request Entity Too Large"
+        },
+        {
+          "from": 51784419,
+          "to": 51785668,
+          "why": "HTTPError: HTTP Error 413: Request Entity Too Large"
+        },
+        {
+          "from": 51785669,
+          "to": 51786918,
+          "why": "HTTPError: HTTP Error 413: Request Entity Too Large"
+        },
+        {
+          "from": 51786919,
+          "to": 51788168,
+          "why": "HTTPError: HTTP Error 413: Request Entity Too Large"
+        },
+        {
+          "from": 51788169,
+          "to": 51789418,
+          "why": "HTTPError: HTTP Error 413: Request Entity Too Large"
+        },
+        {
+          "from": 51789419,
+          "to": 51790668,
+          "why": "HTTPError: HTTP Error 413: Request Entity Too Large"
+        },
+        {
+          "from": 51790669,
+          "to": 51791918,
+          "why": "HTTPError: HTTP Error 413: Request Entity Too Large"
+        },
+        {
+          "from": 51791919,
+          "to": 51793168,
+          "why": "HTTPError: HTTP Error 413: Request Entity Too Large"
+        },
+        {
+          "from": 51793169,
+          "to": 51794418,
+          "why": "HTTPError: HTTP Error 413: Request Entity Too Large"
+        },
+        {
+          "from": 51794419,
+          "to": 51795668,
+          "why": "HTTPError: HTTP Error 413: Request Entity Too Large"
+        },
+        {
+          "from": 51795669,
+          "to": 51796918,
+          "why": "HTTPError: HTTP Error 413: Request Entity Too Large"
+        },
+        {
+          "from": 51796919,
+          "to": 51798168,
+          "why": "HTTPError: HTTP Error 413: Request Entity Too Large"
+        },
+        {
+          "from": 51798169,
+          "to": 51799418,
+          "why": "HTTPError: HTTP Error 413: Request Entity Too Large"
+        },
+        {
+          "from": 51799419,
+          "to": 51800668,
+          "why": "HTTPError: HTTP Error 413: Request Entity Too Large"
+        },
+        {
+          "from": 51800669,
+          "to": 51801918,
+          "why": "HTTPError: HTTP Error 413: Request Entity Too Large"
+        },
+        {
+          "from": 51801919,
+          "to": 51803168,
+          "why": "HTTPError: HTTP Error 413: Request Entity Too Large"
+        },
+        {
+          "from": 51803169,
+          "to": 51804418,
+          "why": "HTTPError: HTTP Error 413: Request Entity Too Large"
+        },
+        {
+          "from": 51804419,
+          "to": 51805668,
+          "why": "HTTPError: HTTP Error 413: Request Entity Too Large"
+        },
+        {
+          "from": 51805669,
+          "to": 51806918,
+          "why": "HTTPError: HTTP Error 413: Request Entity Too Large"
+        },
+        {
+          "from": 51806919,
+          "to": 51808168,
+          "why": "HTTPError: HTTP Error 413: Request Entity Too Large"
+        },
+        {
+          "from": 51808169,
+          "to": 51809418,
+          "why": "HTTPError: HTTP Error 413: Request Entity Too Large"
+        },
+        {
+          "from": 51809419,
+          "to": 51810668,
+          "why": "HTTPError: HTTP Error 413: Request Entity Too Large"
+        },
+        {
+          "from": 51810669,
+          "to": 51811918,
+          "why": "HTTPError: HTTP Error 413: Request Entity Too Large"
+        },
+        {
+          "from": 51811919,
+          "to": 51813168,
+          "why": "HTTPError: HTTP Error 413: Request Entity Too Large"
+        },
+        {
+          "from": 51813169,
+          "to": 51814418,
+          "why": "HTTPError: HTTP Error 413: Request Entity Too Large"
+        },
+        {
+          "from": 51814419,
+          "to": 51815668,
+          "why": "HTTPError: HTTP Error 413: Request Entity Too Large"
+        },
+        {
+          "from": 51815669,
+          "to": 51816918,
+          "why": "HTTPError: HTTP Error 413: Request Entity Too Large"
+        },
+        {
+          "from": 51816919,
+          "to": 51818168,
+          "why": "HTTPError: HTTP Error 413: Request Entity Too Large"
+        },
+        {
+          "from": 51818169,
+          "to": 51819418,
+          "why": "HTTPError: HTTP Error 413: Request Entity Too Large"
+        },
+        {
+          "from": 51819419,
+          "to": 51820668,
+          "why": "HTTPError: HTTP Error 413: Request Entity Too Large"
+        },
+        {
+          "from": 51820669,
+          "to": 51821918,
+          "why": "HTTPError: HTTP Error 413: Request Entity Too Large"
+        },
+        {
+          "from": 51821919,
+          "to": 51823168,
+          "why": "HTTPError: HTTP Error 413: Request Entity Too Large"
+        },
+        {
+          "from": 51823169,
+          "to": 51824418,
+          "why": "HTTPError: HTTP Error 413: Request Entity Too Large"
+        },
+        {
+          "from": 51824419,
+          "to": 51825668,
+          "why": "HTTPError: HTTP Error 413: Request Entity Too Large"
+        },
+        {
+          "from": 51825669,
+          "to": 51826918,
+          "why": "HTTPError: HTTP Error 413: Request Entity Too Large"
+        },
+        {
+          "from": 51826919,
+          "to": 51828168,
+          "why": "HTTPError: HTTP Error 413: Request Entity Too Large"
+        },
+        {
+          "from": 51828169,
+          "to": 51829418,
+          "why": "HTTPError: HTTP Error 413: Request Entity Too Large"
+        },
+        {
+          "from": 51829419,
+          "to": 51830668,
+          "why": "HTTPError: HTTP Error 413: Request Entity Too Large"
+        },
+        {
+          "from": 51830669,
+          "to": 51831918,
+          "why": "HTTPError: HTTP Error 413: Request Entity Too Large"
+        },
+        {
+          "from": 51831919,
+          "to": 51833168,
+          "why": "HTTPError: HTTP Error 413: Request Entity Too Large"
+        },
+        {
+          "from": 51833169,
+          "to": 51834418,
+          "why": "HTTPError: HTTP Error 413: Request Entity Too Large"
+        },
+        {
+          "from": 51834419,
+          "to": 51835668,
+          "why": "HTTPError: HTTP Error 413: Request Entity Too Large"
+        },
+        {
+          "from": 51835669,
+          "to": 51836918,
+          "why": "HTTPError: HTTP Error 413: Request Entity Too Large"
+        },
+        {
+          "from": 51836919,
+          "to": 51838168,
+          "why": "HTTPError: HTTP Error 413: Request Entity Too Large"
+        },
+        {
+          "from": 51838169,
+          "to": 51839418,
+          "why": "HTTPError: HTTP Error 413: Request Entity Too Large"
+        },
+        {
+          "from": 51839419,
+          "to": 51840668,
+          "why": "HTTPError: HTTP Error 413: Request Entity Too Large"
+        },
+        {
+          "from": 51840669,
+          "to": 51841918,
+          "why": "HTTPError: HTTP Error 413: Request Entity Too Large"
+        },
+        {
+          "from": 51841919,
+          "to": 51843168,
+          "why": "HTTPError: HTTP Error 413: Request Entity Too Large"
+        },
+        {
+          "from": 51843169,
+          "to": 51844418,
+          "why": "HTTPError: HTTP Error 413: Request Entity Too Large"
+        },
+        {
+          "from": 51844419,
+          "to": 51845668,
+          "why": "HTTPError: HTTP Error 413: Request Entity Too Large"
+        },
+        {
+          "from": 51845669,
+          "to": 51846918,
+          "why": "HTTPError: HTTP Error 413: Request Entity Too Large"
+        },
+        {
+          "from": 51846919,
+          "to": 51848168,
+          "why": "HTTPError: HTTP Error 413: Request Entity Too Large"
+        },
+        {
+          "from": 51848169,
+          "to": 51849418,
+          "why": "HTTPError: HTTP Error 413: Request Entity Too Large"
+        },
+        {
+          "from": 51849419,
+          "to": 51850668,
+          "why": "HTTPError: HTTP Error 413: Request Entity Too Large"
+        },
+        {
+          "from": 51850669,
+          "to": 51851918,
+          "why": "HTTPError: HTTP Error 413: Request Entity Too Large"
+        },
+        {
+          "from": 51851919,
+          "to": 51853168,
+          "why": "HTTPError: HTTP Error 413: Request Entity Too Large"
+        },
+        {
+          "from": 51853169,
+          "to": 51854418,
+          "why": "HTTPError: HTTP Error 413: Request Entity Too Large"
+        },
+        {
+          "from": 51854419,
+          "to": 51855668,
+          "why": "HTTPError: HTTP Error 413: Request Entity Too Large"
+        },
+        {
+          "from": 51855669,
+          "to": 51856918,
+          "why": "HTTPError: HTTP Error 413: Request Entity Too Large"
+        },
+        {
+          "from": 51856919,
+          "to": 51858168,
+          "why": "HTTPError: HTTP Error 413: Request Entity Too Large"
+        },
+        {
+          "from": 51858169,
+          "to": 51859418,
+          "why": "HTTPError: HTTP Error 413: Request Entity Too Large"
+        },
+        {
+          "from": 51859419,
+          "to": 51860668,
+          "why": "HTTPError: HTTP Error 413: Request Entity Too Large"
+        },
+        {
+          "from": 51860669,
+          "to": 51861918,
+          "why": "HTTPError: HTTP Error 413: Request Entity Too Large"
+        },
+        {
+          "from": 51861919,
+          "to": 51863168,
+          "why": "HTTPError: HTTP Error 413: Request Entity Too Large"
+        },
+        {
+          "from": 51863169,
+          "to": 51864418,
+          "why": "HTTPError: HTTP Error 413: Request Entity Too Large"
+        },
+        {
+          "from": 51864419,
+          "to": 51865668,
+          "why": "HTTPError: HTTP Error 413: Request Entity Too Large"
+        },
+        {
+          "from": 51865669,
+          "to": 51866918,
+          "why": "HTTPError: HTTP Error 413: Request Entity Too Large"
+        },
+        {
+          "from": 51866919,
+          "to": 51868168,
+          "why": "HTTPError: HTTP Error 413: Request Entity Too Large"
+        },
+        {
+          "from": 51868169,
+          "to": 51869418,
+          "why": "HTTPError: HTTP Error 413: Request Entity Too Large"
+        },
+        {
+          "from": 51869419,
+          "to": 51870668,
+          "why": "HTTPError: HTTP Error 413: Request Entity Too Large"
+        },
+        {
+          "from": 51870669,
+          "to": 51871918,
+          "why": "HTTPError: HTTP Error 413: Request Entity Too Large"
+        },
+        {
+          "from": 51871919,
+          "to": 51873168,
+          "why": "HTTPError: HTTP Error 413: Request Entity Too Large"
+        },
+        {
+          "from": 51873169,
+          "to": 51874418,
+          "why": "HTTPError: HTTP Error 413: Request Entity Too Large"
+        },
+        {
+          "from": 51874419,
+          "to": 51875668,
+          "why": "HTTPError: HTTP Error 413: Request Entity Too Large"
+        },
+        {
+          "from": 51875669,
+          "to": 51876918,
+          "why": "HTTPError: HTTP Error 413: Request Entity Too Large"
+        },
+        {
+          "from": 51876919,
+          "to": 51878168,
+          "why": "HTTPError: HTTP Error 413: Request Entity Too Large"
+        },
+        {
+          "from": 51878169,
+          "to": 51879418,
+          "why": "HTTPError: HTTP Error 413: Request Entity Too Large"
+        },
+        {
+          "from": 51879419,
+          "to": 51880668,
+          "why": "HTTPError: HTTP Error 413: Request Entity Too Large"
+        },
+        {
+          "from": 51880669,
+          "to": 51881918,
+          "why": "HTTPError: HTTP Error 413: Request Entity Too Large"
+        },
+        {
+          "from": 51881919,
+          "to": 51883168,
+          "why": "HTTPError: HTTP Error 413: Request Entity Too Large"
+        },
+        {
+          "from": 51883169,
+          "to": 51884418,
+          "why": "HTTPError: HTTP Error 413: Request Entity Too Large"
+        },
+        {
+          "from": 51884419,
+          "to": 51885668,
+          "why": "HTTPError: HTTP Error 413: Request Entity Too Large"
+        },
+        {
+          "from": 51885669,
+          "to": 51886918,
+          "why": "HTTPError: HTTP Error 413: Request Entity Too Large"
+        },
+        {
+          "from": 51886919,
+          "to": 51888168,
+          "why": "HTTPError: HTTP Error 413: Request Entity Too Large"
+        },
+        {
+          "from": 51888169,
+          "to": 51889418,
+          "why": "HTTPError: HTTP Error 413: Request Entity Too Large"
+        },
+        {
+          "from": 51889419,
+          "to": 51890668,
+          "why": "HTTPError: HTTP Error 413: Request Entity Too Large"
+        },
+        {
+          "from": 51890669,
+          "to": 51891918,
+          "why": "HTTPError: HTTP Error 413: Request Entity Too Large"
+        },
+        {
+          "from": 51891919,
+          "to": 51893168,
+          "why": "HTTPError: HTTP Error 413: Request Entity Too Large"
+        },
+        {
+          "from": 51893169,
+          "to": 51894418,
+          "why": "HTTPError: HTTP Error 413: Request Entity Too Large"
+        },
+        {
+          "from": 51894419,
+          "to": 51895668,
+          "why": "HTTPError: HTTP Error 413: Request Entity Too Large"
+        },
+        {
+          "from": 51895669,
+          "to": 51896918,
+          "why": "HTTPError: HTTP Error 413: Request Entity Too Large"
+        }
+      ],
+      "observable": false,
+      "why_not_observable": "no Transfer log in the scanned window \u2014 the holder set is a lower bound, not a finding"
+    },
+    {
+      "chain": "monad",
+      "token": "0x267c086E387a0fC9835A6A372F27795fF3aF5b83",
+      "symbol": "mCETES",
+      "addresses_seen": 0,
+      "funded": [],
+      "credentialed": [],
+      "log_gaps": [
+        {
+          "from": 51776919,
+          "to": 51778168,
+          "why": "HTTPError: HTTP Error 413: Request Entity Too Large"
+        },
+        {
+          "from": 51778169,
+          "to": 51779418,
+          "why": "HTTPError: HTTP Error 413: Request Entity Too Large"
+        },
+        {
+          "from": 51779419,
+          "to": 51780668,
+          "why": "HTTPError: HTTP Error 413: Request Entity Too Large"
+        },
+        {
+          "from": 51780669,
+          "to": 51781918,
+          "why": "HTTPError: HTTP Error 413: Request Entity Too Large"
+        },
+        {
+          "from": 51781919,
+          "to": 51783168,
+          "why": "HTTPError: HTTP Error 413: Request Entity Too Large"
+        },
+        {
+          "from": 51783169,
+          "to": 51784418,
+          "why": "HTTPError: HTTP Error 413: Request Entity Too Large"
+        },
+        {
+          "from": 51784419,
+          "to": 51785668,
+          "why": "HTTPError: HTTP Error 413: Request Entity Too Large"
+        },
+        {
+          "from": 51785669,
+          "to": 51786918,
+          "why": "HTTPError: HTTP Error 413: Request Entity Too Large"
+        },
+        {
+          "from": 51786919,
+          "to": 51788168,
+          "why": "HTTPError: HTTP Error 413: Request Entity Too Large"
+        },
+        {
+          "from": 51788169,
+          "to": 51789418,
+          "why": "HTTPError: HTTP Error 413: Request Entity Too Large"
+        },
+        {
+          "from": 51789419,
+          "to": 51790668,
+          "why": "HTTPError: HTTP Error 413: Request Entity Too Large"
+        },
+        {
+          "from": 51790669,
+          "to": 51791918,
+          "why": "HTTPError: HTTP Error 413: Request Entity Too Large"
+        },
+        {
+          "from": 51791919,
+          "to": 51793168,
+          "why": "HTTPError: HTTP Error 413: Request Entity Too Large"
+        },
+        {
+          "from": 51793169,
+          "to": 51794418,
+          "why": "HTTPError: HTTP Error 413: Request Entity Too Large"
+        },
+        {
+          "from": 51794419,
+          "to": 51795668,
+          "why": "HTTPError: HTTP Error 413: Request Entity Too Large"
+        },
+        {
+          "from": 51795669,
+          "to": 51796918,
+          "why": "HTTPError: HTTP Error 413: Request Entity Too Large"
+        },
+        {
+          "from": 51796919,
+          "to": 51798168,
+          "why": "HTTPError: HTTP Error 413: Request Entity Too Large"
+        },
+        {
+          "from": 51798169,
+          "to": 51799418,
+          "why": "HTTPError: HTTP Error 413: Request Entity Too Large"
+        },
+        {
+          "from": 51799419,
+          "to": 51800668,
+          "why": "HTTPError: HTTP Error 413: Request Entity Too Large"
+        },
+        {
+          "from": 51800669,
+          "to": 51801918,
+          "why": "HTTPError: HTTP Error 413: Request Entity Too Large"
+        },
+        {
+          "from": 51801919,
+          "to": 51803168,
+          "why": "HTTPError: HTTP Error 413: Request Entity Too Large"
+        },
+        {
+          "from": 51803169,
+          "to": 51804418,
+          "why": "HTTPError: HTTP Error 413: Request Entity Too Large"
+        },
+        {
+          "from": 51804419,
+          "to": 51805668,
+          "why": "HTTPError: HTTP Error 413: Request Entity Too Large"
+        },
+        {
+          "from": 51805669,
+          "to": 51806918,
+          "why": "HTTPError: HTTP Error 413: Request Entity Too Large"
+        },
+        {
+          "from": 51806919,
+          "to": 51808168,
+          "why": "HTTPError: HTTP Error 413: Request Entity Too Large"
+        },
+        {
+          "from": 51808169,
+          "to": 51809418,
+          "why": "HTTPError: HTTP Error 413: Request Entity Too Large"
+        },
+        {
+          "from": 51809419,
+          "to": 51810668,
+          "why": "HTTPError: HTTP Error 413: Request Entity Too Large"
+        },
+        {
+          "from": 51810669,
+          "to": 51811918,
+          "why": "HTTPError: HTTP Error 413: Request Entity Too Large"
+        },
+        {
+          "from": 51811919,
+          "to": 51813168,
+          "why": "HTTPError: HTTP Error 413: Request Entity Too Large"
+        },
+        {
+          "from": 51813169,
+          "to": 51814418,
+          "why": "HTTPError: HTTP Error 413: Request Entity Too Large"
+        },
+        {
+          "from": 51814419,
+          "to": 51815668,
+          "why": "HTTPError: HTTP Error 413: Request Entity Too Large"
+        },
+        {
+          "from": 51815669,
+          "to": 51816918,
+          "why": "HTTPError: HTTP Error 413: Request Entity Too Large"
+        },
+        {
+          "from": 51816919,
+          "to": 51818168,
+          "why": "HTTPError: HTTP Error 413: Request Entity Too Large"
+        },
+        {
+          "from": 51818169,
+          "to": 51819418,
+          "why": "HTTPError: HTTP Error 413: Request Entity Too Large"
+        },
+        {
+          "from": 51819419,
+          "to": 51820668,
+          "why": "HTTPError: HTTP Error 413: Request Entity Too Large"
+        },
+        {
+          "from": 51820669,
+          "to": 51821918,
+          "why": "HTTPError: HTTP Error 413: Request Entity Too Large"
+        },
+        {
+          "from": 51821919,
+          "to": 51823168,
+          "why": "HTTPError: HTTP Error 413: Request Entity Too Large"
+        },
+        {
+          "from": 51823169,
+          "to": 51824418,
+          "why": "HTTPError: HTTP Error 413: Request Entity Too Large"
+        },
+        {
+          "from": 51824419,
+          "to": 51825668,
+          "why": "HTTPError: HTTP Error 413: Request Entity Too Large"
+        },
+        {
+          "from": 51825669,
+          "to": 51826918,
+          "why": "HTTPError: HTTP Error 413: Request Entity Too Large"
+        },
+        {
+          "from": 51826919,
+          "to": 51828168,
+          "why": "HTTPError: HTTP Error 413: Request Entity Too Large"
+        },
+        {
+          "from": 51828169,
+          "to": 51829418,
+          "why": "HTTPError: HTTP Error 413: Request Entity Too Large"
+        },
+        {
+          "from": 51829419,
+          "to": 51830668,
+          "why": "HTTPError: HTTP Error 413: Request Entity Too Large"
+        },
+        {
+          "from": 51830669,
+          "to": 51831918,
+          "why": "HTTPError: HTTP Error 413: Request Entity Too Large"
+        },
+        {
+          "from": 51831919,
+          "to": 51833168,
+          "why": "HTTPError: HTTP Error 413: Request Entity Too Large"
+        },
+        {
+          "from": 51833169,
+          "to": 51834418,
+          "why": "HTTPError: HTTP Error 413: Request Entity Too Large"
+        },
+        {
+          "from": 51834419,
+          "to": 51835668,
+          "why": "HTTPError: HTTP Error 413: Request Entity Too Large"
+        },
+        {
+          "from": 51835669,
+          "to": 51836918,
+          "why": "HTTPError: HTTP Error 413: Request Entity Too Large"
+        },
+        {
+          "from": 51836919,
+          "to": 51838168,
+          "why": "HTTPError: HTTP Error 413: Request Entity Too Large"
+        },
+        {
+          "from": 51838169,
+          "to": 51839418,
+          "why": "HTTPError: HTTP Error 413: Request Entity Too Large"
+        },
+        {
+          "from": 51839419,
+          "to": 51840668,
+          "why": "HTTPError: HTTP Error 413: Request Entity Too Large"
+        },
+        {
+          "from": 51840669,
+          "to": 51841918,
+          "why": "HTTPError: HTTP Error 413: Request Entity Too Large"
+        },
+        {
+          "from": 51841919,
+          "to": 51843168,
+          "why": "HTTPError: HTTP Error 413: Request Entity Too Large"
+        },
+        {
+          "from": 51843169,
+          "to": 51844418,
+          "why": "HTTPError: HTTP Error 413: Request Entity Too Large"
+        },
+        {
+          "from": 51844419,
+          "to": 51845668,
+          "why": "HTTPError: HTTP Error 413: Request Entity Too Large"
+        },
+        {
+          "from": 51845669,
+          "to": 51846918,
+          "why": "HTTPError: HTTP Error 413: Request Entity Too Large"
+        },
+        {
+          "from": 51846919,
+          "to": 51848168,
+          "why": "HTTPError: HTTP Error 413: Request Entity Too Large"
+        },
+        {
+          "from": 51848169,
+          "to": 51849418,
+          "why": "HTTPError: HTTP Error 413: Request Entity Too Large"
+        },
+        {
+          "from": 51849419,
+          "to": 51850668,
+          "why": "HTTPError: HTTP Error 413: Request Entity Too Large"
+        },
+        {
+          "from": 51850669,
+          "to": 51851918,
+          "why": "HTTPError: HTTP Error 413: Request Entity Too Large"
+        },
+        {
+          "from": 51851919,
+          "to": 51853168,
+          "why": "HTTPError: HTTP Error 413: Request Entity Too Large"
+        },
+        {
+          "from": 51853169,
+          "to": 51854418,
+          "why": "HTTPError: HTTP Error 413: Request Entity Too Large"
+        },
+        {
+          "from": 51854419,
+          "to": 51855668,
+          "why": "HTTPError: HTTP Error 413: Request Entity Too Large"
+        },
+        {
+          "from": 51855669,
+          "to": 51856918,
+          "why": "HTTPError: HTTP Error 413: Request Entity Too Large"
+        },
+        {
+          "from": 51856919,
+          "to": 51858168,
+          "why": "HTTPError: HTTP Error 413: Request Entity Too Large"
+        },
+        {
+          "from": 51858169,
+          "to": 51859418,
+          "why": "HTTPError: HTTP Error 413: Request Entity Too Large"
+        },
+        {
+          "from": 51859419,
+          "to": 51860668,
+          "why": "HTTPError: HTTP Error 413: Request Entity Too Large"
+        },
+        {
+          "from": 51860669,
+          "to": 51861918,
+          "why": "HTTPError: HTTP Error 413: Request Entity Too Large"
+        },
+        {
+          "from": 51861919,
+          "to": 51863168,
+          "why": "HTTPError: HTTP Error 413: Request Entity Too Large"
+        },
+        {
+          "from": 51863169,
+          "to": 51864418,
+          "why": "HTTPError: HTTP Error 413: Request Entity Too Large"
+        },
+        {
+          "from": 51864419,
+          "to": 51865668,
+          "why": "HTTPError: HTTP Error 413: Request Entity Too Large"
+        },
+        {
+          "from": 51865669,
+          "to": 51866918,
+          "why": "HTTPError: HTTP Error 413: Request Entity Too Large"
+        },
+        {
+          "from": 51866919,
+          "to": 51868168,
+          "why": "HTTPError: HTTP Error 413: Request Entity Too Large"
+        },
+        {
+          "from": 51868169,
+          "to": 51869418,
+          "why": "HTTPError: HTTP Error 413: Request Entity Too Large"
+        },
+        {
+          "from": 51869419,
+          "to": 51870668,
+          "why": "HTTPError: HTTP Error 413: Request Entity Too Large"
+        },
+        {
+          "from": 51870669,
+          "to": 51871918,
+          "why": "HTTPError: HTTP Error 413: Request Entity Too Large"
+        },
+        {
+          "from": 51871919,
+          "to": 51873168,
+          "why": "HTTPError: HTTP Error 413: Request Entity Too Large"
+        },
+        {
+          "from": 51873169,
+          "to": 51874418,
+          "why": "HTTPError: HTTP Error 413: Request Entity Too Large"
+        },
+        {
+          "from": 51874419,
+          "to": 51875668,
+          "why": "HTTPError: HTTP Error 413: Request Entity Too Large"
+        },
+        {
+          "from": 51875669,
+          "to": 51876918,
+          "why": "HTTPError: HTTP Error 413: Request Entity Too Large"
+        },
+        {
+          "from": 51876919,
+          "to": 51878168,
+          "why": "HTTPError: HTTP Error 413: Request Entity Too Large"
+        },
+        {
+          "from": 51878169,
+          "to": 51879418,
+          "why": "HTTPError: HTTP Error 413: Request Entity Too Large"
+        },
+        {
+          "from": 51879419,
+          "to": 51880668,
+          "why": "HTTPError: HTTP Error 413: Request Entity Too Large"
+        },
+        {
+          "from": 51880669,
+          "to": 51881918,
+          "why": "HTTPError: HTTP Error 413: Request Entity Too Large"
+        },
+        {
+          "from": 51881919,
+          "to": 51883168,
+          "why": "HTTPError: HTTP Error 413: Request Entity Too Large"
+        },
+        {
+          "from": 51883169,
+          "to": 51884418,
+          "why": "HTTPError: HTTP Error 413: Request Entity Too Large"
+        },
+        {
+          "from": 51884419,
+          "to": 51885668,
+          "why": "HTTPError: HTTP Error 413: Request Entity Too Large"
+        },
+        {
+          "from": 51885669,
+          "to": 51886918,
+          "why": "HTTPError: HTTP Error 413: Request Entity Too Large"
+        },
+        {
+          "from": 51886919,
+          "to": 51888168,
+          "why": "HTTPError: HTTP Error 413: Request Entity Too Large"
+        },
+        {
+          "from": 51888169,
+          "to": 51889418,
+          "why": "HTTPError: HTTP Error 413: Request Entity Too Large"
+        },
+        {
+          "from": 51889419,
+          "to": 51890668,
+          "why": "HTTPError: HTTP Error 413: Request Entity Too Large"
+        },
+        {
+          "from": 51890669,
+          "to": 51891918,
+          "why": "HTTPError: HTTP Error 413: Request Entity Too Large"
+        },
+        {
+          "from": 51891919,
+          "to": 51893168,
+          "why": "HTTPError: HTTP Error 413: Request Entity Too Large"
+        },
+        {
+          "from": 51893169,
+          "to": 51894418,
+          "why": "HTTPError: HTTP Error 413: Request Entity Too Large"
+        },
+        {
+          "from": 51894419,
+          "to": 51895668,
+          "why": "HTTPError: HTTP Error 413: Request Entity Too Large"
+        },
+        {
+          "from": 51895669,
+          "to": 51896918,
+          "why": "HTTPError: HTTP Error 413: Request Entity Too Large"
+        }
+      ],
+      "observable": false,
+      "why_not_observable": "no Transfer log in the scanned window \u2014 the holder set is a lower bound, not a finding"
+    },
+    {
+      "chain": "monad",
+      "token": "0xf20B0fb563a94d095dBc8d1Ed084DAC3f3253A92",
+      "symbol": "mSYRUP",
+      "addresses_seen": 0,
+      "funded": [],
+      "credentialed": [],
+      "log_gaps": [
+        {
+          "from": 51776919,
+          "to": 51778168,
+          "why": "HTTPError: HTTP Error 413: Request Entity Too Large"
+        },
+        {
+          "from": 51778169,
+          "to": 51779418,
+          "why": "HTTPError: HTTP Error 413: Request Entity Too Large"
+        },
+        {
+          "from": 51779419,
+          "to": 51780668,
+          "why": "HTTPError: HTTP Error 413: Request Entity Too Large"
+        },
+        {
+          "from": 51780669,
+          "to": 51781918,
+          "why": "HTTPError: HTTP Error 413: Request Entity Too Large"
+        },
+        {
+          "from": 51781919,
+          "to": 51783168,
+          "why": "HTTPError: HTTP Error 413: Request Entity Too Large"
+        },
+        {
+          "from": 51783169,
+          "to": 51784418,
+          "why": "HTTPError: HTTP Error 413: Request Entity Too Large"
+        },
+        {
+          "from": 51784419,
+          "to": 51785668,
+          "why": "HTTPError: HTTP Error 413: Request Entity Too Large"
+        },
+        {
+          "from": 51785669,
+          "to": 51786918,
+          "why": "HTTPError: HTTP Error 413: Request Entity Too Large"
+        },
+        {
+          "from": 51786919,
+          "to": 51788168,
+          "why": "HTTPError: HTTP Error 413: Request Entity Too Large"
+        },
+        {
+          "from": 51788169,
+          "to": 51789418,
+          "why": "HTTPError: HTTP Error 413: Request Entity Too Large"
+        },
+        {
+          "from": 51789419,
+          "to": 51790668,
+          "why": "HTTPError: HTTP Error 413: Request Entity Too Large"
+        },
+        {
+          "from": 51790669,
+          "to": 51791918,
+          "why": "HTTPError: HTTP Error 413: Request Entity Too Large"
+        },
+        {
+          "from": 51791919,
+          "to": 51793168,
+          "why": "HTTPError: HTTP Error 413: Request Entity Too Large"
+        },
+        {
+          "from": 51793169,
+          "to": 51794418,
+          "why": "HTTPError: HTTP Error 413: Request Entity Too Large"
+        },
+        {
+          "from": 51794419,
+          "to": 51795668,
+          "why": "HTTPError: HTTP Error 413: Request Entity Too Large"
+        },
+        {
+          "from": 51795669,
+          "to": 51796918,
+          "why": "HTTPError: HTTP Error 413: Request Entity Too Large"
+        },
+        {
+          "from": 51796919,
+          "to": 51798168,
+          "why": "HTTPError: HTTP Error 413: Request Entity Too Large"
+        },
+        {
+          "from": 51798169,
+          "to": 51799418,
+          "why": "HTTPError: HTTP Error 413: Request Entity Too Large"
+        },
+        {
+          "from": 51799419,
+          "to": 51800668,
+          "why": "HTTPError: HTTP Error 413: Request Entity Too Large"
+        },
+        {
+          "from": 51800669,
+          "to": 51801918,
+          "why": "HTTPError: HTTP Error 413: Request Entity Too Large"
+        },
+        {
+          "from": 51801919,
+          "to": 51803168,
+          "why": "HTTPError: HTTP Error 413: Request Entity Too Large"
+        },
+        {
+          "from": 51803169,
+          "to": 51804418,
+          "why": "HTTPError: HTTP Error 413: Request Entity Too Large"
+        },
+        {
+          "from": 51804419,
+          "to": 51805668,
+          "why": "HTTPError: HTTP Error 413: Request Entity Too Large"
+        },
+        {
+          "from": 51805669,
+          "to": 51806918,
+          "why": "HTTPError: HTTP Error 413: Request Entity Too Large"
+        },
+        {
+          "from": 51806919,
+          "to": 51808168,
+          "why": "HTTPError: HTTP Error 413: Request Entity Too Large"
+        },
+        {
+          "from": 51808169,
+          "to": 51809418,
+          "why": "HTTPError: HTTP Error 413: Request Entity Too Large"
+        },
+        {
+          "from": 51809419,
+          "to": 51810668,
+          "why": "HTTPError: HTTP Error 413: Request Entity Too Large"
+        },
+        {
+          "from": 51810669,
+          "to": 51811918,
+          "why": "HTTPError: HTTP Error 413: Request Entity Too Large"
+        },
+        {
+          "from": 51811919,
+          "to": 51813168,
+          "why": "HTTPError: HTTP Error 413: Request Entity Too Large"
+        },
+        {
+          "from": 51813169,
+          "to": 51814418,
+          "why": "HTTPError: HTTP Error 413: Request Entity Too Large"
+        },
+        {
+          "from": 51814419,
+          "to": 51815668,
+          "why": "HTTPError: HTTP Error 413: Request Entity Too Large"
+        },
+        {
+          "from": 51815669,
+          "to": 51816918,
+          "why": "HTTPError: HTTP Error 413: Request Entity Too Large"
+        },
+        {
+          "from": 51816919,
+          "to": 51818168,
+          "why": "HTTPError: HTTP Error 413: Request Entity Too Large"
+        },
+        {
+          "from": 51818169,
+          "to": 51819418,
+          "why": "HTTPError: HTTP Error 413: Request Entity Too Large"
+        },
+        {
+          "from": 51819419,
+          "to": 51820668,
+          "why": "HTTPError: HTTP Error 413: Request Entity Too Large"
+        },
+        {
+          "from": 51820669,
+          "to": 51821918,
+          "why": "HTTPError: HTTP Error 413: Request Entity Too Large"
+        },
+        {
+          "from": 51821919,
+          "to": 51823168,
+          "why": "HTTPError: HTTP Error 413: Request Entity Too Large"
+        },
+        {
+          "from": 51823169,
+          "to": 51824418,
+          "why": "HTTPError: HTTP Error 413: Request Entity Too Large"
+        },
+        {
+          "from": 51824419,
+          "to": 51825668,
+          "why": "HTTPError: HTTP Error 413: Request Entity Too Large"
+        },
+        {
+          "from": 51825669,
+          "to": 51826918,
+          "why": "HTTPError: HTTP Error 413: Request Entity Too Large"
+        },
+        {
+          "from": 51826919,
+          "to": 51828168,
+          "why": "HTTPError: HTTP Error 413: Request Entity Too Large"
+        },
+        {
+          "from": 51828169,
+          "to": 51829418,
+          "why": "HTTPError: HTTP Error 413: Request Entity Too Large"
+        },
+        {
+          "from": 51829419,
+          "to": 51830668,
+          "why": "HTTPError: HTTP Error 413: Request Entity Too Large"
+        },
+        {
+          "from": 51830669,
+          "to": 51831918,
+          "why": "HTTPError: HTTP Error 413: Request Entity Too Large"
+        },
+        {
+          "from": 51831919,
+          "to": 51833168,
+          "why": "HTTPError: HTTP Error 413: Request Entity Too Large"
+        },
+        {
+          "from": 51833169,
+          "to": 51834418,
+          "why": "HTTPError: HTTP Error 413: Request Entity Too Large"
+        },
+        {
+          "from": 51834419,
+          "to": 51835668,
+          "why": "HTTPError: HTTP Error 413: Request Entity Too Large"
+        },
+        {
+          "from": 51835669,
+          "to": 51836918,
+          "why": "HTTPError: HTTP Error 413: Request Entity Too Large"
+        },
+        {
+          "from": 51836919,
+          "to": 51838168,
+          "why": "HTTPError: HTTP Error 413: Request Entity Too Large"
+        },
+        {
+          "from": 51838169,
+          "to": 51839418,
+          "why": "HTTPError: HTTP Error 413: Request Entity Too Large"
+        },
+        {
+          "from": 51839419,
+          "to": 51840668,
+          "why": "HTTPError: HTTP Error 413: Request Entity Too Large"
+        },
+        {
+          "from": 51840669,
+          "to": 51841918,
+          "why": "HTTPError: HTTP Error 413: Request Entity Too Large"
+        },
+        {
+          "from": 51841919,
+          "to": 51843168,
+          "why": "HTTPError: HTTP Error 413: Request Entity Too Large"
+        },
+        {
+          "from": 51843169,
+          "to": 51844418,
+          "why": "HTTPError: HTTP Error 413: Request Entity Too Large"
+        },
+        {
+          "from": 51844419,
+          "to": 51845668,
+          "why": "HTTPError: HTTP Error 413: Request Entity Too Large"
+        },
+        {
+          "from": 51845669,
+          "to": 51846918,
+          "why": "HTTPError: HTTP Error 413: Request Entity Too Large"
+        },
+        {
+          "from": 51846919,
+          "to": 51848168,
+          "why": "HTTPError: HTTP Error 413: Request Entity Too Large"
+        },
+        {
+          "from": 51848169,
+          "to": 51849418,
+          "why": "HTTPError: HTTP Error 413: Request Entity Too Large"
+        },
+        {
+          "from": 51849419,
+          "to": 51850668,
+          "why": "HTTPError: HTTP Error 413: Request Entity Too Large"
+        },
+        {
+          "from": 51850669,
+          "to": 51851918,
+          "why": "HTTPError: HTTP Error 413: Request Entity Too Large"
+        },
+        {
+          "from": 51851919,
+          "to": 51853168,
+          "why": "HTTPError: HTTP Error 413: Request Entity Too Large"
+        },
+        {
+          "from": 51853169,
+          "to": 51854418,
+          "why": "HTTPError: HTTP Error 413: Request Entity Too Large"
+        },
+        {
+          "from": 51854419,
+          "to": 51855668,
+          "why": "HTTPError: HTTP Error 413: Request Entity Too Large"
+        },
+        {
+          "from": 51855669,
+          "to": 51856918,
+          "why": "HTTPError: HTTP Error 413: Request Entity Too Large"
+        },
+        {
+          "from": 51856919,
+          "to": 51858168,
+          "why": "HTTPError: HTTP Error 413: Request Entity Too Large"
+        },
+        {
+          "from": 51858169,
+          "to": 51859418,
+          "why": "HTTPError: HTTP Error 413: Request Entity Too Large"
+        },
+        {
+          "from": 51859419,
+          "to": 51860668,
+          "why": "HTTPError: HTTP Error 413: Request Entity Too Large"
+        },
+        {
+          "from": 51860669,
+          "to": 51861918,
+          "why": "HTTPError: HTTP Error 413: Request Entity Too Large"
+        },
+        {
+          "from": 51861919,
+          "to": 51863168,
+          "why": "HTTPError: HTTP Error 413: Request Entity Too Large"
+        },
+        {
+          "from": 51863169,
+          "to": 51864418,
+          "why": "HTTPError: HTTP Error 413: Request Entity Too Large"
+        },
+        {
+          "from": 51864419,
+          "to": 51865668,
+          "why": "HTTPError: HTTP Error 413: Request Entity Too Large"
+        },
+        {
+          "from": 51865669,
+          "to": 51866918,
+          "why": "HTTPError: HTTP Error 413: Request Entity Too Large"
+        },
+        {
+          "from": 51866919,
+          "to": 51868168,
+          "why": "HTTPError: HTTP Error 413: Request Entity Too Large"
+        },
+        {
+          "from": 51868169,
+          "to": 51869418,
+          "why": "HTTPError: HTTP Error 413: Request Entity Too Large"
+        },
+        {
+          "from": 51869419,
+          "to": 51870668,
+          "why": "HTTPError: HTTP Error 413: Request Entity Too Large"
+        },
+        {
+          "from": 51870669,
+          "to": 51871918,
+          "why": "HTTPError: HTTP Error 413: Request Entity Too Large"
+        },
+        {
+          "from": 51871919,
+          "to": 51873168,
+          "why": "HTTPError: HTTP Error 413: Request Entity Too Large"
+        },
+        {
+          "from": 51873169,
+          "to": 51874418,
+          "why": "HTTPError: HTTP Error 413: Request Entity Too Large"
+        },
+        {
+          "from": 51874419,
+          "to": 51875668,
+          "why": "HTTPError: HTTP Error 413: Request Entity Too Large"
+        },
+        {
+          "from": 51875669,
+          "to": 51876918,
+          "why": "HTTPError: HTTP Error 413: Request Entity Too Large"
+        },
+        {
+          "from": 51876919,
+          "to": 51878168,
+          "why": "HTTPError: HTTP Error 413: Request Entity Too Large"
+        },
+        {
+          "from": 51878169,
+          "to": 51879418,
+          "why": "HTTPError: HTTP Error 413: Request Entity Too Large"
+        },
+        {
+          "from": 51879419,
+          "to": 51880668,
+          "why": "HTTPError: HTTP Error 413: Request Entity Too Large"
+        },
+        {
+          "from": 51880669,
+          "to": 51881918,
+          "why": "HTTPError: HTTP Error 413: Request Entity Too Large"
+        },
+        {
+          "from": 51881919,
+          "to": 51883168,
+          "why": "HTTPError: HTTP Error 413: Request Entity Too Large"
+        },
+        {
+          "from": 51883169,
+          "to": 51884418,
+          "why": "HTTPError: HTTP Error 413: Request Entity Too Large"
+        },
+        {
+          "from": 51884419,
+          "to": 51885668,
+          "why": "HTTPError: HTTP Error 413: Request Entity Too Large"
+        },
+        {
+          "from": 51885669,
+          "to": 51886918,
+          "why": "HTTPError: HTTP Error 413: Request Entity Too Large"
+        },
+        {
+          "from": 51886919,
+          "to": 51888168,
+          "why": "HTTPError: HTTP Error 413: Request Entity Too Large"
+        },
+        {
+          "from": 51888169,
+          "to": 51889418,
+          "why": "HTTPError: HTTP Error 413: Request Entity Too Large"
+        },
+        {
+          "from": 51889419,
+          "to": 51890668,
+          "why": "HTTPError: HTTP Error 413: Request Entity Too Large"
+        },
+        {
+          "from": 51890669,
+          "to": 51891918,
+          "why": "HTTPError: HTTP Error 413: Request Entity Too Large"
+        },
+        {
+          "from": 51891919,
+          "to": 51893168,
+          "why": "HTTPError: HTTP Error 413: Request Entity Too Large"
+        },
+        {
+          "from": 51893169,
+          "to": 51894418,
+          "why": "HTTPError: HTTP Error 413: Request Entity Too Large"
+        },
+        {
+          "from": 51894419,
+          "to": 51895668,
+          "why": "HTTPError: HTTP Error 413: Request Entity Too Large"
+        },
+        {
+          "from": 51895669,
+          "to": 51896918,
+          "why": "HTTPError: HTTP Error 413: Request Entity Too Large"
+        }
+      ],
+      "observable": false,
+      "why_not_observable": "no Transfer log in the scanned window \u2014 the holder set is a lower bound, not a finding"
+    },
+    {
+      "chain": "monad",
+      "token": "0x1021E5FfAC9a9e6E01D34Eef9198Fe68D597c998",
+      "symbol": "mEURW",
+      "addresses_seen": 0,
+      "funded": [],
+      "credentialed": [],
+      "log_gaps": [
+        {
+          "from": 51776919,
+          "to": 51778168,
+          "why": "HTTPError: HTTP Error 413: Request Entity Too Large"
+        },
+        {
+          "from": 51778169,
+          "to": 51779418,
+          "why": "HTTPError: HTTP Error 413: Request Entity Too Large"
+        },
+        {
+          "from": 51779419,
+          "to": 51780668,
+          "why": "HTTPError: HTTP Error 413: Request Entity Too Large"
+        },
+        {
+          "from": 51780669,
+          "to": 51781918,
+          "why": "HTTPError: HTTP Error 413: Request Entity Too Large"
+        },
+        {
+          "from": 51781919,
+          "to": 51783168,
+          "why": "HTTPError: HTTP Error 413: Request Entity Too Large"
+        },
+        {
+          "from": 51783169,
+          "to": 51784418,
+          "why": "HTTPError: HTTP Error 413: Request Entity Too Large"
+        },
+        {
+          "from": 51784419,
+          "to": 51785668,
+          "why": "HTTPError: HTTP Error 413: Request Entity Too Large"
+        },
+        {
+          "from": 51785669,
+          "to": 51786918,
+          "why": "HTTPError: HTTP Error 413: Request Entity Too Large"
+        },
+        {
+          "from": 51786919,
+          "to": 51788168,
+          "why": "HTTPError: HTTP Error 413: Request Entity Too Large"
+        },
+        {
+          "from": 51788169,
+          "to": 51789418,
+          "why": "HTTPError: HTTP Error 413: Request Entity Too Large"
+        },
+        {
+          "from": 51789419,
+          "to": 51790668,
+          "why": "HTTPError: HTTP Error 413: Request Entity Too Large"
+        },
+        {
+          "from": 51790669,
+          "to": 51791918,
+          "why": "HTTPError: HTTP Error 413: Request Entity Too Large"
+        },
+        {
+          "from": 51791919,
+          "to": 51793168,
+          "why": "HTTPError: HTTP Error 413: Request Entity Too Large"
+        },
+        {
+          "from": 51793169,
+          "to": 51794418,
+          "why": "HTTPError: HTTP Error 413: Request Entity Too Large"
+        },
+        {
+          "from": 51794419,
+          "to": 51795668,
+          "why": "HTTPError: HTTP Error 413: Request Entity Too Large"
+        },
+        {
+          "from": 51795669,
+          "to": 51796918,
+          "why": "HTTPError: HTTP Error 413: Request Entity Too Large"
+        },
+        {
+          "from": 51796919,
+          "to": 51798168,
+          "why": "HTTPError: HTTP Error 413: Request Entity Too Large"
+        },
+        {
+          "from": 51798169,
+          "to": 51799418,
+          "why": "HTTPError: HTTP Error 413: Request Entity Too Large"
+        },
+        {
+          "from": 51799419,
+          "to": 51800668,
+          "why": "HTTPError: HTTP Error 413: Request Entity Too Large"
+        },
+        {
+          "from": 51800669,
+          "to": 51801918,
+          "why": "HTTPError: HTTP Error 413: Request Entity Too Large"
+        },
+        {
+          "from": 51801919,
+          "to": 51803168,
+          "why": "HTTPError: HTTP Error 413: Request Entity Too Large"
+        },
+        {
+          "from": 51803169,
+          "to": 51804418,
+          "why": "HTTPError: HTTP Error 413: Request Entity Too Large"
+        },
+        {
+          "from": 51804419,
+          "to": 51805668,
+          "why": "HTTPError: HTTP Error 413: Request Entity Too Large"
+        },
+        {
+          "from": 51805669,
+          "to": 51806918,
+          "why": "HTTPError: HTTP Error 413: Request Entity Too Large"
+        },
+        {
+          "from": 51806919,
+          "to": 51808168,
+          "why": "HTTPError: HTTP Error 413: Request Entity Too Large"
+        },
+        {
+          "from": 51808169,
+          "to": 51809418,
+          "why": "HTTPError: HTTP Error 413: Request Entity Too Large"
+        },
+        {
+          "from": 51809419,
+          "to": 51810668,
+          "why": "HTTPError: HTTP Error 413: Request Entity Too Large"
+        },
+        {
+          "from": 51810669,
+          "to": 51811918,
+          "why": "HTTPError: HTTP Error 413: Request Entity Too Large"
+        },
+        {
+          "from": 51811919,
+          "to": 51813168,
+          "why": "HTTPError: HTTP Error 413: Request Entity Too Large"
+        },
+        {
+          "from": 51813169,
+          "to": 51814418,
+          "why": "HTTPError: HTTP Error 413: Request Entity Too Large"
+        },
+        {
+          "from": 51814419,
+          "to": 51815668,
+          "why": "HTTPError: HTTP Error 413: Request Entity Too Large"
+        },
+        {
+          "from": 51815669,
+          "to": 51816918,
+          "why": "HTTPError: HTTP Error 413: Request Entity Too Large"
+        },
+        {
+          "from": 51816919,
+          "to": 51818168,
+          "why": "HTTPError: HTTP Error 413: Request Entity Too Large"
+        },
+        {
+          "from": 51818169,
+          "to": 51819418,
+          "why": "HTTPError: HTTP Error 413: Request Entity Too Large"
+        },
+        {
+          "from": 51819419,
+          "to": 51820668,
+          "why": "HTTPError: HTTP Error 413: Request Entity Too Large"
+        },
+        {
+          "from": 51820669,
+          "to": 51821918,
+          "why": "HTTPError: HTTP Error 413: Request Entity Too Large"
+        },
+        {
+          "from": 51821919,
+          "to": 51823168,
+          "why": "HTTPError: HTTP Error 413: Request Entity Too Large"
+        },
+        {
+          "from": 51823169,
+          "to": 51824418,
+          "why": "HTTPError: HTTP Error 413: Request Entity Too Large"
+        },
+        {
+          "from": 51824419,
+          "to": 51825668,
+          "why": "HTTPError: HTTP Error 413: Request Entity Too Large"
+        },
+        {
+          "from": 51825669,
+          "to": 51826918,
+          "why": "HTTPError: HTTP Error 413: Request Entity Too Large"
+        },
+        {
+          "from": 51826919,
+          "to": 51828168,
+          "why": "HTTPError: HTTP Error 413: Request Entity Too Large"
+        },
+        {
+          "from": 51828169,
+          "to": 51829418,
+          "why": "HTTPError: HTTP Error 413: Request Entity Too Large"
+        },
+        {
+          "from": 51829419,
+          "to": 51830668,
+          "why": "HTTPError: HTTP Error 413: Request Entity Too Large"
+        },
+        {
+          "from": 51830669,
+          "to": 51831918,
+          "why": "HTTPError: HTTP Error 413: Request Entity Too Large"
+        },
+        {
+          "from": 51831919,
+          "to": 51833168,
+          "why": "HTTPError: HTTP Error 413: Request Entity Too Large"
+        },
+        {
+          "from": 51833169,
+          "to": 51834418,
+          "why": "HTTPError: HTTP Error 413: Request Entity Too Large"
+        },
+        {
+          "from": 51834419,
+          "to": 51835668,
+          "why": "HTTPError: HTTP Error 413: Request Entity Too Large"
+        },
+        {
+          "from": 51835669,
+          "to": 51836918,
+          "why": "HTTPError: HTTP Error 413: Request Entity Too Large"
+        },
+        {
+          "from": 51836919,
+          "to": 51838168,
+          "why": "HTTPError: HTTP Error 413: Request Entity Too Large"
+        },
+        {
+          "from": 51838169,
+          "to": 51839418,
+          "why": "HTTPError: HTTP Error 413: Request Entity Too Large"
+        },
+        {
+          "from": 51839419,
+          "to": 51840668,
+          "why": "HTTPError: HTTP Error 413: Request Entity Too Large"
+        },
+        {
+          "from": 51840669,
+          "to": 51841918,
+          "why": "HTTPError: HTTP Error 413: Request Entity Too Large"
+        },
+        {
+          "from": 51841919,
+          "to": 51843168,
+          "why": "HTTPError: HTTP Error 413: Request Entity Too Large"
+        },
+        {
+          "from": 51843169,
+          "to": 51844418,
+          "why": "HTTPError: HTTP Error 413: Request Entity Too Large"
+        },
+        {
+          "from": 51844419,
+          "to": 51845668,
+          "why": "HTTPError: HTTP Error 413: Request Entity Too Large"
+        },
+        {
+          "from": 51845669,
+          "to": 51846918,
+          "why": "HTTPError: HTTP Error 413: Request Entity Too Large"
+        },
+        {
+          "from": 51846919,
+          "to": 51848168,
+          "why": "HTTPError: HTTP Error 413: Request Entity Too Large"
+        },
+        {
+          "from": 51848169,
+          "to": 51849418,
+          "why": "HTTPError: HTTP Error 413: Request Entity Too Large"
+        },
+        {
+          "from": 51849419,
+          "to": 51850668,
+          "why": "HTTPError: HTTP Error 413: Request Entity Too Large"
+        },
+        {
+          "from": 51850669,
+          "to": 51851918,
+          "why": "HTTPError: HTTP Error 413: Request Entity Too Large"
+        },
+        {
+          "from": 51851919,
+          "to": 51853168,
+          "why": "HTTPError: HTTP Error 413: Request Entity Too Large"
+        },
+        {
+          "from": 51853169,
+          "to": 51854418,
+          "why": "HTTPError: HTTP Error 413: Request Entity Too Large"
+        },
+        {
+          "from": 51854419,
+          "to": 51855668,
+          "why": "HTTPError: HTTP Error 413: Request Entity Too Large"
+        },
+        {
+          "from": 51855669,
+          "to": 51856918,
+          "why": "HTTPError: HTTP Error 413: Request Entity Too Large"
+        },
+        {
+          "from": 51856919,
+          "to": 51858168,
+          "why": "HTTPError: HTTP Error 413: Request Entity Too Large"
+        },
+        {
+          "from": 51858169,
+          "to": 51859418,
+          "why": "HTTPError: HTTP Error 413: Request Entity Too Large"
+        },
+        {
+          "from": 51859419,
+          "to": 51860668,
+          "why": "HTTPError: HTTP Error 413: Request Entity Too Large"
+        },
+        {
+          "from": 51860669,
+          "to": 51861918,
+          "why": "HTTPError: HTTP Error 413: Request Entity Too Large"
+        },
+        {
+          "from": 51861919,
+          "to": 51863168,
+          "why": "HTTPError: HTTP Error 413: Request Entity Too Large"
+        },
+        {
+          "from": 51863169,
+          "to": 51864418,
+          "why": "HTTPError: HTTP Error 413: Request Entity Too Large"
+        },
+        {
+          "from": 51864419,
+          "to": 51865668,
+          "why": "HTTPError: HTTP Error 413: Request Entity Too Large"
+        },
+        {
+          "from": 51865669,
+          "to": 51866918,
+          "why": "HTTPError: HTTP Error 413: Request Entity Too Large"
+        },
+        {
+          "from": 51866919,
+          "to": 51868168,
+          "why": "HTTPError: HTTP Error 413: Request Entity Too Large"
+        },
+        {
+          "from": 51868169,
+          "to": 51869418,
+          "why": "HTTPError: HTTP Error 413: Request Entity Too Large"
+        },
+        {
+          "from": 51869419,
+          "to": 51870668,
+          "why": "HTTPError: HTTP Error 413: Request Entity Too Large"
+        },
+        {
+          "from": 51870669,
+          "to": 51871918,
+          "why": "HTTPError: HTTP Error 413: Request Entity Too Large"
+        },
+        {
+          "from": 51871919,
+          "to": 51873168,
+          "why": "HTTPError: HTTP Error 413: Request Entity Too Large"
+        },
+        {
+          "from": 51873169,
+          "to": 51874418,
+          "why": "HTTPError: HTTP Error 413: Request Entity Too Large"
+        },
+        {
+          "from": 51874419,
+          "to": 51875668,
+          "why": "HTTPError: HTTP Error 413: Request Entity Too Large"
+        },
+        {
+          "from": 51875669,
+          "to": 51876918,
+          "why": "HTTPError: HTTP Error 413: Request Entity Too Large"
+        },
+        {
+          "from": 51876919,
+          "to": 51878168,
+          "why": "HTTPError: HTTP Error 413: Request Entity Too Large"
+        },
+        {
+          "from": 51878169,
+          "to": 51879418,
+          "why": "HTTPError: HTTP Error 413: Request Entity Too Large"
+        },
+        {
+          "from": 51879419,
+          "to": 51880668,
+          "why": "HTTPError: HTTP Error 413: Request Entity Too Large"
+        },
+        {
+          "from": 51880669,
+          "to": 51881918,
+          "why": "HTTPError: HTTP Error 413: Request Entity Too Large"
+        },
+        {
+          "from": 51881919,
+          "to": 51883168,
+          "why": "HTTPError: HTTP Error 413: Request Entity Too Large"
+        },
+        {
+          "from": 51883169,
+          "to": 51884418,
+          "why": "HTTPError: HTTP Error 413: Request Entity Too Large"
+        },
+        {
+          "from": 51884419,
+          "to": 51885668,
+          "why": "HTTPError: HTTP Error 413: Request Entity Too Large"
+        },
+        {
+          "from": 51885669,
+          "to": 51886918,
+          "why": "HTTPError: HTTP Error 413: Request Entity Too Large"
+        },
+        {
+          "from": 51886919,
+          "to": 51888168,
+          "why": "HTTPError: HTTP Error 413: Request Entity Too Large"
+        },
+        {
+          "from": 51888169,
+          "to": 51889418,
+          "why": "HTTPError: HTTP Error 413: Request Entity Too Large"
+        },
+        {
+          "from": 51889419,
+          "to": 51890668,
+          "why": "HTTPError: HTTP Error 413: Request Entity Too Large"
+        },
+        {
+          "from": 51890669,
+          "to": 51891918,
+          "why": "HTTPError: HTTP Error 413: Request Entity Too Large"
+        },
+        {
+          "from": 51891919,
+          "to": 51893168,
+          "why": "HTTPError: HTTP Error 413: Request Entity Too Large"
+        },
+        {
+          "from": 51893169,
+          "to": 51894418,
+          "why": "HTTPError: HTTP Error 413: Request Entity Too Large"
+        },
+        {
+          "from": 51894419,
+          "to": 51895668,
+          "why": "HTTPError: HTTP Error 413: Request Entity Too Large"
+        },
+        {
+          "from": 51895669,
+          "to": 51896918,
+          "why": "HTTPError: HTTP Error 413: Request Entity Too Large"
+        }
+      ],
+      "observable": false,
+      "why_not_observable": "no Transfer log in the scanned window \u2014 the holder set is a lower bound, not a finding"
+    }
+  ],
+  "summary": {
+    "tokens": 6,
+    "observable": 0,
+    "distinct_addresses": 0,
+    "credentialed_addresses": 0,
+    "expired_credentials_on_funded_holders": 0,
+    "credentials_without_kyc_hash": 0
+  },
+  "honesty": {
+    "lower_bound": "Holders are discovered from a windowed log scan, so the count is a lower bound. A token with no holder found is not a token with no holders.",
+    "two_endpoints": "Only query_apass and query_chain_config answer to hackathon credentials, so credential substance is read from those two plus public RPC and nothing is inferred from endpoints we cannot call.",
+    "gaps_are_recorded": "A log range the node refused is recorded per token rather than folded into 'no holders'."
+  }
+}
