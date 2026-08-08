@@ -1,0 +1,210 @@
+# Plumb — one-page summary
+
+**Cleanverse Build: Trusted Assets · Track 1 (RWA) · Monad**
+Live: **https://plumb.vercel.app** · The Register: **https://plumb.vercel.app/register**
+
+---
+
+## The problem
+
+Every compliance system on-chain can prove what it **permitted**. None can prove what
+it **stopped**.
+
+A blocked transfer reverts, and a revert discards state. So the refusal — the single
+event a regulator, an auditor or a counterparty most needs — is the one event that
+leaves no trace. This is not inferred. Chainlink's own ACE documentation concedes its
+compliance index covers *"only successful transactions."*
+
+The consequence is concrete: an issuer cannot show a control ever fired, and an
+auditor cannot distinguish a gate that works from a gate that was never tested.
+
+## The solution
+
+**1. Make the refusal survive.** Plumb's `TransferDesk` records the decision and then
+acts, and it does **not** revert on refusal — because a reverting refusal erases its
+own record. The transfer does not happen; the fact that it was refused does,
+permanently, with the rule named as a typed 4-byte selector rather than a string.
+Insufficient balance is recorded as `mechanical` and never inflates a compliance count.
+
+**2. Then measure whether anyone else's refusals survive.** The Register measures
+**every token Cleanverse lists** — read from `query_chain_config` with our own
+hackathon credentials, never a list we curated — against one versioned 27-vector
+ERC-3643 suite, at one block, reproducibly by anyone.
+
+**3. And keep the dates.** Every measurement here is reproducible, which means today's
+table is worth nothing a competitor could not rebuild tomorrow. What cannot be rebuilt
+is yesterday. Each snapshot is stored whole, content-addressed, anchored to the head
+block of all six chains, in an append-only index.
+
+## What it measured
+
+| | |
+|---|---|
+| Tokens measured | **{{tokens}}** across **{{chains}} EVM chains** |
+| Permissioned (graded) | **{{graded}}** |
+| Distinct implementations behind them | **{{implementations}}** |
+| Reached Stage 0 | **{{stage0}}** |
+| Reached Stage 1 or 2 | **0** |
+| Could not be observed | **{{no_stage}}** — and the table says which kind |
+| Out of scope, listed and ungraded | **{{out_of_scope}}** |
+
+Chains: Monad Testnet (10143) · Base Sepolia (84532) · Ethereum Sepolia (11155111) ·
+Polygon Amoy (80002) · BNB Smart Chain Testnet (97) · HashKey Chain Testnet (133).
+Solana is listed, counted and excluded with a stated reason — the vector set is EVM
+calls, so running it there would measure our instrument, not those tokens.
+
+**"Could not be observed" is not one thing, and the table no longer pretends it
+is.** Of the 235 without a stage: **159** because the token has no supply, so
+nothing exists to move; **63** where actors existed and the gate still produced no
+verdict; and only **13** because no credentialed holder is known to us. Only the
+middle group is a statement about the token, and it is now the second largest
+rather than a rounding error hidden inside a vague total.
+
+**We shrank the excuse from 161 to 13, honestly.** Most tokens were unobservable
+only because nobody happens to hold them. On a local fork that is fixable: a
+*balance* is fabricated for an address that already holds a **real** A-Pass, so
+the gate can be driven. The credential is never fabricated.
+
+Finding where each token keeps its balances meant discovering the mapping slot
+rather than assuming slot 0 — most A-Tokens are ERC-1967 proxies using
+`erc7201:openzeppelin.storage.ERC20`. That resolved **84 of 84** Monad tokens
+across 4 implementations and **157 of 157** Base tokens across 36. The fork is
+snapshotted before and reverted after, so fabricated state can never be mistaken
+for real state by a later run, and **all 240 affected rows say so on their
+face.**
+
+What it bought: on Monad, interface verdicts licensed **43 → 84 of 84** and
+behaviour vectors exercisable **42 → 83**; on Base, **157 of 157** and **143 of
+157**. Unobservable vector results on Monad fell **1,580 → 924**. Nothing was
+assumed to get there, and a reader who distrusts the method can discard exactly
+the rows that used it.
+
+**Three findings that only fell out of measuring everything:**
+
+- **259 permissioned tokens run on 49 .** One factory carries 81 of
+  them byte-for-byte. Sixteen passing rows are not sixteen findings — they are a few
+  contracts observed repeatedly. Every row names its implementation, and proxies are
+  resolved to the logic they delegate to, so identical shells pointing at different
+  code are never merged.
+- **We found our own coverage gap this way.** We had been measuring 157 tokens on 2
+  chains from a hand-maintained list. The authenticated API returned 222 on 7 — 65
+  tokens and four entire chains missing, including every tokenized equity on Monad
+  (hNVDA, hAAPL, hTSLA, hMSFT, hAMZN, hGOOGL, hMETA, hAMD, hNFLX, hCOIN). The universe
+  is now derived from Cleanverse every run. A curated list cannot report what it omits.
+- **The ecosystem grew 74 tokens in 20 hours** — 222 → 296 between our first and
+  latest snapshot, as other teams deployed. The archive caught it because it was
+  already watching.
+
+## CVI · CVA integration points
+
+Track 1 requires both, from the issuance stage. Both are in the core path, on chain.
+
+| Contract | Primitive | What it does |
+|---|---|---|
+| `Eligibility.sol` | **CVI** | Reads A-Pass identity directly from the registry (`0xbA82D189…58B9`), so every refusal names the credential that was missing rather than denying generically. |
+| `CvaDesk.sol` | **CVA** | Routes Cleanverse's own registered A-Tokens through the refusal ledger, so a genuine CVA asset gains durable refusals without the asset changing. Keeps `NotRegistered` and `Unreachable` as first-class outcomes — never folded into "refused". |
+| `PolicyGate.sol` | **CCP** | Consults the rules engine and preserves the distinction between a refusal and an unanswerable question. |
+| `TransferDesk.sol` | — | Records then acts; does not revert. The mechanism the other three feed. |
+| `RefusalLedger.sol` | — | The durable record. Typed selectors across three kinds: compliance, mechanical, registration. |
+
+Deployed and live on **Monad Testnet (10143)**:
+`RefusalLedger 0x85d4fb97f61756c1934ce7c0d2a26b51fa7813a2` ·
+`TransferDesk 0x57fcf5ccfbe85846d74dddd7b4d84a07a2f359a7` ·
+`CompliantAsset 0x88cc48fd13cdd707cbed8c5d77c4ee2ea61340e5`
+
+**A CVA finding we verified on chain rather than assumed:** third-party A-Token
+wrapping is structurally closed. `Policy.canTransfer` returns `TokenNotRegistered()`
+for a third-party token, and a contract holding no A-Pass is refused with
+`NoAPass(address)`. That is why `CvaDesk` targets Cleanverse's *own registered*
+A-Tokens instead of claiming a wrapping path that does not exist.
+
+## What the API actually gives us — and a finding we had to retract
+
+`POST /verify_apass {atoken, chain, address}` is Cleanverse's own
+pre-transaction eligibility check, and it **discriminates**: code **2** no
+A-Pass, **3** A-Pass exists but is expired or frozen, **4** valid and allowed.
+Measured live on aUSDC/Monad it returns 4 for credentialed addresses and 2 for
+uncredentialed ones, agreeing exactly with the on-chain A-Pass check. Code 3 is
+the Stage 1 *substance* case — the difference between holding a credential and
+holding a usable one — answered by the issuer's own gate.
+
+`POST /validator/is_register` confirms from Cleanverse's side what we had only
+inferred from on-chain reverts: Plumb's `TransferDesk` is **not** a registered
+validator pool, and `validator/register` is role-gated. So the CVA write path is
+closed by a **role we were not granted**, which is a sharper and more accurate
+statement than "structurally closed".
+
+**We retracted a finding to get here.** An earlier version of our research stated
+that only 2 of ~40 endpoints answered to hackathon credentials. That was false:
+we had guessed endpoint names and used the wrong base path. Against the real
+`/api/cooperate/` surface with the documented `api-id` header, **43 of 43
+endpoints answer** — 9 with data immediately, 16 with a validation error naming
+the missing field, and 18 with 403 because they are writes needing an Issue
+Member role. The correction is in the repo next to the original claim rather than
+quietly replacing it, because an absence you produced by looking in the wrong
+place is not a finding about the thing you were looking for.
+
+## Why this is trustworthy
+
+Every rule that could flatter us is a failing test.
+
+- **The instrument is graded before anything else.** Each of the 27 vectors is scored
+  on whether it has ever been *observed* producing both a pass and a fail. On live
+  data most cannot be, so a fixture is deployed and deliberately broken: **22 of 27
+  proven, 5 not inducible** — labelled on the page, never hidden.
+- **A positive control gates every negative claim.** Nothing is called decorative
+  until a transfer the same contract does allow has passed first.
+- **Unknown blocks a stage exactly as a failure does,** and is reported separately.
+  A token that could not be observed gets **No stage — never Stage 0**, because "we
+  could not look" is not a grade.
+- **Networks are named from their chain id.** These are testnets and the table says so.
+- **Our own token is in the table**, under the same rules, graded by the same vectors.
+- **Where we fall short, the page says so.** No token reaches Stage 1. No refusal
+  ledger is wired in the wild. Both are printed on the index.
+- **We corrected our own argument.** An earlier version claimed a ladder is better
+  because "a score is opaque". S&P Global publishes an ordinal 1–5 stablecoin
+  assessment that moves markets, so that was wrong. The honest reason for a ladder is
+  that S&P's number is credible because it is S&P's; we have no such standing, so
+  every requirement here is individually re-runnable instead. Verifiability replaces
+  brand.
+
+**Enforced by 294 Python unit tests across 11 suites, 143 user-acceptance checks
+across 5 suites, 88 Foundry tests, and an automated visual QA pass over every page in
+two themes and two widths — 0 defects.** Each honesty rule was deliberately broken to
+confirm its test fails: **17 mutations, 17 caught.** A test that cannot fail protects
+nothing.
+
+## The artifact an issuer can hand upward
+
+The table answers a reader's question. A **292-record audit set** answers a
+supervisor's: a dated, content-addressed record per token stating what was checked,
+what the answer was, and **what could not be checked and why** — in the same voice as
+the findings, because a gap an auditor has to discover is a gap that was hidden. Each
+record carries the sha256 of its own findings, names the block and RPC so it can be
+re-run rather than believed, and carries the grade of every check that produced it.
+
+Example: `https://plumb.vercel.app/register/audit/monad-0x8b446f35763a56ca84168e31603cb46f08540821.json`
+
+## Scalability
+
+The tooling is chain-agnostic: every sweep records the RPC and chain id it read from,
+so adding a network is configuration, not code — which is how six chains happened in
+one afternoon. The universe refreshes from Cleanverse's own API each run. Daily
+capture runs unattended and the history compounds permanently from the first day.
+
+With production CVI, Stage 1 becomes measurable: credential *substance* — KYC hash,
+expiry, jurisdiction — needs the identity registry, and today no deployed token
+exposes one, which is why that rung is honestly empty rather than quietly skipped.
+
+## Reproduce any of it
+
+```
+python cleanverse/universe.py                    # derive the universe from the API
+python conformance/sweep.py --chain monad        # measure every token on a chain
+python register/snapshots.py verify              # re-hash every archived snapshot
+./run.sh test                                    # the whole gate
+```
+
+Every row on the site prints the exact command that reproduces it, with the real RPC.
+
+— Prateek, author and developer
