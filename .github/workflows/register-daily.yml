@@ -1,0 +1,121 @@
+# The Register's daily capture.
+#
+# An archive cannot be backfilled. Every day this does not run is a day that
+# can never be recovered, which is why the schedule exists at all and why the
+# job is written to fail loudly rather than skip quietly.
+#
+# It is deliberately conservative about what it commits: the snapshot index and
+# the content-addressed blobs, and nothing else. The rendered site is a build
+# artifact and is published to Vercel, never committed.
+
+name: register-daily
+
+on:
+  schedule:
+    # 02:10 UTC. Off the hour, because every scheduler on GitHub fires on the
+    # hour and the queue delay there is measured in tens of minutes.
+    - cron: "10 2 * * *"
+  workflow_dispatch:
+    inputs:
+      publish:
+        description: "Publish to Vercel after capturing"
+        type: boolean
+        default: true
+
+concurrency:
+  # Two runs appending to an append-only index at once is the one race that
+  # would corrupt the thing this job exists to protect.
+  group: register-archive
+  cancel-in-progress: false
+
+permissions:
+  contents: write
+
+jobs:
+  capture:
+    runs-on: ubuntu-latest
+    timeout-minutes: 60
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          # The archive's whole value is its history, so the job needs it all.
+          fetch-depth: 0
+
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.11"
+
+      - name: Measure every chain
+        env:
+          MONAD_RPC: ${{ secrets.MONAD_RPC || 'https://testnet-rpc.monad.xyz' }}
+          BASE_SEPOLIA_RPC: ${{ secrets.BASE_SEPOLIA_RPC }}
+        run: |
+          set -euo pipefail
+          python conformance/sweep.py --chain monad --out conformance/results-monad.json
+          python conformance/sweep.py --chain base  --out conformance/results-base.json
+          python conformance/selfcheck.py --out conformance/selfcheck.json
+
+      - name: Assemble the register
+        run: |
+          set -euo pipefail
+          python register/implementations.py --out register/implementations.json
+          python register/build_register.py  --out register/register.json
+
+      - name: Append one snapshot
+        run: |
+          set -euo pipefail
+          python register/snapshots.py take --only-if-changed
+          python register/snapshots.py verify
+
+      - name: Render
+        run: python register/render.py --data register/register.json --out register/site
+
+      - name: Test
+        run: |
+          set -euo pipefail
+          cd register
+          python -W error::ResourceWarning -m unittest discover -s test
+
+      # The site is only published if the archive is intact and the suite is
+      # green. A broken build must never overwrite a working public page.
+      - name: Publish
+        if: ${{ github.event_name == 'schedule' || inputs.publish }}
+        env:
+          VERCEL_TOKEN: ${{ secrets.VERCEL_TOKEN }}
+          VERCEL_ORG_ID: ${{ secrets.VERCEL_ORG_ID }}
+          VERCEL_PROJECT_ID: ${{ secrets.VERCEL_PROJECT_ID }}
+        run: |
+          set -euo pipefail
+          if [ -z "${VERCEL_TOKEN:-}" ]; then
+            echo "::error::VERCEL_TOKEN is not set — the snapshot was captured and"
+            echo "::error::committed, but the public page still shows yesterday."
+            exit 1
+          fi
+          npm i -g vercel@latest
+          rm -rf ui/register && cp -r register/site ui/register
+          url=$(cd ui && vercel deploy --prod --yes --token "$VERCEL_TOKEN" \
+                 | tail -1 | tr -d '\r')
+          echo "deployed $url"
+          cd ui && vercel alias set "$url" "${{ vars.PLUMB_ALIAS || 'plumb.vercel.app' }}" \
+            --token "$VERCEL_TOKEN"
+
+      - name: Verify the live site is this build
+        if: ${{ github.event_name == 'schedule' || inputs.publish }}
+        run: |
+          python register/verify_live.py \
+            --base "https://${{ vars.PLUMB_ALIAS || 'plumb.vercel.app' }}"
+
+      - name: Commit the snapshot
+        run: |
+          set -euo pipefail
+          git config user.name  "plumb-archive"
+          git config user.email "archive@plumb.invalid"
+          # Only the archive. The rendered site and every intermediate artifact
+          # stay out of the history deliberately.
+          git add -f register/history/index.jsonl register/history/store
+          if git diff --cached --quiet; then
+            echo "nothing moved today — no record appended, nothing to commit"
+            exit 0
+          fi
+          git commit -m "register: snapshot $(date -u +%Y-%m-%d)"
+          git push
