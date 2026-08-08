@@ -3,6 +3,14 @@
 Registration closes **Aug 7, 23:59 UTC**. Upload `brand/icon-512.png`, deck is
 `brand/plumb-deck.pdf` (0.12 MB, limit 10 MB).
 
+> **This is a record of what was submitted on Aug 7, not a current description.**
+> Its figures were true when it was written and several have since moved — the token
+> universe, the implementation count, the test totals and the mutation count. It is
+> left unedited on purpose, because the same rule the archive follows applies to our
+> own documents: a correction is a new record, not a quiet rewrite of the old one.
+> For current numbers read `SUBMISSION.md`, which is regenerated against the data
+> and refuses to build if a figure drifts.
+
 ---
 
 ## Team / Project Icon
