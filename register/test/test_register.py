@@ -27,6 +27,10 @@ import build_register as br          # noqa: E402
 import render as rd                  # noqa: E402
 import implementations as impl       # noqa: E402
 import snapshots as sn               # noqa: E402
+import summary as su                 # noqa: E402
+sys.path.insert(0, os.path.join(os.path.dirname(os.path.dirname(
+    os.path.dirname(os.path.abspath(__file__)))), "tools"))
+import repo_audit as ra              # noqa: E402
 
 
 def assessment(**kw):
@@ -639,6 +643,99 @@ class EndToEnd(unittest.TestCase):
         for name in self.d["sources_missing"]:
             self.assertNotIn(name, ("conformance sweeps",),
                              "the register was built without its primary source")
+
+
+class TextIsNotSilentlyMangled(unittest.TestCase):
+    """The summary shipped a broken sentence through every existing check.
+
+    `"\\1"` written in a non-raw Python string, meant as a regex backreference,
+    inserted byte 0x01 and deleted the words "distinct implementations" from
+    SUBMISSION.md, the README and the deployed page. Every check passed, because
+    every check read numbers and the number 49 was still there. A control
+    character renders as nothing, so nothing looked wrong.
+    """
+
+    FIG = {"tokens": 292, "in_scope": 259, "implementations": 48, "stage0": 24,
+           "no_stage": 235, "out_of_scope": 33, "chains": 6,
+           "largest_factory": 81, "proven": 22, "vectors": 27,
+           "universe_tokens": 296, "first_snapshot_tokens": 157}
+
+    def _clean(self):
+        """Every figure here agrees with FIG, so any problem a test sees is the one
+        it introduced. 48 is the live implementation count; the sentence that shipped
+        said 49, which is the drift these tests exist to catch."""
+        return ("259 permissioned tokens run on 48 distinct implementations. "
+                "292 tokens across 6 EVM chains, 24 reached Stage 0, 235 unobserved, "
+                "33 out of scope, 81 in the largest factory, 22 of 27 vectors "
+                "proven, 296 in the universe.\n")
+
+    def test_a_clean_summary_reports_no_control_character_problem(self):
+        bad = [p for p in su.check(self._clean(), self.FIG)
+               if "control character" in p]
+        self.assertEqual(bad, [], "a clean summary must not be flagged")
+
+    def test_the_exact_defect_that_shipped_is_caught(self):
+        md = self._clean().replace("48 distinct implementations", "48 \x01")
+        bad = [p for p in su.check(md, self.FIG) if "control character" in p]
+        self.assertEqual(len(bad), 1, "the byte that shipped must be caught")
+        self.assertIn("0x01", bad[0])
+
+    def test_every_c0_control_is_caught_not_only_the_one_we_met(self):
+        """Fixing the byte we happened to hit would leave 28 others open."""
+        for code in list(range(0x00, 0x09)) + [0x0b, 0x0c] + \
+                list(range(0x0e, 0x20)) + [0x7f]:
+            md = self._clean() + chr(code)
+            bad = [p for p in su.check(md, self.FIG) if "control character" in p]
+            self.assertEqual(len(bad), 1, f"0x{code:02x} was not caught")
+
+    def test_tab_newline_and_carriage_return_stay_legal(self):
+        for ch in ("\t", "\n", "\r"):
+            md = self._clean() + ch
+            bad = [p for p in su.check(md, self.FIG) if "control character" in p]
+            self.assertEqual(bad, [], f"{ch!r} is legitimate whitespace")
+
+    def test_the_reported_line_number_points_at_the_damage(self):
+        md = "one\ntwo\nthree \x01 four\n" + self._clean()
+        bad = [p for p in su.check(md, self.FIG) if "control character" in p]
+        self.assertIn("line 3", bad[0])
+
+    def test_a_prose_figure_must_agree_with_the_data(self):
+        """The table row said 48 and a sentence four lines below said 49, and every
+        check passed: the row matched and "48" appeared somewhere, which was all the
+        loose test asked."""
+        bad = su.phrase_problems("run on 49 distinct implementations", self.FIG, "X")
+        self.assertEqual(len(bad), 1)
+        self.assertIn("49", bad[0], "the wrong figure must be quoted back")
+        self.assertIn("48", bad[0], "and so must the figure the data supports")
+
+    def test_a_correct_prose_figure_is_not_flagged(self):
+        ok = su.phrase_problems(
+            f'run on {self.FIG["implementations"]} distinct implementations',
+            self.FIG, "X")
+        self.assertEqual(ok, [])
+
+    def test_a_prose_figure_split_across_a_line_break_is_still_checked(self):
+        """README.md really does read "49 distinct\\nimplementations". A pattern
+        assuming single spaces matches nothing and reports success."""
+        bad = su.phrase_problems("49 distinct\nimplementations behind them",
+                                 self.FIG, "README.md")
+        self.assertEqual(len(bad), 1, "a hard-wrapped figure must still be checked")
+
+    def test_bold_markdown_around_a_figure_does_not_hide_it(self):
+        bad = su.phrase_problems("**49** distinct implementations", self.FIG, "X")
+        self.assertEqual(len(bad), 1)
+
+    def test_the_repo_auditor_keeps_ansi_colour_and_rejects_the_rest(self):
+        """run.sh contains ESC on purpose. Whitelisting the whole file would
+        have hidden a stray ESC inside it, so colour is stripped by shape."""
+        keep = "\x1b[31m red \x1b[0m"
+        self.assertEqual(
+            ra.CONTROL.findall(ra.ANSI.sub(" ", keep)), [],
+            "an ANSI colour sequence is not mangled text")
+        stray = "plain \x1b text"
+        self.assertEqual(
+            ra.CONTROL.findall(ra.ANSI.sub(" ", stray)), ["\x1b"],
+            "an ESC that is not colour is still mangled text")
 
 
 if __name__ == "__main__":
