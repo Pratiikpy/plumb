@@ -121,11 +121,16 @@ Precomputed in `BALANCE_SLOT` to avoid a keccak dependency.
 `lexicon.json` maps revert selectors to plain English. **Every on-chain rejection today is an
 unreadable hex string**; this is the translation, and nobody publishes it.
 
-Confirmed entries, each with provenance and a **kind**:
+Every selector the scans have seen, each with provenance and a **kind**. Three are listed as `unidentified`: they are real — live reverts returned them — but no name has been established for them, and an admitted gap is better than a
+plausible guess that would be read as a translation.
+
 
 | Selector | Signature | Kind | Meaning |
 |---|---|---|---|
 | `0xa6725971` | `NoAPass(address)` | compliance | the named address holds no credential |
+| `0x9742a8f1` | _unidentified_ | unidentified | observed in live reverts (8x); no name established — see note in lexicon.json |
+| `0x51d86cca` | _unidentified_ | unidentified | observed in live reverts (4x); no name established — see note in lexicon.json |
+| `0xe3e32fdb` | _unidentified_ | unidentified | observed in live reverts (1x); no name established — see note in lexicon.json |
 | `0xc8fb0862` | `TokenNotTransferable()` | compliance | soulbound — transfer and approve disabled |
 | `0x308b32a5` | `CountryBlacklisted(address)` | compliance | blocked by a jurisdiction rule |
 | `0x8a4e1859` | `ComplianceFailed(address)` | compliance | failed the token's rule set (tier / group) |

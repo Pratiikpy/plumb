@@ -115,7 +115,16 @@ lex=json.load(io.open('lexicon.json',encoding='utf-8'))
 rd=io.open('README.md',encoding='utf-8').read()
 for sel in [k for k in lex if k.startswith('0x')]:
     assert sel in rd, sel
-    assert lex[sel]['signature'] in rd, sel
+    sig = lex[sel].get('signature')
+    if sig:
+        assert sig in rd, sel
+    else:
+        # An unidentified selector must be listed AND visibly unnamed in both
+        # files. Silence in either one would let a real refusal look translated.
+        assert lex[sel].get('kind') == 'unidentified', sel
+        assert 'unidentified' in lex[sel].get('meaning','').lower(), sel
+        row = [l for l in rd.splitlines() if sel in l and l.startswith('|')]
+        assert row and 'unidentified' in row[0].lower(), sel
 PY
 
 # ---------------------------------------------------------------- fresh clone

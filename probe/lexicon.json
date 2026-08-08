@@ -142,5 +142,32 @@
     "confirmed_by": "4byte registry AND cast sig match, 2026-08-06",
     "note": "Returned for ANY unregistered token regardless of the parties, so it is a statement about the token's registration and NOT about eligibility. This is the gate on CVA: a third party cannot make the Policy engine rule on a token it deployed itself. Distinguishing it from a real refusal is essential — treating it as 'refused' would report an unregistered token as non-compliant.",
     "kind": "registration"
+  },
+  "0x9742a8f1": {
+    "signature": null,
+    "meaning": "UNIDENTIFIED — observed in live reverts, name not established",
+    "kind": "unidentified",
+    "source": "base:RUSDCW4316, base:VBMCP01B, monad:CLDT01, monad:CLUSD, monad:CRAIL4791, monad:RWRN01, monad:VMON42027, monad:mSYRUP",
+    "confirmed_by": "observation only; no signature match",
+    "note": "Real but unnamed. Ruled out: keccak of 82 candidate signatures from ERC-3643/T-REX, OpenZeppelin v5, ERC-20 and the Cleanverse v5.6 vocabulary; 4byte.directory; openchain.xyz (the third returns bmky_tracevm(), a brute-forced collision); PUSH4 constants in the A-Token implementation, A-Pass registry, AccessCore, deposit gateway, wallet core and their ERC-1967 implementations; no explorer ABI exists for Monad Testnet. Each occurrence leaves that token's gate reported as GATE_NOT_OBSERVABLE — never as a pass, never as a failure. A guess published here would be read as a translation.",
+    "observed_count": 8
+  },
+  "0x51d86cca": {
+    "signature": null,
+    "meaning": "UNIDENTIFIED — observed in live reverts, name not established",
+    "kind": "unidentified",
+    "source": "base:TRT002, base:aJPYC, monad:TRT003, monad:mCETES",
+    "confirmed_by": "observation only; no signature match",
+    "note": "Real but unnamed. Ruled out: keccak of 82 candidate signatures from ERC-3643/T-REX, OpenZeppelin v5, ERC-20 and the Cleanverse v5.6 vocabulary; 4byte.directory; openchain.xyz (the third returns bmky_tracevm(), a brute-forced collision); PUSH4 constants in the A-Token implementation, A-Pass registry, AccessCore, deposit gateway, wallet core and their ERC-1967 implementations; no explorer ABI exists for Monad Testnet. Each occurrence leaves that token's gate reported as GATE_NOT_OBSERVABLE — never as a pass, never as a failure. A guess published here would be read as a translation.",
+    "observed_count": 4
+  },
+  "0xe3e32fdb": {
+    "signature": null,
+    "meaning": "UNIDENTIFIED — observed in live reverts, name not established",
+    "kind": "unidentified",
+    "source": "monad:CLINV01",
+    "confirmed_by": "observation only; no signature match",
+    "note": "Real but unnamed. Ruled out: keccak of 82 candidate signatures from ERC-3643/T-REX, OpenZeppelin v5, ERC-20 and the Cleanverse v5.6 vocabulary; 4byte.directory; openchain.xyz (the third returns bmky_tracevm(), a brute-forced collision); PUSH4 constants in the A-Token implementation, A-Pass registry, AccessCore, deposit gateway, wallet core and their ERC-1967 implementations; no explorer ABI exists for Monad Testnet. Each occurrence leaves that token's gate reported as GATE_NOT_OBSERVABLE — never as a pass, never as a failure. A guess published here would be read as a translation.",
+    "observed_count": 1
   }
 }

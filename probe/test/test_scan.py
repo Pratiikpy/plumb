@@ -373,7 +373,7 @@ class TestMechanicalVsCompliance(unittest.TestCase):
                 # mechanical failure. Collapsing it into either would misreport an
                 # unregistered token.
                 self.assertIn(e.get("kind"),
-                              {"compliance", "mechanical", "registration"},
+                              {"compliance", "mechanical", "registration", "unidentified"},
                               f"{sel} has no valid kind")
 
     def test_retry_fires_after_a_mechanical_failure(self):
