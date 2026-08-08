@@ -1,0 +1,19 @@
+{
+  "tokens": 292,
+  "graded": 259,
+  "implementations": 48,
+  "stage0": 24,
+  "no_stage": 235,
+  "out_of_scope": 33,
+  "chains": 6,
+  "largest_factory": 81,
+  "no_supply": 159,
+  "gate_not_reachable": 63,
+  "no_holder": 13,
+  "fabricated": 240,
+  "vectors": 27,
+  "proven": 22,
+  "universe_tokens": 296,
+  "snapshots": 6,
+  "first_snapshot_tokens": 157
+}
