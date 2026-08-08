@@ -19,15 +19,45 @@ contract EligibilityForkTest is Test {
     address constant TIER20_A = 0x03681955065AF6EA51660dd63e7634fd0dE4d0a8;
     address constant TIER20_B = 0xBe58C5eE13bE6a4aD8C9735c10a2967ED528CfBB;
 
-    /// @dev Tier 5, ZERO KYC hash, ZERO expiry — and it transfers A-Tokens freely.
-    ///      This single address is the reason Eligibility.sol exists.
+    /// @dev Was tier 5 with a ZERO KYC hash and ZERO expiry, transferring A-Tokens
+    ///      freely — the address that is the reason Eligibility.sol exists. Its KYC
+    ///      hash has since been edited on chain to `0x01` padded; tier and expiry are
+    ///      unchanged. Kept as a scan candidate, no longer trusted as the fixture.
     address constant TIER5_NO_KYC = 0x888895E314BF33CEeBCF5320279061aed3a5E2bd;
 
     address constant NOBODY = address(0xA1);
 
+    /// @dev Skips VISIBLY when there is no fork. The previous version was
+    ///      `if (block.chainid != 10143) return;`, which made every test in this
+    ///      file return early and be recorded by forge as PASS. Off-fork the gate
+    ///      therefore reported 11 green tests that executed nothing at all — a
+    ///      vacuous pass, which is worse than a skip because it looks like cover.
+    ///      `vm.skip` makes the absence show up in the output, and `run.sh test`
+    ///      treats a skip here as a gap and fails.
     modifier onlyFork() {
-        if (block.chainid != 10143) return;
+        vm.skip(block.chainid != 10143);
         _;
+    }
+
+    /// @dev The address this file used as "the hole" had its `currentKycHash`
+    ///      edited on chain from zero to `0x01` padded, so the fixture is
+    ///      discovered rather than named. See ForkMonad.t.sol for the full note.
+    ///      Both candidates are addresses read on chain; none is invented.
+    function zeroKycHolder() internal view returns (address) {
+        address[2] memory c = [
+            0x7f7098632b0258Af07e527015D65e6bc743f4CF5,
+            TIER5_NO_KYC
+        ];
+        for (uint256 i = 0; i < c.length; i++) {
+            APassData memory d = IAPass(Cleanverse.APASS).getAPassData(c[i]);
+            if (d.status == Cleanverse.STATUS_ACTIVE && d.currentKycHash == bytes32(0)) {
+                return c[i];
+            }
+        }
+        revert(
+            "no live zero-KYC credential remains: the hole may be closed. Re-verify "
+            "and re-date the published finding rather than deleting this assertion."
+        );
     }
 
     function _rules() internal pure returns (Eligibility.Rules memory r) {
@@ -64,7 +94,8 @@ contract EligibilityForkTest is Test {
     /// Existence-only checking says yes. Substance checking says no. The gap between
     /// those two answers is the entire security value of this library.
     function test_TheTier5Hole() public onlyFork {
-        APassData memory d = IAPass(Cleanverse.APASS).getAPassData(TIER5_NO_KYC);
+        address hole = zeroKycHolder();
+        APassData memory d = IAPass(Cleanverse.APASS).getAPassData(hole);
 
         // Establish the facts on-chain before asserting anything about them.
         assertEq(d.status, Cleanverse.STATUS_ACTIVE, "expected an ACTIVE credential");
@@ -73,21 +104,21 @@ contract EligibilityForkTest is Test {
 
         // Existence-only: passes. This is what the deployed gate does.
         Eligibility.Rules memory lax = _rules();
-        assertEq(uint256(Eligibility.check(Cleanverse.APASS, TIER5_NO_KYC, lax)),
+        assertEq(uint256(Eligibility.check(Cleanverse.APASS, hole, lax)),
                  uint256(Eligibility.Reason.Eligible),
                  "existence-only check should admit it, as Cleanverse does");
 
         // Substance: refused, and refused for the right reason.
         Eligibility.Rules memory strict = _rules();
         strict.requireKyc = true;
-        assertEq(uint256(Eligibility.check(Cleanverse.APASS, TIER5_NO_KYC, strict)),
+        assertEq(uint256(Eligibility.check(Cleanverse.APASS, hole, strict)),
                  uint256(Eligibility.Reason.NoKycBehindIt),
                  "substance check must reject a credential with no KYC behind it");
 
         // And an issuer demanding an expiry catches it too.
         Eligibility.Rules memory needsExpiry = _rules();
         needsExpiry.requireExpiry = true;
-        assertEq(uint256(Eligibility.check(Cleanverse.APASS, TIER5_NO_KYC, needsExpiry)),
+        assertEq(uint256(Eligibility.check(Cleanverse.APASS, hole, needsExpiry)),
                  uint256(Eligibility.Reason.NoExpirySet));
     }
 
