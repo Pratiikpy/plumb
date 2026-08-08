@@ -1,0 +1,16 @@
+{
+  "chain": "monad",
+  "chain_id": 10143,
+  "rpc": "https://testnet-rpc.monad.xyz",
+  "nodes": 32,
+  "pairs_probed": 992,
+  "unreadable_pairs": 0,
+  "graph_complete": true,
+  "edges": 0,
+  "cycles_found": 0,
+  "cycles": [],
+  "scope_note": "The graph contains only tokens in our universe. A contract outside it cannot appear, so a cycle running through one would be invisible here.",
+  "verdict": "NO_CYCLE_IN_COMPLETE_GRAPH",
+  "claim_supported": true,
+  "verdict_plain": "Every one of the 992 ordered pairs among these 32 tokens was readable, and none forms a cycle. Still bounded by the node set: a cycle through a contract outside our universe would not appear here."
+}
