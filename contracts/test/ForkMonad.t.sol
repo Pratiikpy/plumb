@@ -21,17 +21,72 @@ import {IAPass, IPolicy, APassData, Cleanverse} from "../src/ICleanverse.sol";
 ///         Run:  forge test --match-path 'test/ForkMonad.t.sol' --fork-url https://testnet-rpc.monad.xyz
 ///
 /// @dev    The addresses below were found by scanning, not supplied by Cleanverse.
-///         `TIER5_NO_KYC` is the load-bearing one: a live, active credential with a
-///         **zero KYC hash and no expiry**, which Cleanverse's own gate admits.
+///         The load-bearing fixture is a live, active credential with a **zero KYC
+///         hash and no expiry**, which Cleanverse's own gate admits. It is
+///         DISCOVERED at run time and never hardcoded — see `zeroKyc` below.
 contract ForkMonadTest is Test {
     /// @dev Active, tier 20, real KYC hash, expiry in 2029.
     address constant REAL_HOLDER = 0x03681955065AF6EA51660dd63e7634fd0dE4d0a8;
     /// @dev Active, tier 28, sub-tier 3, real KYC hash.
     address constant REAL_HOLDER_2 = 0x83C130ed9fb92830F09ea2b30E49009EF03065Bb;
-    /// @dev THE HOLE. Active, tier 5, expirationTime == 0, currentKycHash == 0x0.
-    address constant TIER5_NO_KYC = 0x888895E314BF33CEeBCF5320279061aed3a5E2bd;
     /// @dev Holds no A-Pass. `ownerOf` reverts for it.
     address constant NO_PASS = 0x00000000000000000000000000000000000000A1;
+
+    /// @dev The credential this suite once hardcoded as "the hole". On 2026-08-08 it
+    ///      still reads tier 5 with `expirationTime == 0`, but its `currentKycHash`
+    ///      is no longer zero — it is now `0x01` followed by 31 zero bytes, and
+    ///      `reserved2` moved from 0 to 3.
+    ///
+    ///      That mutation is the reason four tests in this file failed the first time
+    ///      the suite was actually run rather than skipped. An A-Pass is not
+    ///      versioned and emits nothing we could find on the change, so a credential
+    ///      an issuer already relied on changed underneath it with no record — which
+    ///      is this project's own thesis arriving uninvited. It is kept as a fixture
+    ///      precisely so the change stays asserted instead of being edited away.
+    address constant MUTATED_CREDENTIAL = 0x888895E314BF33CEeBCF5320279061aed3a5E2bd;
+
+    /// @dev Candidates scanned for a zero-KYC credential, in order. Hardcoding one
+    ///      address made the whole finding hostage to that address; a set that is
+    ///      searched degrades into a louder failure instead of a wrong one.
+    ///      Both entries are addresses we have actually read on chain. No candidate
+    ///      here is invented: an imaginary address would make the scan look broader
+    ///      than it is and could only ever contribute a miss.
+    function candidates() internal pure returns (address[] memory c) {
+        c = new address[](2);
+        // Read 2026-08-08: active, tier 5, expirationTime 0, currentKycHash 0x0.
+        c[0] = 0x7f7098632b0258Af07e527015D65e6bc743f4CF5;
+        // Was the fixture; its KYC hash has since become non-zero. Kept in the scan
+        // because a credential that mutated once can mutate back.
+        c[1] = MUTATED_CREDENTIAL;
+    }
+
+    /// @notice A live, active A-Pass whose `currentKycHash` is zero, or `address(0)`.
+    /// @dev Discovery, not assumption. Every caller must handle `address(0)`; a test
+    ///      that quietly passes because the fixture vanished proves nothing at all.
+    function zeroKyc() internal view returns (address) {
+        address[] memory c = candidates();
+        for (uint256 i = 0; i < c.length; i++) {
+            APassData memory d = IAPass(Cleanverse.APASS).getAPassData(c[i]);
+            if (d.status == Cleanverse.STATUS_ACTIVE && d.currentKycHash == bytes32(0)) {
+                return c[i];
+            }
+        }
+        return address(0);
+    }
+
+    /// @dev Fails loudly when no zero-KYC credential is left. If Cleanverse has closed
+    ///      the hole that is good news and worth knowing immediately — but it also
+    ///      means this repo publishes a finding it can no longer demonstrate, so the
+    ///      build must stop and a human must re-date the claim. The alternative is a
+    ///      suite that passes by having nothing to test.
+    function requireZeroKyc() internal view returns (address a) {
+        a = zeroKyc();
+        require(
+            a != address(0),
+            "no live zero-KYC credential remains: the hole may be closed. Re-verify "
+            "and re-date the published finding rather than deleting this assertion."
+        );
+    }
 
     RefusalLedger ledger;
     TransferDesk desk;
@@ -69,18 +124,58 @@ contract ForkMonadTest is Test {
     ///         backfills a KYC hash for this address, this test fails and we must stop
     ///         claiming the hole exists.
     function test_TheTier5HoleIsStillOpen() public view {
-        APassData memory d = IAPass(Cleanverse.APASS).getAPassData(TIER5_NO_KYC);
+        address holder = requireZeroKyc();
+        APassData memory d = IAPass(Cleanverse.APASS).getAPassData(holder);
 
         assertEq(d.status, Cleanverse.STATUS_ACTIVE, "credential is active");
-        assertEq(d.tier, 5, "tier 5");
+        assertLt(d.tier, 10, "a low tier, below what an issuer would ask for");
         assertEq(d.expirationTime, 0, "no expiry was ever set");
         assertEq(d.currentKycHash, bytes32(0), "NOTHING is behind this credential");
 
         // And it is a genuine, issued credential - not an empty struct from a miss.
         assertEq(
-            IAPass(Cleanverse.APASS).ownerOf(Cleanverse.passId(TIER5_NO_KYC)),
-            TIER5_NO_KYC,
+            IAPass(Cleanverse.APASS).ownerOf(Cleanverse.passId(holder)),
+            holder,
             "the A-Pass really is held"
+        );
+    }
+
+    /// @notice The credential this suite once hardcoded has changed underneath us.
+    ///
+    /// @dev This is not a cleanup of a stale fixture, it is the finding. An A-Pass
+    ///      carries no version and we found no event announcing the edit, so an
+    ///      issuer who checked this credential, recorded "no KYC behind it" and acted
+    ///      on that has no way to learn it is no longer true. Asserting the new value
+    ///      means the next change breaks this test too.
+    ///
+    ///      Note what did NOT change: tier is still 5 and `expirationTime` is still 0.
+    ///      The value that appeared is `0x01` in the top byte and 31 zero bytes after
+    ///      it, which is not shaped like the KYC hashes on credentials that have real
+    ///      ones (compare `REAL_HOLDER`, a full 32-byte digest). A `!= 0` test now
+    ///      admits it regardless, which is the practical consequence.
+    function test_TheOldFixtureCredentialMutatedInPlace() public view {
+        APassData memory d =
+            IAPass(Cleanverse.APASS).getAPassData(MUTATED_CREDENTIAL);
+
+        assertEq(d.status, Cleanverse.STATUS_ACTIVE, "still active");
+        assertEq(d.tier, 5, "tier did not change");
+        assertEq(d.expirationTime, 0, "still no expiry - that hole is untouched");
+        assertTrue(
+            d.currentKycHash != bytes32(0),
+            "its KYC hash is no longer zero: the credential was edited in place"
+        );
+        assertEq(
+            d.currentKycHash,
+            bytes32(uint256(1) << 248),
+            "and the value it was given is 0x01 padded, not a digest"
+        );
+
+        // A real credential's hash for contrast, so the shape claim is measured and
+        // not asserted from memory.
+        APassData memory real = IAPass(Cleanverse.APASS).getAPassData(REAL_HOLDER);
+        assertTrue(
+            real.currentKycHash != bytes32(uint256(1) << 248),
+            "a credential with real KYC does not carry the padded sentinel"
         );
     }
 
@@ -108,7 +203,8 @@ contract ForkMonadTest is Test {
         r.requireKyc = true;
         r.groups = new bytes32[](0);
 
-        Eligibility.Reason ours = Eligibility.check(Cleanverse.APASS, TIER5_NO_KYC, r);
+        address holder = requireZeroKyc();
+        Eligibility.Reason ours = Eligibility.check(Cleanverse.APASS, holder, r);
         assertEq(
             uint256(ours),
             uint256(Eligibility.Reason.NoKycBehindIt),
@@ -120,7 +216,7 @@ contract ForkMonadTest is Test {
         (bool ok, bytes memory ret) = Cleanverse.POLICY.staticcall(
             abi.encodeWithSelector(
                 IPolicy.canTransfer.selector,
-                Cleanverse.AUSDC, TIER5_NO_KYC, REAL_HOLDER, uint256(1)
+                Cleanverse.AUSDC, holder, REAL_HOLDER, uint256(1)
             )
         );
         console.log("cleanverse policy answered ok:", ok);
@@ -135,13 +231,14 @@ contract ForkMonadTest is Test {
     ///         10 by luck. An issuer wanting a low tier bar still gets the KYC guarantee.
     ///         This is why `requireKyc` is a separate switch and not folded into tier.
     function test_TheKycCheckIsIndependentOfTheTierCheck() public view {
+        address holder = requireZeroKyc();
         Eligibility.Rules memory lowBar;
         lowBar.minTier = 1;       // tier 5 clears this comfortably
         lowBar.requireKyc = true;
         lowBar.groups = new bytes32[](0);
 
         assertEq(
-            uint256(Eligibility.check(Cleanverse.APASS, TIER5_NO_KYC, lowBar)),
+            uint256(Eligibility.check(Cleanverse.APASS, holder, lowBar)),
             uint256(Eligibility.Reason.NoKycBehindIt),
             "still refused - the tier was never what caught it"
         );
@@ -152,7 +249,7 @@ contract ForkMonadTest is Test {
         noKycNeeded.groups = new bytes32[](0);
 
         assertEq(
-            uint256(Eligibility.check(Cleanverse.APASS, TIER5_NO_KYC, noKycNeeded)),
+            uint256(Eligibility.check(Cleanverse.APASS, holder, noKycNeeded)),
             uint256(Eligibility.Reason.Eligible),
             "an issuer that does not ask for KYC gets exactly what it asked for"
         );
@@ -170,7 +267,7 @@ contract ForkMonadTest is Test {
             "no pass at all"
         );
         assertEq(
-            uint256(Eligibility.check(Cleanverse.APASS, TIER5_NO_KYC, r)),
+            uint256(Eligibility.check(Cleanverse.APASS, requireZeroKyc(), r)),
             uint256(Eligibility.Reason.NoKycBehindIt),
             "a pass with nothing behind it - a different failure, reported differently"
         );
@@ -195,15 +292,16 @@ contract ForkMonadTest is Test {
         assertTrue(moved, "two fully credentialed parties transact");
         assertEq(asset.balanceOf(REAL_HOLDER_2), 250_000);
 
-        // Real holder to the tier-5 hole: refused, and it stays refused on the record.
+        // Real holder to the zero-KYC hole: refused, and it stays refused on the record.
+        address hole = requireZeroKyc();
         vm.prank(REAL_HOLDER);
-        (bool moved2, uint256 id) = desk.send(address(asset), TIER5_NO_KYC, 1);
+        (bool moved2, uint256 id) = desk.send(address(asset), hole, 1);
         assertFalse(moved2);
-        assertEq(asset.balanceOf(TIER5_NO_KYC), 0, "the hole never receives the asset");
+        assertEq(asset.balanceOf(hole), 0, "the hole never receives the asset");
 
         RefusalLedger.Decision memory d = ledger.get(id);
         assertEq(uint256(d.outcome), uint256(RefusalLedger.Outcome.Refused));
-        assertEq(d.to, TIER5_NO_KYC);
+        assertEq(d.to, hole);
         assertEq(d.chainId, 10143, "recorded against the real chain");
         assertEq(d.blockSeen, uint64(block.number));
 
@@ -215,11 +313,12 @@ contract ForkMonadTest is Test {
     /// @notice An issuer cannot mint into the hole either. Gating transfers but not
     ///         issuance is how a gated asset ends up in an ungated wallet on day one.
     function test_TheIssuerCannotMintIntoTheHole() public {
+        address hole = requireZeroKyc();
         vm.prank(issuer);
         vm.expectRevert();
-        asset.issue(TIER5_NO_KYC, 1);
+        asset.issue(hole, 1);
 
-        assertEq(asset.balanceOf(TIER5_NO_KYC), 0);
+        assertEq(asset.balanceOf(hole), 0);
         assertEq(asset.totalSupply(), 0);
     }
 
@@ -284,7 +383,7 @@ contract ForkMonadTest is Test {
         (PolicyGate.Verdict a,) =
             PolicyGate.consult(address(asset), REAL_HOLDER, REAL_HOLDER_2, 1);
         (PolicyGate.Verdict b,) =
-            PolicyGate.consult(address(asset), NO_PASS, TIER5_NO_KYC, 999999);
+            PolicyGate.consult(address(asset), NO_PASS, requireZeroKyc(), 999999);
 
         assertEq(uint256(a), uint256(PolicyGate.Verdict.NotRegistered));
         assertEq(uint256(b), uint256(PolicyGate.Verdict.NotRegistered),
