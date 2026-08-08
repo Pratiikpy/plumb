@@ -1,0 +1,1 @@
+ERROR: monad serves no historical state, so the holder set cannot be enumerated and any depth figure would rest on a holder set we guessed. Refusing to produce one. Use --from-block/--to-block to measure an explicit window instead, and read the result as bounded.

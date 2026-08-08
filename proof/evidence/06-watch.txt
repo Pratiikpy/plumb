@@ -1,0 +1,27 @@
+  recorded 32 observations at block 51,349,273 (32 answered, 0 did not)
+
+  DEAD-MAN INDEXER
+  ------------------------------------------------------------------
+  observations   64
+  assets         32
+
+  NO_BASELINE  (32)
+    SPTFIX0728      0x0e0d08c6d00b7e83084b577f9a6874be439e6d00  0 pulse(s) observed; 3 are required before a cadence exists. Silence here is unmeasured, not overdue.
+    CWRS03          0x0edd0c78ec0538ffc5486fd51364ea69c4d82f36  0 pulse(s) observed; 3 are required before a cadence exists. Silence here is unmeasured, not overdue.
+    mEURW           0x1021e5ffac9a9e6e01d34eef9198fe68d597c998  0 pulse(s) observed; 3 are required before a cadence exists. Silence here is unmeasured, not overdue.
+    RUSDC623663     0x16e5480790e4cb9fcb42a023766e67723ea97de5  0 pulse(s) observed; 3 are required before a cadence exists. Silence here is unmeasured, not overdue.
+    CWUSD           0x1a3225eb4d5eb81fcffd9cf5b554cfa3d02bad40  0 pulse(s) observed; 3 are required before a cadence exists. Silence here is unmeasured, not overdue.
+    mCETES          0x267c086e387a0fc9835a6a372f27795ff3af5b83  0 pulse(s) observed; 3 are required before a cadence exists. Silence here is unmeasured, not overdue.
+    TLNCASH         0x27e2f8eccc535b25c8366e6862b6fd3d9e83ef4e  0 pulse(s) observed; 3 are required before a cadence exists. Silence here is unmeasured, not overdue.
+    CAD             0x33115981004ae5ae1cc0fe068a4f1a171cbe78e8  0 pulse(s) observed; 3 are required before a cadence exists. Silence here is unmeasured, not overdue.
+    LGCPROP1        0x42fb845de7bbed181819af1747bb36f5850cfcb3  0 pulse(s) observed; 3 are required before a cadence exists. Silence here is unmeasured, not overdue.
+    RCP342535       0x43ad32d181b0b673cb782d8e379b3dfff4dacfdc  0 pulse(s) observed; 3 are required before a cadence exists. Silence here is unmeasured, not overdue.
+    CWRS02          0x45ffb672188008ca942e08c85d93d460948ebdec  0 pulse(s) observed; 3 are required before a cadence exists. Silence here is unmeasured, not overdue.
+    CLDT01          0x4727a40d36cda8505c42cafaad262bcf22abaeeb  0 pulse(s) observed; 3 are required before a cadence exists. Silence here is unmeasured, not overdue.
+    usdc            0x534b2f3a21130d7a60830c2df862319e593943a3  1 pulse(s) observed; 3 are required before a cadence exists. Silence here is unmeasured, not overdue.
+    CWRS01          0x56bc7d32d09e52e8091ede433dbaab554401ace6  0 pulse(s) observed; 3 are required before a cadence exists. Silence here is unmeasured, not overdue.
+    CRAIL4791       0x5813d568ebfc92f2610aa676896d05a6d68436cb  0 pulse(s) observed; 3 are required before a cadence exists. Silence here is unmeasured, not overdue.
+    … and 17 more
+
+  A dead-man indexer is longitudinal by construction: it is worth exactly as much as the number of days it has been running. One observation establishes nothing, and the tool says NO_BASELINE rather than pretending otherwise.
+

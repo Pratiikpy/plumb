@@ -1,0 +1,17 @@
+
+  CIRCULARITY — monad (chain 10143)
+  ------------------------------------------------------------------
+  nodes            32
+  pairs probed     992  (0 unreadable)
+  holding edges    0
+  graph complete   True
+
+  no cycle among the pairs that could be read
+
+  VERDICT  NO_CYCLE_IN_COMPLETE_GRAPH   claim_supported=True
+           Every one of the 992 ordered pairs among these 32 tokens was
+           readable, and none forms a cycle. Still bounded by the node set: a
+           cycle through a contract outside our universe would not appear
+           here.
+  note: The graph contains only tokens in our universe. A contract outside it cannot appear, so a cycle running through one would be invisible here.
+

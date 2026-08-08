@@ -1,0 +1,101 @@
+
+  ERC-3643 CONFORMANCE — suite 1.0.0
+  --------------------------------------------------------------------
+  token              0xaC0893567D43C3E7e6e35a72803df05416C1f20D
+  identity registry  NOT EXPOSED
+  compliance         NOT EXPOSED
+  paused             None
+  holder             0x03681955065AF6EA51660dd63e7634fd0dE4d0a8  (balance 8919998)
+
+  INTERFACE
+    [PASS]  IFACE-ERC20-NAME             exposes ERC-20 name()
+    [PASS]  IFACE-ERC20-SYMBOL           exposes ERC-20 symbol()
+    [PASS]  IFACE-ERC20-DECIMALS         exposes ERC-20 decimals()
+    [PASS]  IFACE-ERC20-TOTALSUPPLY      exposes ERC-20 totalSupply()
+    [FAIL]  IFACE-IDENTITY-REGISTRY      exposes identityRegistry()
+              the call reverted: reverted without returndata
+              spec: MUST be used in combination with an onchain Identity
+              system; IERC3643.identityRegistry()
+    [FAIL]  IFACE-COMPLIANCE             exposes compliance()
+              the call reverted: reverted without returndata
+              spec: IERC3643.compliance()
+    [FAIL]  IFACE-PAUSED                 exposes paused()
+              the call reverted: reverted without returndata
+              spec: MUST have the possibility to pause the token;
+              IERC3643.paused()
+    [FAIL]  IFACE-IS-FROZEN              exposes isFrozen(address)
+              the call reverted: reverted without returndata
+              spec: MUST be able to freeze tokens on the wallet of
+              investors, partially or totally; IERC3643.isFrozen()
+    [FAIL]  IFACE-FROZEN-TOKENS          exposes getFrozenTokens(address)
+              the call reverted: reverted without returndata
+              spec: IERC3643.getFrozenTokens() - partial freezing
+    [FAIL]  IFACE-ONCHAINID              exposes onchainID()
+              the call reverted: reverted without returndata
+              spec: IERC3643.onchainID()
+    [FAIL]  IFACE-VERSION                exposes version()
+              the call reverted: reverted without returndata
+              spec: IERC3643.version()
+    [FAIL]  IFACE-OWNER                  exposes ERC-173 owner()
+              the call reverted: reverted without returndata
+              spec: MUST define an Agent role and an Owner (token
+              issuer) role; relies on ERC-173
+    [FAIL]  IFACE-IS-AGENT               exposes IAgentRole isAgent(address)
+              the call reverted: reverted without returndata
+              spec: Any contract that fulfills the role of a Token
+              contract must be compatible with the IAgentRole interface
+    [  ? ]  IFACE-PRECHECK-ISVERIFIED    identity registry exposes isVerified(address)
+              the token does not expose a usable identityRegistry(), so
+              vectors targeting the registry cannot be run
+    [  ? ]  IFACE-PRECHECK-CANTRANSFER   compliance exposes canTransfer(address,address,uint256)
+              the token does not expose a usable compliance(), so
+              vectors targeting the compliance contract cannot be run
+    [  ? ]  IFACE-REGISTRY-CONTAINS      identity registry exposes contains(address)
+              the token does not expose a usable identityRegistry(), so
+              vectors targeting the registry cannot be run
+    [  ? ]  IFACE-REGISTRY-COUNTRY       identity registry exposes investorCountry(address)
+              the token does not expose a usable identityRegistry(), so
+              vectors targeting the registry cannot be run
+
+  WIRING
+    [  ? ]  WIRE-COMPLIANCE-BOUND        the compliance contract is actually bound to this token
+              the token does not expose a usable compliance(), so
+              vectors targeting the compliance contract cannot be run
+    [  ? ]  WIRE-COMPLIANCE-REFLEXIVE    compliance.getTokenBound() points back at this token
+              the token does not expose a usable compliance(), so
+              vectors targeting the compliance contract cannot be run
+
+  BEHAVIOUR
+    [PASS]  BEHAV-UNVERIFIED-RECEIVER    a transfer to an unverified receiver is refused
+    [  ? ]  BEHAV-PRECHECK-AGREES        the pre-check agrees with what the transfer actually does
+              no compliance contract to pre-check against
+    [  ? ]  BEHAV-PAUSED-BLOCKS          while the token is paused, transfers are refused
+              paused() is not readable
+    [  ? ]  BEHAV-FROZEN-SENDER          a frozen sender cannot transfer
+              requires a frozen counterparty or frozen balance to exist.
+              Freezing state cannot be fabricated without a fork and a
+              known storage layout for this token, so the control is
+              unobserved rather than absent.
+    [  ? ]  BEHAV-FROZEN-RECEIVER        a frozen receiver cannot be transferred to
+              requires a frozen counterparty or frozen balance to exist.
+              Freezing state cannot be fabricated without a fork and a
+              known storage layout for this token, so the control is
+              unobserved rather than absent.
+    [  ? ]  BEHAV-FREE-BALANCE           frozen tokens are excluded from transferable balance
+              requires a frozen counterparty or frozen balance to exist.
+              Freezing state cannot be fabricated without a fork and a
+              known storage layout for this token, so the control is
+              unobserved rather than absent.
+
+  CONTROL
+    [PASS]  CTRL-POSITIVE                positive control - some transfer this token genuinely allows must succeed
+    [PASS]  CTRL-NEGATIVE                negative control - an address with no identity must be refused
+
+  7 passed   9 failed   11 not observable   0 n/a
+  16 of 27 vectors were executable
+  controls: positive=PASS  negative=PASS
+
+  VERDICT  NON_CONFORMANT
+           9 MUST-level vector(s) failed. Each cites the ERC-3643 clause it
+           derives from.
+

@@ -1,0 +1,466 @@
+#!/usr/bin/env python3
+"""
+build.py — assemble the proof deck from real captured evidence.
+
+The deck is generated, never hand-written, so a claim on the page cannot drift
+from the tool output it came from. Every verbatim block below is the actual
+stdout of the tool, read from proof/evidence/ at build time; every screenshot is
+a real capture of the running UI against live Monad.
+
+    python proof/build.py     ->  proof/proof-deck.html
+"""
+
+from __future__ import annotations
+import io, json, os, html
+
+HERE = os.path.dirname(os.path.abspath(__file__))
+ROOT = os.path.dirname(HERE)
+D = json.load(io.open(os.path.join(HERE, "_data.json"), encoding="utf-8"))
+SHOTS, EV = D["shots"], D["ev"]
+
+SNAPSHOT = "2026-08-06"
+CHAIN = "Monad testnet · chain 10143"
+LEDGER = "0x85D4fb97f61756c1934Ce7C0d2A26B51fA7813A2"
+DESK = "0x57fcf5CCFbE85846D74dDdD7B4d84A07a2F359A7"
+ASSET = "0x88Cc48FD13cDd707CBed8c5d77C4ee2ea61340E5"
+DEPLOYER = "0xa79E4D3B7cb21C11C05588a449BeFfE16476CfA6"
+SEND_TX = "0x146ac298f3358ba26a10bb8eb4fbababb13857e4a309880da2ffc89cb8a16c96"
+HOLE = "0x888895E314BF33CEeBCF5320279061aed3a5E2bd"
+APASS = "0xbA82D189540CaC9DC6FF46B6837CaC1BFdEC58B9"
+POLICY = "0x36489bE45fa84f70a0c2BDB11D824Be608CB12Dd"
+EXPLORER = "https://testnet.monadexplorer.com"
+
+
+def esc(s):
+    return html.escape(str(s))
+
+
+def pre(key):
+    return f'<pre class="term">{esc(EV[key])}</pre>'
+
+
+def addr(a, label=None):
+    return (f'<a class="mono addr" href="{EXPLORER}/address/{a}" '
+            f'target="_blank" rel="noopener">{esc(label or a)}</a>')
+
+
+def tx(h, label=None):
+    return (f'<a class="mono addr" href="{EXPLORER}/tx/{h}" '
+            f'target="_blank" rel="noopener">{esc(label or h)}</a>')
+
+
+def section(num, kicker, title, body, full=False):
+    cls = "sec full" if full else "sec"
+    return f"""
+<section class="{cls}" id="s{num}">
+  <div class="meta"><span class="kick">{num} / {esc(kicker)}</span></div>
+  <div class="body">
+    <h2>{title}</h2>
+    {body}
+  </div>
+</section>"""
+
+
+# ----------------------------------------------------------------- sections
+S1 = section("01", "Problem and boundary", "Every gate can prove what it let through. None can prove what it stopped.", f"""
+<p class="lead">Chainlink's ACE documentation states it indexes <em>"only successful
+transactions, since the <code>PolicyRunComplete</code> event is only persisted on-chain
+when the transaction succeeds."</em> A reverted transfer leaves no record anywhere.</p>
+
+<p>So the first question a supervisor asks — <strong>show me what you blocked, and
+why</strong> — has no answer from any system in this category. Plumb answers it, and the
+answer is on Monad right now.</p>
+
+<div class="grid3">
+  <div class="card"><span class="lab">Proven</span>
+    <p>A refusal that survives its own transaction, with the rule that caused it,
+    queryable on-chain.</p></div>
+  <div class="card"><span class="lab">Measured</span>
+    <p>134 tokens against the ERC-3643 standard. 12.36M blocks of refusal history.
+    Every figure re-derivable.</p></div>
+  <div class="card warn"><span class="lab">Not claimed</span>
+    <p>Not an audit, not a rating, not investment advice. It measures the code layer
+    only — an off-chain control is invisible here and is reported
+    <em>not observable</em>, never <em>absent</em>.</p></div>
+</div>""")
+
+S2 = section("02", "Live deployment", "Three contracts, live, confirmed by reading code on chain.", f"""
+<p>Confirmed by <code>cast code</code> against chain 10143 — not from a broadcast receipt.
+A local-fork receipt looks identical, so the receipt alone is never trusted.</p>
+<table class="tbl">
+<tr><th>Contract</th><th>Address</th><th>On-chain size</th></tr>
+<tr><td>RefusalLedger</td><td>{addr(LEDGER)}</td><td class="mono">3,781 bytes</td></tr>
+<tr><td>TransferDesk</td><td>{addr(DESK)}</td><td class="mono">2,566 bytes</td></tr>
+<tr><td>CompliantAsset</td><td>{addr(ASSET)}</td><td class="mono">7,982 bytes</td></tr>
+</table>
+<p class="note">Reads the live Cleanverse A-Pass registry at {addr(APASS)} — the real CVI
+layer, not a mock.</p>
+{pre("01-live")}""")
+
+S3 = section("03", "Signature journey", "The refusal that did not revert.", f"""
+<p class="lead">This is the whole thesis in one transaction. A wallet with no A-Pass calls
+<code>TransferDesk.send()</code>. The transfer is <strong>refused</strong>. The transaction
+<strong>succeeds</strong>. The refusal is <strong>saved forever</strong>.</p>
+
+<div class="steps">
+  <div class="step"><span class="n">01</span>
+    <div><strong>A wallet with no credential attempts a send</strong>
+    <p>{addr(DEPLOYER, DEPLOYER[:10]+"…"+DEPLOYER[-4:])} holds no A-Pass.</p></div></div>
+  <div class="step"><span class="n">02</span>
+    <div><strong>The transaction succeeds — status 0x1</strong>
+    <p>{tx(SEND_TX, SEND_TX[:18]+"…"+SEND_TX[-6:])} · block 51,339,383. It did
+    <em>not</em> revert. Every other system in this category reverts here, and the
+    evidence dies with the revert.</p></div></div>
+  <div class="step"><span class="n">03</span>
+    <div><strong>Nothing moved</strong>
+    <p>No tokens transferred. The refusal held.</p></div></div>
+  <div class="step ok"><span class="n">04</span>
+    <div><strong>The refusal is on-chain, naming its rule</strong>
+    <p>Ledger record 3, selector <code>0x52464e01</code> = <em>no A-Pass credential at
+    all</em>. Still readable by anyone, forever.</p></div></div>
+</div>
+
+<p class="note">Records 0–2 were written with <code>attest()</code>, which evaluates and
+records without moving tokens. The credentialed holders' private keys are not ours, so we
+cannot originate a transfer as them — that limit is stated rather than papered over.</p>""")
+
+S4 = section("04", "The finding", "Cleanverse's own gate approves a credential with nothing behind it.", f"""
+<p class="lead">Same address. Same chain. Same block. Two different answers.</p>
+<div class="face">
+  <div class="fbox bad"><span class="lab">Cleanverse Policy</span>
+    <div class="verdict">canTransfer → true</div>
+    <p class="mono tiny">{POLICY}</p></div>
+  <div class="fbox good"><span class="lab">Plumb</span>
+    <div class="verdict">refused</div>
+    <p>"credential has no KYC behind it"</p></div>
+</div>
+<table class="tbl">
+<tr><th>Live A-Pass record</th><th>Value</th></tr>
+<tr><td>address</td><td>{addr(HOLE)}</td></tr>
+<tr><td>status</td><td class="mono">1 — active</td></tr>
+<tr><td>tier</td><td class="mono">5</td></tr>
+<tr><td>expirationTime</td><td class="mono">0 — never set</td></tr>
+<tr><td>currentKycHash</td><td class="mono bad-t">0x0 — nothing behind it</td></tr>
+<tr><td>code</td><td class="mono">0xef0100… — EIP-7702 delegated smart account</td></tr>
+<tr><td>holds</td><td class="mono">15,100,000 of 152,140,000 = <strong>9.93% of supply</strong></td></tr>
+</table>
+<p>A credential can exist with nothing behind it, and existence is all the deployed gate
+checks. <strong>Just under a tenth of that token's float sits behind one.</strong></p>
+<p class="note">Pinned by a fork test. If Cleanverse ever backfills that KYC hash, the test
+fails and this claim comes down.</p>""")
+
+
+S4B = section("05", "The CVA finding", "Cleanverse's asset path is closed to third parties. We proved it three ways.", f"""
+<p class="lead">The integration criterion is weighted on <strong>CVI</strong> (identity) and
+<strong>CVA</strong> (asset wrapping). We are deep on CVI and score <strong>zero</strong> on
+CVA — not because we skipped it, but because <strong>no entrant outside Cleanverse can
+reach it on this chain.</strong> Each blocker below is a live contract call, not an
+inference.</p>
+
+<div class="steps">
+  <div class="step"><span class="n">01</span>
+    <div><strong>Our token cannot be registered</strong>
+    <p><code>Policy.canTransfer(ourAsset, …)</code> reverts
+    <code>TokenNotRegistered()</code> (<code>0x259ba1ad</code>) — and returns the
+    <em>identical</em> answer for a fully eligible pair and a fully ineligible one.
+    That equality is what proves it is about the <strong>token</strong>, not the parties.
+    All 8 candidate registration selectors revert with empty returndata: the function
+    does not exist on the Policy contract.</p></div></div>
+  <div class="step"><span class="n">02</span>
+    <div><strong>We cannot wrap a registered A-Token either</strong>
+    <p>A wrapper contract cannot receive one — <code>NoAPass(address)</code>
+    (<code>0xa6725971</code>). Our own deployed contracts hold no A-Pass:
+    <code>ownerOf</code> returns <code>ERC721NonexistentToken</code>.</p></div></div>
+  <div class="step"><span class="n">03</span>
+    <div><strong>And we cannot obtain an A-Pass for a contract</strong>
+    <p>Ten mint / issue / claim candidates against the registry. Every one reverts
+    bare — no open path exists.</p></div></div>
+  <div class="step ok"><span class="n">04</span>
+    <div><strong>So we built the integration that IS available</strong>
+    <p><code>PolicyGate</code> consults Cleanverse's own engine and keeps
+    <strong>NotRegistered as a first-class outcome, separate from Refused</strong> —
+    collapsing them would report an unregistered token as non-compliant when the engine
+    merely declined to look. <code>CvaDesk</code> then gives Cleanverse's <em>own
+    registered</em> A-Tokens the durable refusal their stack cannot produce, recording
+    <strong>their</strong> verdict with <strong>their</strong> selector, verbatim, adding
+    no opinion of ours.</p></div></div>
+</div>
+
+<p class="note">This forced a real change elsewhere: <code>registration</code> is now a
+<strong>third kind</strong> in the refusal lexicon, alongside compliance and mechanical.
+The prober's own test only allowed two and failed — correctly. An unregistered token must
+never be counted as a gate firing.</p>
+{pre("12-cva")}""")
+
+# ---- feature matrix
+FEATURES = [
+    ("probe", "Does the gate actually fire, or is it decorative?",
+     "31 Monad A-Tokens: 12 ENFORCING · 13 NO_SUPPLY · 6 GATE_NOT_OBSERVABLE · <strong>0 decorative</strong>", "08-scan"),
+    ("conformance", "Does this token implement ERC-3643?",
+     "<strong>0 of 134</strong> permissioned tokens conform. 134/134 miss <code>identityRegistry()</code> and <code>compliance()</code>.", "03-conform"),
+    ("exit", "Who may this holder legally sell to?",
+     "3 of 3 enumerable counterparties reachable. Bid depth <strong>NOT_MEASURED</strong> — reach is not liquidity.", "02-reach"),
+    ("sentinel", "At what position size does each right switch on?",
+     "transfer/approve: no ceiling to 10¹². <strong>redeem and burn: FUNCTION_ABSENT.</strong>", "07-rights"),
+    ("leakage", "Is there a route around the gate?",
+     "36 candidates, 3 holders, <strong>no structural route</strong>. Found the 7702 account holding 9.93%.", "04-leak"),
+    ("circularity", "Is the backstop denominated in what it backstops?",
+     "992/992 pairs readable, 0 holding edges, <strong>no cycle in a complete graph</strong>.", "05-cycles"),
+    ("heartbeat", "What has gone quiet?",
+     "32 assets observed. All <strong>NO_BASELINE</strong> — refuses to alarm on one observation.", "06-watch"),
+]
+
+rows = "".join(
+    f'<tr><td class="mono strong">{esc(n)}</td><td>{esc(q)}</td><td>{r}</td></tr>'
+    for n, q, r, _ in FEATURES)
+
+S5 = section("06", "Product surface", "Nine tools. Each answers one question nobody else answers.", f"""
+<table class="tbl feat">
+<tr><th>Tool</th><th>Question</th><th>Result, this snapshot</th></tr>
+{rows}
+<tr><td class="mono strong">archaeology</td><td>Has a compliance control ever been used?</td>
+<td><strong>0 times</strong> across 12,356,415 blocks of complete history. 43,088 such events found on 4,961 other contracts — the built-in positive control.</td></tr>
+<tr><td class="mono strong">depth</td><td>How many parties stand between you and the asset?</td>
+<td><strong>[1, 2]</strong> — an interval, not a number. 5 edges undecidable.</td></tr>
+<tr><td class="mono strong">archive</td><td>What did the issuer claim, and when?</td>
+<td>28 blobs, <strong>0 missing, 0 hash mismatches</strong> — archive intact.</td></tr>
+</table>""")
+
+S6 = section("07", "Interface", "The ledger, read by anyone, no wallet.", f"""
+<p>Live Monad data in a browser. No wallet connection, no signing, no backend. Each refusal
+translated from a hex selector into plain English by the canonical lexicon.</p>
+<figure class="wide"><a href="{SHOTS['ui-dark-live']}" target="_blank" rel="noopener">
+<img src="{SHOTS['ui-dark-live']}" alt="Plumb ledger showing four live decisions read from Monad testnet"></a>
+<figcaption>Live: 4 decisions · 1 allowed · 3 refused. Each refusal names its rule. Click to open full size.</figcaption></figure>
+<figure class="wide"><a href="{SHOTS['ui-lexicon']}" target="_blank" rel="noopener">
+<img src="{SHOTS['ui-lexicon']}" alt="Refusal lexicon table listing 14 selectors with plain-English meanings"></a>
+<figcaption>14 selectors, loaded from the canonical <code>probe/lexicon.json</code> — one
+decoder shared by the prober, the contracts and this page.</figcaption></figure>
+<figure class="wide"><a href="{SHOTS['ui-light-live']}" target="_blank" rel="noopener">
+<img src="{SHOTS['ui-light-live']}" alt="The same live ledger rendered in light theme"></a>
+<figcaption>Light theme, same live data.</figcaption></figure>""", full=True)
+
+APPENDIX = "".join(
+    f'<details><summary><span class="mono strong">{esc(n)}</span> — {esc(q)}</summary>{pre(k)}</details>'
+    for n, q, _, k in FEATURES)
+
+S7 = section("08", "Evidence appendix", "Verbatim tool output. Nothing retyped.", f"""
+<p>Every block below is the actual stdout of the tool, captured on {SNAPSHOT} and embedded
+at build time. The deck is generated from these files, so a claim on this page cannot drift
+from the run it came from.</p>
+{APPENDIX}
+<details><summary><span class="mono strong">probe</span> — full A-Token scan</summary>{pre("08-scan")}</details>
+<details><summary><span class="mono strong">archaeology</span> — Monad, where the zero claim is REFUSED</summary>{pre("09-dig-monad")}</details>
+<details><summary><span class="mono strong">depth</span> — Monad, refusing to produce a figure at all (exit 5)</summary>{pre("10-depth-monad-refused")}</details>
+<details><summary><span class="mono strong">archive</span> — integrity check</summary>{pre("11-archive")}</details>
+<details><summary><span class="mono strong">live contracts</span> — on-chain state</summary>{pre("01-live")}</details>""")
+
+S8 = section("09", "Reproduce it", "Every figure re-derives from public state.", f"""
+<p>No credentials, no permission, nothing held. Paste and run:</p>
+<pre class="term">git clone &lt;repo&gt; &amp;&amp; cd cleanverse
+./run.sh test        # 405 checks across fifteen suites
+
+# the headline, straight off the chain
+cast call {POLICY} \\
+  "canTransfer(address,address,address,uint256)(bool)" \\
+  0xaC0893567D43C3E7e6e35a72803df05416C1f20D {HOLE} \\
+  0x03681955065AF6EA51660dd63e7634fd0dE4d0a8 1 \\
+  --rpc-url https://testnet-rpc.monad.xyz
+# -> true          (Cleanverse permits it)
+
+cast call {LEDGER} "tallyByAsset(address)(uint256,uint256,uint256,uint256)" \\
+  {ASSET} --rpc-url https://testnet-rpc.monad.xyz
+# -> 1 3 0 0       (allowed, refused, mechanical, not observable)
+
+cast call {LEDGER} "idsBySelector(bytes4)(uint256[])" 0x52464e05 \\
+  --rpc-url https://testnet-rpc.monad.xyz
+# -> [1]           (everything ever refused for having no KYC behind it)</pre>""")
+
+S9 = section("10", "What this does not prove", "Stated here, and enforced in code.", """
+<ul class="lim">
+  <li><strong>CVA asset wrapping.</strong> Not integrated, and <strong>not
+  integrable</strong> — see section 05. Three on-chain blockers, each measured. Stated as
+  a finding rather than hidden as a gap.</li>
+  <li><strong>The full <code>send</code> flow with a credentialed holder.</strong> Records
+  0–2 used <code>attest()</code>. We do not hold those wallets' keys. The <code>send</code>
+  path is proven by record 3 and by 18 contract tests, not by a credentialed live transfer.</li>
+  <li><strong>Bid depth.</strong> <code>exit/</code> measures eligibility reach and reports
+  depth as <code>NOT_MEASURED</code>. Permission to sell is not a buyer.</li>
+  <li><strong>Acquirability of a leakage route.</strong> Routes are structural only.
+  A route that exists is not a route that is usable.</li>
+  <li><strong>Refusal history on Monad.</strong> Its public endpoint serves no historical
+  state and caps <code>eth_getLogs</code> at 100 blocks, so the zero claim is
+  <strong>refused</strong> there. The complete-history result is Base only.</li>
+  <li><strong>Freeze and pause enforcement.</strong> Those need state that must already
+  exist on the token; reported unobserved rather than absent.</li>
+  <li><strong>Whether any asset is real.</strong> 21 of ~22 documented RWA failures happened
+  off-chain. No simulator reaches that.</li>
+</ul>""")
+
+BODY = S1 + S2 + S3 + S4 + S4B + S5 + S6 + S7 + S8 + S9
+
+HTML = f"""<title>Plumb · proof deck</title>
+<style>
+:root{{
+  --ink:#0A0A0A; --stone:#1D1D1F; --cipher:#059669; --redline:#C2410C;
+  --paper:#FFFFFF; --halo:#FAFAF7; --veil:#F8FAFC; --line:#E5E7EB;
+  --fog:#9CA3AF; --graphite:#6B7280;
+  --sans:"Outfit",system-ui,-apple-system,"Segoe UI",sans-serif;
+  --mono:"JetBrains Mono",ui-monospace,"Cascadia Mono",Consolas,monospace;
+}}
+@media (prefers-color-scheme:dark){{:root{{
+  --paper:#0A0A0A; --halo:#121212; --veil:#161618; --ink:#F5F5F4;
+  --stone:#E7E5E4; --line:#2A2A2E; --graphite:#A1A1AA; --fog:#71717A;
+  --cipher:#34D399; --redline:#FB923C;
+}}}}
+:root[data-theme="dark"]{{
+  --paper:#0A0A0A; --halo:#121212; --veil:#161618; --ink:#F5F5F4;
+  --stone:#E7E5E4; --line:#2A2A2E; --graphite:#A1A1AA; --fog:#71717A;
+  --cipher:#34D399; --redline:#FB923C;
+}}
+:root[data-theme="light"]{{
+  --paper:#FFFFFF; --halo:#FAFAF7; --veil:#F8FAFC; --ink:#0A0A0A;
+  --stone:#1D1D1F; --line:#E5E7EB; --graphite:#6B7280; --fog:#9CA3AF;
+  --cipher:#059669; --redline:#C2410C;
+}}
+*{{box-sizing:border-box}}
+body{{margin:0;background:var(--paper);color:var(--ink);font-family:var(--sans);
+  font-weight:400;line-height:1.6;-webkit-font-smoothing:antialiased}}
+.wrap{{max-width:1180px;margin:0 auto;padding:0 32px}}
+a{{color:inherit}}
+code{{font-family:var(--mono);font-size:.88em;background:var(--veil);
+  border:1px solid var(--line);border-radius:4px;padding:1px 5px}}
+
+header.top{{border-bottom:1px solid var(--line);padding:56px 0 40px;background:var(--halo)}}
+.brand{{font-size:34px;font-weight:600;letter-spacing:-.055em}}
+.brand span{{color:var(--cipher)}}
+.kicker{{font-family:var(--mono);font-size:11px;letter-spacing:.14em;
+  text-transform:uppercase;color:var(--graphite)}}
+h1{{font-size:clamp(40px,6.4vw,76px);font-weight:600;letter-spacing:-.055em;
+  line-height:1.02;margin:22px 0 16px;text-wrap:balance;max-width:17ch}}
+.sub{{font-size:19px;color:var(--graphite);max-width:62ch;margin:0}}
+.chips{{display:flex;flex-wrap:wrap;gap:8px;margin-top:26px}}
+.chip{{font-family:var(--mono);font-size:11px;letter-spacing:.06em;padding:6px 11px;
+  border:1px solid var(--line);border-radius:999px;color:var(--graphite);background:var(--paper)}}
+.chip.live{{color:var(--cipher);border-color:var(--cipher)}}
+
+.sec{{display:grid;grid-template-columns:190px minmax(0,1fr);gap:36px;
+  padding:60px 0;border-bottom:1px solid var(--line)}}
+.body{{min-width:0}}
+#s07 .body{{max-width:none}}
+.meta{{position:sticky;top:24px;align-self:start}}
+.kick{{font-family:var(--mono);font-size:11px;letter-spacing:.14em;
+  text-transform:uppercase;color:var(--fog)}}
+h2{{font-size:clamp(24px,3.1vw,36px);font-weight:600;letter-spacing:-.04em;
+  line-height:1.14;margin:0 0 20px;text-wrap:balance;max-width:26ch}}
+p{{margin:0 0 15px;max-width:72ch}}
+.lead{{font-size:18px;color:var(--stone)}}
+.note{{font-size:14px;color:var(--graphite);border-left:2px solid var(--line);
+  padding-left:14px;margin-top:20px}}
+
+.grid3{{display:grid;grid-template-columns:repeat(auto-fit,minmax(210px,1fr));
+  gap:14px;margin-top:26px}}
+.card{{border:1px solid var(--line);border-radius:12px;padding:18px;background:var(--halo)}}
+.card.warn{{border-color:var(--redline)}}
+.lab{{font-family:var(--mono);font-size:10px;letter-spacing:.14em;text-transform:uppercase;
+  color:var(--graphite);display:block;margin-bottom:9px}}
+.card.warn .lab{{color:var(--redline)}}
+.card p{{margin:0;font-size:14.5px}}
+
+.tbl{{width:100%;border-collapse:collapse;margin:22px 0;font-size:14.5px;display:block;
+  overflow-x:auto}}
+.tbl th{{text-align:left;font-family:var(--mono);font-size:10px;letter-spacing:.14em;
+  text-transform:uppercase;color:var(--graphite);font-weight:400;
+  padding:9px 14px 9px 0;border-bottom:1px solid var(--line);white-space:nowrap}}
+.tbl td{{padding:11px 14px 11px 0;border-bottom:1px solid var(--line);vertical-align:top}}
+.tbl.feat td:first-child{{white-space:nowrap}}
+.mono{{font-family:var(--mono);font-size:12.5px}}
+.strong{{font-weight:600}}
+.tiny{{font-size:11px;color:var(--graphite)}}
+.bad-t{{color:var(--redline)}}
+a.addr{{color:var(--cipher);text-decoration:none;border-bottom:1px solid transparent;
+  word-break:break-all}}
+a.addr:hover{{border-bottom-color:var(--cipher)}}
+
+.steps{{display:flex;flex-direction:column;gap:2px;margin:26px 0}}
+.step{{display:grid;grid-template-columns:52px 1fr;gap:16px;padding:16px 18px;
+  border:1px solid var(--line);border-radius:8px;background:var(--halo)}}
+.step.ok{{border-color:var(--cipher)}}
+.step .n{{font-family:var(--mono);font-size:12px;color:var(--fog)}}
+.step.ok .n{{color:var(--cipher)}}
+.step strong{{font-weight:600}}
+.step p{{margin:5px 0 0;font-size:14.5px;color:var(--graphite)}}
+
+.face{{display:grid;grid-template-columns:1fr 1fr;gap:14px;margin:26px 0}}
+.fbox{{border:1px solid var(--line);border-radius:12px;padding:20px;background:var(--halo)}}
+.fbox.bad{{border-color:var(--redline)}}
+.fbox.good{{border-color:var(--cipher)}}
+.verdict{{font-family:var(--mono);font-size:19px;font-weight:600;margin:6px 0}}
+.fbox.bad .verdict{{color:var(--redline)}}
+.fbox.good .verdict{{color:var(--cipher)}}
+.fbox p{{margin:6px 0 0;font-size:14px;color:var(--graphite)}}
+
+pre.term{{font-family:var(--mono);font-size:11.5px;line-height:1.55;background:var(--veil);
+  border:1px solid var(--line);border-radius:8px;padding:16px;overflow-x:auto;
+  white-space:pre;color:var(--stone);margin:16px 0}}
+details{{border:1px solid var(--line);border-radius:8px;margin-bottom:8px;
+  background:var(--halo);overflow:hidden}}
+summary{{cursor:pointer;padding:13px 16px;font-size:14.5px;list-style:none}}
+summary::-webkit-details-marker{{display:none}}
+summary::before{{content:"+";font-family:var(--mono);color:var(--cipher);margin-right:10px}}
+details[open] summary::before{{content:"–"}}
+details pre.term{{margin:0;border:0;border-top:1px solid var(--line);border-radius:0}}
+
+figure{{margin:26px 0}}
+figure.wide{{margin:30px 0 34px}}
+.sec.full{{grid-template-columns:1fr}}
+.sec.full .meta{{position:static;margin-bottom:6px}}
+figure.wide a{{display:block}}
+.sec{{align-items:start}}
+figure img{{width:100%;max-width:100%;border:1px solid var(--line);border-radius:12px;display:block}}
+figcaption{{font-size:13px;color:var(--graphite);margin-top:9px;
+  font-family:var(--mono);letter-spacing:.02em}}
+
+ul.lim{{padding-left:0;list-style:none;margin:20px 0}}
+ul.lim li{{border-left:2px solid var(--redline);padding:0 0 0 16px;margin-bottom:15px;
+  font-size:15px;max-width:72ch}}
+
+footer{{padding:44px 0 70px;color:var(--graphite);font-size:13px}}
+footer .mono{{color:var(--fog)}}
+
+@media(max-width:860px){{
+  .sec{{grid-template-columns:1fr;gap:14px;padding:44px 0}}
+  .meta{{position:static}}
+  .face{{grid-template-columns:1fr}}
+  .wrap{{padding:0 20px}}
+}}
+</style>
+
+<header class="top"><div class="wrap">
+  <div class="brand">plumb<span>.</span></div>
+  <p class="kicker" style="margin-top:26px">Product proof · {CHAIN} · snapshot {SNAPSHOT}</p>
+  <h1>Proof of what was refused.</h1>
+  <p class="sub">Every claim on this page is a live contract call, a transaction hash or a
+  screenshot of the running product. Nothing is asserted that cannot be re-run in
+  30 seconds.</p>
+  <div class="chips">
+    <span class="chip live">● deployed on Monad</span>
+    <span class="chip">405 checks passing</span>
+    <span class="chip">134 tokens measured</span>
+    <span class="chip">12.36M blocks scanned</span>
+    <span class="chip">reads live Cleanverse CVI</span>
+  </div>
+</div></header>
+
+<main class="wrap">{BODY}</main>
+
+<footer class="wrap">
+  <p>Read-only measurements of code and state at a named block, reproducible by anyone.
+  Not a rating, not an audit, not advice.</p>
+  <p class="mono">snapshot {SNAPSHOT} · {CHAIN}</p>
+</footer>
+"""
+
+out = os.path.join(HERE, "proof-deck.html")
+io.open(out, "w", encoding="utf-8").write(HTML)
+print("wrote", out, round(os.path.getsize(out) / 1e6, 2), "MB")

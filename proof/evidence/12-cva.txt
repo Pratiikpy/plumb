@@ -1,0 +1,34 @@
+== CVA: is the asset path open to a third party? ==
+   measured on Monad testnet 10143, 2026-08-06
+
+-- 1. registration status
+   isTokenRegistered(cleanverse aUSDC) : true
+   isTokenRegistered(our asset)        : false
+
+-- 2. the engine rules on theirs
+   canTransfer(aUSDC, credentialed -> credentialed) : true
+
+-- 3. and refuses to rule on ours - SAME answer for opposite pairs
+   canTransfer(ours, eligible   -> eligible)   : 0x259ba1ad
+   canTransfer(ours, NO-PASS    -> tier5)      : 0x259ba1ad
+   0x259ba1ad = TokenNotRegistered()   [4byte registry + cast sig, both agree]
+   -> identical for an eligible and an ineligible pair, so it is about the TOKEN
+
+-- 4. no registration function exists on Policy (bare revert = absent)
+   registerToken(address)     0x09824a80   0x = absent
+   addToken(address)          0xd48bfca7   0x = absent
+   register(address)          0x4420e486   0x = absent
+   setRule(address,bytes)     0x1961f874   0x = absent
+
+-- 5. nor can a wrapper hold a registered A-Token
+   canTransfer(aUSDC, credentialed -> OUR CONTRACT) : 0xa6725971
+   0xa6725971 = NoAPass(address)  - a plain contract holds no A-Pass
+   ownerOf(passId(our contract))                    : 0x7e273289
+   0x7e273289 = ERC721NonexistentToken(uint256)
+
+-- 6. and no mint path exists on the A-Pass registry (all absent)
+   mint(address) issue(address) safeMint(address) selfIssue() requestPass()
+   claim() mint(address,uint256) issueAPass(address) createAPass(address)
+   register(address)  -> 10 candidates, every one reverts bare
+
+CONCLUSION: CVA is closed to third parties on this chain. Not skipped - unreachable.

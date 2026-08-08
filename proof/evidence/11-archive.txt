@@ -1,0 +1,5 @@
+  blobs referenced : 28
+  missing          : 0
+  hash mismatch    : 0
+
+  every blob matches its hash — archive intact

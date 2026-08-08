@@ -1,0 +1,7 @@
+== live contract state ==
+ledger total     : 4
+tally a/r/m/n    : 1 3 0 0 
+insolvency       : "You are a general unsecured creditor. You rank behind secured creditors and may recover little or nothing."
+price basis      : "Last executed on-chain trade of this token. Not a valuation, and not the underlying's price."
+redemption       : "No redemption is offered. Your only exit is selling to another eligible holder, if one exists."
+totalSupply      : 1000000 [1e6]

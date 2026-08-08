@@ -1,0 +1,27 @@
+  scanning blocks 51,355,649..51,358,648 in 30 chunks of 100
+
+  REFUSAL ARCHAEOLOGY — monad (chain 10143)
+  --------------------------------------------------------------------
+  head block            51,358,648
+  historical state      NOT SERVED
+  eth_getLogs cap       100 blocks
+  range                 51,355,649..51,358,648 (3,000 blocks)
+  basis                 the most recent 3000 blocks, as requested
+  chunks                30  (0 failed)
+  COVERAGE              100.0%
+
+  compliance actions found: 0
+         0  AddressFrozen(address,bool,address)
+         0  TokensFrozen(address,uint256)
+         0  TokensUnfrozen(address,uint256)
+         0  RecoverySuccess(address,address,address)
+         0  Paused(address)
+         0  Unpaused(address)
+         0  IdentityRemoved(address,address)
+         0  CountryUpdated(address,uint16)
+
+  claim supported: False
+    0 compliance action(s) found across 100.0% of the scanned range.
+    THIS DOES NOT SUPPORT A 'NEVER HAPPENED' CLAIM. A zero here is an
+    absence of scanning, not an absence of events.
+

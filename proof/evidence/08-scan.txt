@@ -1,0 +1,12 @@
+scanning 31 A-Tokens on monad via http://127.0.0.1:8546
+
+  VERDICT                COUNT
+  NO_SUPPLY              13
+  ENFORCING              12
+  GATE_NOT_OBSERVABLE    6
+
+  unknown selectors needing lexicon entries:
+    0x9742a8f1  x4
+    0x51d86cca  x1
+
+  wrote C:\Users\prate\cleanverse\probe\results\scan-monad.json
