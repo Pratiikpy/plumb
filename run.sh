@@ -72,7 +72,7 @@ kill_proc(){
 need(){ command -v "$1" >/dev/null 2>&1 || die "$1 not found. Install foundry: https://getfoundry.sh"; }
 
 # ------------------------------------------------------------------ tests
-cmd_test(){
+_run_suites(){
   local fail=0
   say "probe — unit"
   ( cd probe && $PY -W error::ResourceWarning -m unittest discover -s test ) || fail=1
@@ -176,6 +176,23 @@ sys.exit(0 if s.connect_ex(('127.0.0.1',$REGISTER_QA_PORT))==0 else 1)" && break
   [ $fail -eq 0 ] && printf '\033[32m  ALL SUITES PASSED\033[0m\n' \
                   || printf '\033[31m  SOMETHING FAILED — do not publish from this build\033[0m\n'
   return $fail
+}
+
+# The gate records what it ran. Test totals used to be typed into the README,
+# SUBMISSION.md and the proof deck's builder independently, and they disagreed —
+# the proof deck advertised "405 checks passing / 134 tokens measured" for two days
+# after the register had moved to 292 tokens, because a number typed into a builder
+# cannot notice that the thing it describes has changed.
+#
+# Totals are recorded only from a log that says ALL SUITES PASSED, so a green count
+# can never come from a red run.
+cmd_test(){
+  _run_suites 2>&1 | tee .gate.log
+  local st=${PIPESTATUS[0]}
+  if [ "$st" -eq 0 ]; then
+    $PY tools/gate_totals.py .gate.log || return 1
+  fi
+  return "$st"
 }
 
 # ------------------------------------------------------------------ fork
@@ -367,6 +384,18 @@ cmd_register_publish(){
     return 1
   }
   $PY register/audit.py --data register/register.json --out register/site >/dev/null || return 1
+
+  # The proof deck is linked from the README and served from ui/, and its figures
+  # come from register.json and the gate's own totals. It shipped "405 checks
+  # passing / 134 tokens measured" for two days after the register reached 292,
+  # because the builder wrote proof/ and the internet served a hand-made copy in
+  # ui/. It is rebuilt here so the deployed copy cannot lag its source.
+  #
+  # It cannot live in `test`: its check counts come FROM that run, so the gate
+  # would have to finish before the page it validates could be built.
+  say "rebuilding the proof deck from register.json and the gate totals"
+  $PY proof/build.py >/dev/null || return 1
+
   say "syncing register into the deployed tree"
   rm -rf ui/register
   cp -r register/site ui/register
