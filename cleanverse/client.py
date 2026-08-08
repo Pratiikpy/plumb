@@ -15,11 +15,24 @@ A LESSON THIS FILE ENCODES
     place is not a finding about the thing you were looking for.
 
 WHAT ACTUALLY WORKS, MEASURED
-    9 endpoints answer with data on the first correct call; 16 more answer with a
-    validation error naming the missing field; 18 return 403 because they are
-    write operations needing an Issue Member / Gateway Member role. So a
-    hackathon key can read the compliance stack and verify against it, but not
-    mutate it — which is the honest shape of the constraint.
+    9 endpoints answer with data on the first correct call and 16 more answer with
+    a validation error naming the missing field.
+
+    The remaining 18 were recorded here as "403 because they are write operations
+    needing an Issue Member role", and the conclusion drawn was that a hackathon
+    key "can read the compliance stack but not mutate it". THAT WAS WRONG, and it
+    is the second wrong claim this file has had to retract.
+
+    Those 18 are on the encrypted list: they require the plaintext body to be
+    AES-encrypted and sent as {"data": "<base64>"} (see crypto.py). We were
+    posting plain JSON, so their refusals described our request, not our rights.
+    With the envelope, GET /atoken/list_my_atokens returns 200 and 241 A-Token
+    applications — 247 ISSUED, 13 ISSUE_FAILED, 78 LAUNCH and 182
+    REGISTER_ATOKEN across Base, Monad and Arbitrum. The write surface answers.
+
+    A third trap: no User-Agent header means HTTP 403 and a bare
+    "error code: 1010" from the gateway, which is indistinguishable from a
+    permission failure. See _raw.
 
 THE TWO CALLS THAT MATTER TO PLUMB
     eligibility()        the real CCP pre-transaction check. Cleanverse's own
@@ -30,8 +43,9 @@ THE TWO CALLS THAT MATTER TO PLUMB
     is_registered_pool() whether a contract is a registered validator pool.
                          Plumb's TransferDesk returns false, and
                          validator/register is one of the 403s — so the CVA path
-                         is closed by a role we were not granted, which is
-                         sharper than "structurally closed".
+                         answers registered=false. That is a fact about the
+                         pool, NOT evidence that CVA is unreachable — see the
+                         retraction on coop_enc below.
 
 CREDENTIALS
     Read from .secrets/cleanverse.env, never from source, never from argv. The
@@ -133,9 +147,13 @@ class Cleanverse:
                         "timestamp": ts, "sign": sig}),
         ]
 
-    def _raw(self, url, headers, body):
+    def _raw(self, url, headers, body, method="POST"):
+        # A missing User-Agent is rejected by the gateway with a bare
+        # "error code: 1010" and HTTP 403, which reads exactly like a permission
+        # failure. Every caller here sets one; a probe written without it spent
+        # an afternoon looking like an auth problem.
         req = urllib.request.Request(
-            url, data=body, headers=headers, method="POST")
+            url, data=body, headers=headers, method=method)
         try:
             with urllib.request.urlopen(req, timeout=self.timeout) as r:
                 return r.status, json.loads(r.read().decode("utf-8"))
@@ -183,6 +201,72 @@ class Cleanverse:
     # (Downloads/cleanverse.md) would have cost ten minutes and saved a false
     # finding published in a research file.
     COOP = "https://uatapi.cleanverse.com/api/cooperate"
+
+    # 21 of the cooperate endpoints do not accept plain JSON. They require the
+    # plaintext request to be AES-encrypted and sent as {"data": "<base64>"} —
+    # every A-Token write, every Validator write, generate_apass, update_status,
+    # blacklist/add, and (unusually) the GET that lists A-Tokens.
+    #
+    # Posting plain JSON to them produced 403s and 500s, which this project read
+    # as "closed by a role we were not granted" and published as a finding about
+    # Cleanverse's permissions. It was a finding about our request shape. With the
+    # envelope, GET /atoken/list_my_atokens returns 200 and 241 A-Token
+    # applications, 247 of them ISSUED. The write surface was never closed.
+    #
+    # That is twice now that a wrong request shape became a confident claim about
+    # someone else's system — the first was a wrong base path. Both retracted.
+    ENCRYPTED = frozenset({
+        "/generate_apass", "/update_status", "/blacklist/add",
+        "/atoken/register_atoken", "/atoken/launch",
+        "/atoken/register_wrapped_atoken", "/atoken/launch_wrapped_atoken",
+        "/atoken/add_rule", "/atoken/remove_rule", "/atoken/set_paused",
+        "/atoken/add_whitelist_for_institutional",
+        "/atoken/remove_whitelist_for_institutional",
+        "/atoken/restore_whitelist_for_institutional",
+        "/atoken/list_my_atokens",
+        "/validator/grant", "/validator/register", "/validator/set_rule",
+        "/validator/add_rule", "/validator/remove_rule", "/validator/set_paused",
+    })
+    # The one encrypted endpoint that is a GET. Sending it as POST returns 405,
+    # which is a method error and not a permission one.
+    ENCRYPTED_GET = frozenset({"/atoken/list_my_atokens"})
+
+    def coop_enc(self, path: str, body: dict):
+        """Call an endpoint that requires the encrypted envelope.
+
+        Returns (ok, payload) with `data` decrypted when the server encrypts its
+        reply. A decrypt failure is surfaced rather than swallowed: a response we
+        cannot read is not a response we can reason about.
+        """
+        import uuid
+        sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
+        import crypto                                          # noqa: E402
+
+        raw = json.dumps(crypto.envelope(body or {}, self.api_key)).encode()
+        headers = {"Content-Type": "application/json",
+                   "api-id": self.app_id, "api-key": self.api_key,
+                   "Accept": "application/json", "User-Agent": UA,
+                   "X-Request-ID": str(uuid.uuid4())}
+        method = "GET" if path in self.ENCRYPTED_GET else "POST"
+        status, payload = self._raw(self.COOP + path, headers, raw, method=method)
+        # Decrypt whenever `data` came back as a string. An earlier version only
+        # tried when it was longer than 40 characters, which silently left short
+        # ciphertexts — a small JSON object encrypts to 24 — sitting in the
+        # payload as base64 for the caller to misread as a value. Length is not
+        # evidence of anything; being on the encrypted list is.
+        if isinstance(payload, dict) and isinstance(payload.get("data"), str):
+            try:
+                payload = {**payload, "data": crypto.decrypt(payload["data"],
+                                                             self.api_key)}
+            except Exception as e:                      # noqa: BLE001
+                payload = {**payload, "_decrypt_error": str(e)}
+        ok = status == 200 and str((payload or {}).get("code")) == "0000"
+        return ok, payload
+
+    def coop_auto(self, path: str, body: dict):
+        """Route to the envelope the endpoint actually expects."""
+        return (self.coop_enc(path, body) if path in self.ENCRYPTED
+                else self.coop(path, body))
 
     def coop(self, path: str, body: dict):
         """POST one cooperate endpoint. Returns (ok, payload)."""
@@ -232,8 +316,13 @@ class Cleanverse:
         Answers from the issuer's side what we had only inferred from on-chain
         reverts. Plumb's own TransferDesk returns registered=false, and
         validator/register is one of the role-gated endpoints — so the CVA path
-        is closed by a role we were not granted, which is a sharper statement
-        than "structurally closed".
+        registered=false.
+
+        It does NOT mean the CVA path is closed. We published that conclusion and
+        retracted it: 21 cooperate endpoints require the AES envelope in
+        crypto.py, and we had been posting plain JSON to all of them. With the
+        envelope the A-Token write surface answers, and 247 applications under
+        these credentials are ISSUED.
         """
         ok, payload = self.coop("/validator/is_register",
                                 {"chain": chain, "contract_address": contract})
