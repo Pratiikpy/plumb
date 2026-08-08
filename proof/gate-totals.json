@@ -1,0 +1,27 @@
+{
+  "acceptance_checks": 143,
+  "all_suites_passed": true,
+  "forge_distinct": 102,
+  "forge_forked": 25,
+  "forge_forked_skipped": 0,
+  "forge_local": 78,
+  "forge_local_skipped": 11,
+  "total_check_executions": 550,
+  "unit_per_suite": [
+    42,
+    21,
+    27,
+    44,
+    14,
+    18,
+    18,
+    14,
+    13,
+    12,
+    81
+  ],
+  "unit_suites": 11,
+  "unit_tests": 304,
+  "visual_defects": 0,
+  "visual_screenshots": 32
+}
