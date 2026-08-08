@@ -1,0 +1,372 @@
+{
+  "chain": "monad",
+  "holder_probed": "0x03681955065AF6EA51660dd63e7634fd0dE4d0a8",
+  "searched_slots": 60,
+  "by_implementation": {
+    "78bdd43dfea44d28": {
+      "base": "0x52c63247e1f47db19d5ce0460030c497f067ca4cebf71ba98eeadabe20bace00",
+      "label": "erc7201:openzeppelin.storage.ERC20"
+    },
+    "5f74a8dcb60e352f": {
+      "base": "0x52c63247e1f47db19d5ce0460030c497f067ca4cebf71ba98eeadabe20bace00",
+      "label": "erc7201:openzeppelin.storage.ERC20"
+    },
+    "8b124a24dfc2f2e2": {
+      "base": "0x0",
+      "label": "slot 0"
+    },
+    "beaaf945f3151a7c": {
+      "base": "0x0",
+      "label": "slot 0"
+    }
+  },
+  "by_token": {
+    "0xac0893567d43c3e7e6e35a72803df05416c1f20d": {
+      "base": "0x52c63247e1f47db19d5ce0460030c497f067ca4cebf71ba98eeadabe20bace00",
+      "label": "erc7201:openzeppelin.storage.ERC20"
+    },
+    "0x6cba1135f61ba24867ef125efca46fc7f9fda835": {
+      "base": "0x52c63247e1f47db19d5ce0460030c497f067ca4cebf71ba98eeadabe20bace00",
+      "label": "erc7201:openzeppelin.storage.ERC20"
+    },
+    "0x9e699bdaf6cedeb7ca2417574a9f64cdea4f3d1a": {
+      "base": "0x52c63247e1f47db19d5ce0460030c497f067ca4cebf71ba98eeadabe20bace00",
+      "label": "erc7201:openzeppelin.storage.ERC20"
+    },
+    "0x267c086e387a0fc9835a6a372f27795ff3af5b83": {
+      "base": "0x52c63247e1f47db19d5ce0460030c497f067ca4cebf71ba98eeadabe20bace00",
+      "label": "erc7201:openzeppelin.storage.ERC20"
+    },
+    "0xf20b0fb563a94d095dbc8d1ed084dac3f3253a92": {
+      "base": "0x52c63247e1f47db19d5ce0460030c497f067ca4cebf71ba98eeadabe20bace00",
+      "label": "erc7201:openzeppelin.storage.ERC20"
+    },
+    "0x1021e5ffac9a9e6e01d34eef9198fe68d597c998": {
+      "base": "0x52c63247e1f47db19d5ce0460030c497f067ca4cebf71ba98eeadabe20bace00",
+      "label": "erc7201:openzeppelin.storage.ERC20"
+    },
+    "0xe7d2777603d82cf002278c8ada2498743e5e2ec1": {
+      "base": "0x52c63247e1f47db19d5ce0460030c497f067ca4cebf71ba98eeadabe20bace00",
+      "label": "erc7201:openzeppelin.storage.ERC20"
+    },
+    "0x33115981004ae5ae1cc0fe068a4f1a171cbe78e8": {
+      "base": "0x52c63247e1f47db19d5ce0460030c497f067ca4cebf71ba98eeadabe20bace00",
+      "label": "erc7201:openzeppelin.storage.ERC20"
+    },
+    "0x0e0d08c6d00b7e83084b577f9a6874be439e6d00": {
+      "base": "0x52c63247e1f47db19d5ce0460030c497f067ca4cebf71ba98eeadabe20bace00",
+      "label": "erc7201:openzeppelin.storage.ERC20"
+    },
+    "0x5fd11c324f6441570c8ad3a809f88b6f73dd8a57": {
+      "base": "0x52c63247e1f47db19d5ce0460030c497f067ca4cebf71ba98eeadabe20bace00",
+      "label": "erc7201:openzeppelin.storage.ERC20"
+    },
+    "0xc59023e18ef95bab4d1f056176513c121dc42c94": {
+      "base": "0x52c63247e1f47db19d5ce0460030c497f067ca4cebf71ba98eeadabe20bace00",
+      "label": "erc7201:openzeppelin.storage.ERC20"
+    },
+    "0x1a3225eb4d5eb81fcffd9cf5b554cfa3d02bad40": {
+      "base": "0x52c63247e1f47db19d5ce0460030c497f067ca4cebf71ba98eeadabe20bace00",
+      "label": "erc7201:openzeppelin.storage.ERC20"
+    },
+    "0x56bc7d32d09e52e8091ede433dbaab554401ace6": {
+      "base": "0x52c63247e1f47db19d5ce0460030c497f067ca4cebf71ba98eeadabe20bace00",
+      "label": "erc7201:openzeppelin.storage.ERC20"
+    },
+    "0x66f706d1dc820cf09eba5359ce9acd0d290bc17b": {
+      "base": "0x52c63247e1f47db19d5ce0460030c497f067ca4cebf71ba98eeadabe20bace00",
+      "label": "erc7201:openzeppelin.storage.ERC20"
+    },
+    "0x45ffb672188008ca942e08c85d93d460948ebdec": {
+      "base": "0x52c63247e1f47db19d5ce0460030c497f067ca4cebf71ba98eeadabe20bace00",
+      "label": "erc7201:openzeppelin.storage.ERC20"
+    },
+    "0x0edd0c78ec0538ffc5486fd51364ea69c4d82f36": {
+      "base": "0x52c63247e1f47db19d5ce0460030c497f067ca4cebf71ba98eeadabe20bace00",
+      "label": "erc7201:openzeppelin.storage.ERC20"
+    },
+    "0x68d4b25b38f2549fd678a05f71821027f0592bf2": {
+      "base": "0x52c63247e1f47db19d5ce0460030c497f067ca4cebf71ba98eeadabe20bace00",
+      "label": "erc7201:openzeppelin.storage.ERC20"
+    },
+    "0xd4590e69be30f8c5e25e5bceba0a1802ead103d4": {
+      "base": "0x52c63247e1f47db19d5ce0460030c497f067ca4cebf71ba98eeadabe20bace00",
+      "label": "erc7201:openzeppelin.storage.ERC20"
+    },
+    "0xd3964be7ec1bce73d2d32bea336f618cbf80cbe2": {
+      "base": "0x52c63247e1f47db19d5ce0460030c497f067ca4cebf71ba98eeadabe20bace00",
+      "label": "erc7201:openzeppelin.storage.ERC20"
+    },
+    "0xbae642890988c3ef56e77fb041afd847a6131d64": {
+      "base": "0x52c63247e1f47db19d5ce0460030c497f067ca4cebf71ba98eeadabe20bace00",
+      "label": "erc7201:openzeppelin.storage.ERC20"
+    },
+    "0x5813d568ebfc92f2610aa676896d05a6d68436cb": {
+      "base": "0x52c63247e1f47db19d5ce0460030c497f067ca4cebf71ba98eeadabe20bace00",
+      "label": "erc7201:openzeppelin.storage.ERC20"
+    },
+    "0x27e2f8eccc535b25c8366e6862b6fd3d9e83ef4e": {
+      "base": "0x52c63247e1f47db19d5ce0460030c497f067ca4cebf71ba98eeadabe20bace00",
+      "label": "erc7201:openzeppelin.storage.ERC20"
+    },
+    "0x9262c5fda15665d02dac9d8b6df02903be77375f": {
+      "base": "0x52c63247e1f47db19d5ce0460030c497f067ca4cebf71ba98eeadabe20bace00",
+      "label": "erc7201:openzeppelin.storage.ERC20"
+    },
+    "0x8602d979accfa6c089fec00519891b475c4a4412": {
+      "base": "0x52c63247e1f47db19d5ce0460030c497f067ca4cebf71ba98eeadabe20bace00",
+      "label": "erc7201:openzeppelin.storage.ERC20"
+    },
+    "0x4727a40d36cda8505c42cafaad262bcf22abaeeb": {
+      "base": "0x52c63247e1f47db19d5ce0460030c497f067ca4cebf71ba98eeadabe20bace00",
+      "label": "erc7201:openzeppelin.storage.ERC20"
+    },
+    "0x16e5480790e4cb9fcb42a023766e67723ea97de5": {
+      "base": "0x0",
+      "label": "slot 0"
+    },
+    "0x42fb845de7bbed181819af1747bb36f5850cfcb3": {
+      "base": "0x52c63247e1f47db19d5ce0460030c497f067ca4cebf71ba98eeadabe20bace00",
+      "label": "erc7201:openzeppelin.storage.ERC20"
+    },
+    "0x43ad32d181b0b673cb782d8e379b3dfff4dacfdc": {
+      "base": "0x52c63247e1f47db19d5ce0460030c497f067ca4cebf71ba98eeadabe20bace00",
+      "label": "erc7201:openzeppelin.storage.ERC20"
+    },
+    "0xf0973ba19952236feafbdc5291fe08f751354254": {
+      "base": "0x52c63247e1f47db19d5ce0460030c497f067ca4cebf71ba98eeadabe20bace00",
+      "label": "erc7201:openzeppelin.storage.ERC20"
+    },
+    "0x8edce92b31494b3ea5de8cae376b22900c19f44e": {
+      "base": "0x52c63247e1f47db19d5ce0460030c497f067ca4cebf71ba98eeadabe20bace00",
+      "label": "erc7201:openzeppelin.storage.ERC20"
+    },
+    "0x7a33e03b10268ffdb50e562721b092bc0cb793f9": {
+      "base": "0x52c63247e1f47db19d5ce0460030c497f067ca4cebf71ba98eeadabe20bace00",
+      "label": "erc7201:openzeppelin.storage.ERC20"
+    },
+    "0xdaa42e5c1a8b9724f499729609f166b0d140ec18": {
+      "base": "0x52c63247e1f47db19d5ce0460030c497f067ca4cebf71ba98eeadabe20bace00",
+      "label": "erc7201:openzeppelin.storage.ERC20"
+    },
+    "0x2784aabf69387481103dd80aad32357049dd51dd": {
+      "base": "0x52c63247e1f47db19d5ce0460030c497f067ca4cebf71ba98eeadabe20bace00",
+      "label": "erc7201:openzeppelin.storage.ERC20"
+    },
+    "0x13adf50039db284b380f06fd4be0061c30a92c96": {
+      "base": "0x52c63247e1f47db19d5ce0460030c497f067ca4cebf71ba98eeadabe20bace00",
+      "label": "erc7201:openzeppelin.storage.ERC20"
+    },
+    "0x23b054ba1ef9caaadc195fef416ca12853d0c02a": {
+      "base": "0x52c63247e1f47db19d5ce0460030c497f067ca4cebf71ba98eeadabe20bace00",
+      "label": "erc7201:openzeppelin.storage.ERC20"
+    },
+    "0x32b22ba013c3ba0c721a5b184898afe2ffb11839": {
+      "base": "0x52c63247e1f47db19d5ce0460030c497f067ca4cebf71ba98eeadabe20bace00",
+      "label": "erc7201:openzeppelin.storage.ERC20"
+    },
+    "0xe468bace878b5b9159ffe248dff3be155b84da08": {
+      "base": "0x52c63247e1f47db19d5ce0460030c497f067ca4cebf71ba98eeadabe20bace00",
+      "label": "erc7201:openzeppelin.storage.ERC20"
+    },
+    "0xdff72480344d28ca7d9242ce80b9c61fd8af8b7e": {
+      "base": "0x52c63247e1f47db19d5ce0460030c497f067ca4cebf71ba98eeadabe20bace00",
+      "label": "erc7201:openzeppelin.storage.ERC20"
+    },
+    "0xe821f58b1f393a46cc3cd9ba420a19c2ef62a2ec": {
+      "base": "0x52c63247e1f47db19d5ce0460030c497f067ca4cebf71ba98eeadabe20bace00",
+      "label": "erc7201:openzeppelin.storage.ERC20"
+    },
+    "0x48b84eb8e24663a3b9c68a94d60a4569cfbe83b8": {
+      "base": "0x52c63247e1f47db19d5ce0460030c497f067ca4cebf71ba98eeadabe20bace00",
+      "label": "erc7201:openzeppelin.storage.ERC20"
+    },
+    "0x71b7a9a904c83e25e2ace9792155ce443beab5df": {
+      "base": "0x52c63247e1f47db19d5ce0460030c497f067ca4cebf71ba98eeadabe20bace00",
+      "label": "erc7201:openzeppelin.storage.ERC20"
+    },
+    "0xa5c7a8b9faa4f3df00f10cec8746699d7a900e49": {
+      "base": "0x52c63247e1f47db19d5ce0460030c497f067ca4cebf71ba98eeadabe20bace00",
+      "label": "erc7201:openzeppelin.storage.ERC20"
+    },
+    "0xf33b6587f30ed1be5346dce041c01c6fb7310d58": {
+      "base": "0x52c63247e1f47db19d5ce0460030c497f067ca4cebf71ba98eeadabe20bace00",
+      "label": "erc7201:openzeppelin.storage.ERC20"
+    },
+    "0x73bc94ceed0fd7f1052d79bf181f685b2d4b246b": {
+      "base": "0x52c63247e1f47db19d5ce0460030c497f067ca4cebf71ba98eeadabe20bace00",
+      "label": "erc7201:openzeppelin.storage.ERC20"
+    },
+    "0x3db7f8e2672ff348bbd5ab27d873d012968c2bf7": {
+      "base": "0x52c63247e1f47db19d5ce0460030c497f067ca4cebf71ba98eeadabe20bace00",
+      "label": "erc7201:openzeppelin.storage.ERC20"
+    },
+    "0x8b446f35763a56ca84168e31603cb46f08540821": {
+      "base": "0x52c63247e1f47db19d5ce0460030c497f067ca4cebf71ba98eeadabe20bace00",
+      "label": "erc7201:openzeppelin.storage.ERC20"
+    },
+    "0xbe2a4b87a9386c6c550533a3cb25360857215c51": {
+      "base": "0x52c63247e1f47db19d5ce0460030c497f067ca4cebf71ba98eeadabe20bace00",
+      "label": "erc7201:openzeppelin.storage.ERC20"
+    },
+    "0x2bc85652d9b904b1e1daaba50df5cdf75bb51af7": {
+      "base": "0x52c63247e1f47db19d5ce0460030c497f067ca4cebf71ba98eeadabe20bace00",
+      "label": "erc7201:openzeppelin.storage.ERC20"
+    },
+    "0x7d1b4bfff14a7f6f46eedb928028bcc0b21f3122": {
+      "base": "0x52c63247e1f47db19d5ce0460030c497f067ca4cebf71ba98eeadabe20bace00",
+      "label": "erc7201:openzeppelin.storage.ERC20"
+    },
+    "0x7c5a9590ac5221cdb1a3957bb2e4fdbf6b4d2aa8": {
+      "base": "0x52c63247e1f47db19d5ce0460030c497f067ca4cebf71ba98eeadabe20bace00",
+      "label": "erc7201:openzeppelin.storage.ERC20"
+    },
+    "0xd9d0564cc2f9fd4db3e11b21d48686ef59f8fe04": {
+      "base": "0x52c63247e1f47db19d5ce0460030c497f067ca4cebf71ba98eeadabe20bace00",
+      "label": "erc7201:openzeppelin.storage.ERC20"
+    },
+    "0x88ce2b275e76209ff6c891faab03b766fdd1e19b": {
+      "base": "0x52c63247e1f47db19d5ce0460030c497f067ca4cebf71ba98eeadabe20bace00",
+      "label": "erc7201:openzeppelin.storage.ERC20"
+    },
+    "0x9e81720cc80dc0d91f7a284f9cf49579d39609f1": {
+      "base": "0x52c63247e1f47db19d5ce0460030c497f067ca4cebf71ba98eeadabe20bace00",
+      "label": "erc7201:openzeppelin.storage.ERC20"
+    },
+    "0x2899695d8ad3bc2f4578601d2b2bc6c52738a117": {
+      "base": "0x52c63247e1f47db19d5ce0460030c497f067ca4cebf71ba98eeadabe20bace00",
+      "label": "erc7201:openzeppelin.storage.ERC20"
+    },
+    "0x2c41334e612cb655e72e1146a7727d5661404f6c": {
+      "base": "0x52c63247e1f47db19d5ce0460030c497f067ca4cebf71ba98eeadabe20bace00",
+      "label": "erc7201:openzeppelin.storage.ERC20"
+    },
+    "0x89d4513154277359343b959043a4886f646521d7": {
+      "base": "0x52c63247e1f47db19d5ce0460030c497f067ca4cebf71ba98eeadabe20bace00",
+      "label": "erc7201:openzeppelin.storage.ERC20"
+    },
+    "0xe9218150f178790472ca067dbd8b23bd97ce9ec2": {
+      "base": "0x52c63247e1f47db19d5ce0460030c497f067ca4cebf71ba98eeadabe20bace00",
+      "label": "erc7201:openzeppelin.storage.ERC20"
+    },
+    "0x6a7942b254f84822f7237c6c14ad78a00a22bc4e": {
+      "base": "0x52c63247e1f47db19d5ce0460030c497f067ca4cebf71ba98eeadabe20bace00",
+      "label": "erc7201:openzeppelin.storage.ERC20"
+    },
+    "0x82afac2bd56605006709efc5620d24b8470dddcc": {
+      "base": "0x52c63247e1f47db19d5ce0460030c497f067ca4cebf71ba98eeadabe20bace00",
+      "label": "erc7201:openzeppelin.storage.ERC20"
+    },
+    "0xeae6ef4f62b735789bd0d899f5f6f2993488fe69": {
+      "base": "0x52c63247e1f47db19d5ce0460030c497f067ca4cebf71ba98eeadabe20bace00",
+      "label": "erc7201:openzeppelin.storage.ERC20"
+    },
+    "0x22bdccab11dd5e1f82a6268153448632b8e560c7": {
+      "base": "0x52c63247e1f47db19d5ce0460030c497f067ca4cebf71ba98eeadabe20bace00",
+      "label": "erc7201:openzeppelin.storage.ERC20"
+    },
+    "0x99905c5f00cead6d2598024e0322a6d1f7b04d06": {
+      "base": "0x52c63247e1f47db19d5ce0460030c497f067ca4cebf71ba98eeadabe20bace00",
+      "label": "erc7201:openzeppelin.storage.ERC20"
+    },
+    "0xcfb002dc8ec44f6c25a18f6556bc7c8e3b8f7944": {
+      "base": "0x52c63247e1f47db19d5ce0460030c497f067ca4cebf71ba98eeadabe20bace00",
+      "label": "erc7201:openzeppelin.storage.ERC20"
+    },
+    "0x44d2cb2a5c17951daa3883996181d2276abd60db": {
+      "base": "0x52c63247e1f47db19d5ce0460030c497f067ca4cebf71ba98eeadabe20bace00",
+      "label": "erc7201:openzeppelin.storage.ERC20"
+    },
+    "0x83656b1cbb73a14741a7544e2bed2da902b95bef": {
+      "base": "0x52c63247e1f47db19d5ce0460030c497f067ca4cebf71ba98eeadabe20bace00",
+      "label": "erc7201:openzeppelin.storage.ERC20"
+    },
+    "0xbae209b46b7c7500e8f2e259207c6b6ff585dbe4": {
+      "base": "0x52c63247e1f47db19d5ce0460030c497f067ca4cebf71ba98eeadabe20bace00",
+      "label": "erc7201:openzeppelin.storage.ERC20"
+    },
+    "0x56b5e824d3ea1e96107bb26938ff8e37007ddf28": {
+      "base": "0x52c63247e1f47db19d5ce0460030c497f067ca4cebf71ba98eeadabe20bace00",
+      "label": "erc7201:openzeppelin.storage.ERC20"
+    },
+    "0x7a36b8ded5196eadaf34de091c34dff71c740b80": {
+      "base": "0x52c63247e1f47db19d5ce0460030c497f067ca4cebf71ba98eeadabe20bace00",
+      "label": "erc7201:openzeppelin.storage.ERC20"
+    },
+    "0xc53c64ed2a1031deae01155de440fcc6bad60536": {
+      "base": "0x52c63247e1f47db19d5ce0460030c497f067ca4cebf71ba98eeadabe20bace00",
+      "label": "erc7201:openzeppelin.storage.ERC20"
+    },
+    "0x3e89d9fb474649e342e80a66a21956d145ef309e": {
+      "base": "0x52c63247e1f47db19d5ce0460030c497f067ca4cebf71ba98eeadabe20bace00",
+      "label": "erc7201:openzeppelin.storage.ERC20"
+    },
+    "0x93021066c1681d97a762fae3578999cae024283c": {
+      "base": "0x52c63247e1f47db19d5ce0460030c497f067ca4cebf71ba98eeadabe20bace00",
+      "label": "erc7201:openzeppelin.storage.ERC20"
+    },
+    "0xe7aad5860ca4c543c6123d03e17bffd73dbce797": {
+      "base": "0x52c63247e1f47db19d5ce0460030c497f067ca4cebf71ba98eeadabe20bace00",
+      "label": "erc7201:openzeppelin.storage.ERC20"
+    },
+    "0x229698235610698aea0f3f1e7315c86632382854": {
+      "base": "0x52c63247e1f47db19d5ce0460030c497f067ca4cebf71ba98eeadabe20bace00",
+      "label": "erc7201:openzeppelin.storage.ERC20"
+    },
+    "0xc475b83dba6fb7013deb18ad8e112d49d6bf610a": {
+      "base": "0x52c63247e1f47db19d5ce0460030c497f067ca4cebf71ba98eeadabe20bace00",
+      "label": "erc7201:openzeppelin.storage.ERC20"
+    },
+    "0x91c1064e2ca4074b9bdd9a76b8298ae968240377": {
+      "base": "0x52c63247e1f47db19d5ce0460030c497f067ca4cebf71ba98eeadabe20bace00",
+      "label": "erc7201:openzeppelin.storage.ERC20"
+    },
+    "0x35f2da48d1c045ecd69c6f8bc02eda8321383b1e": {
+      "base": "0x52c63247e1f47db19d5ce0460030c497f067ca4cebf71ba98eeadabe20bace00",
+      "label": "erc7201:openzeppelin.storage.ERC20"
+    },
+    "0x7fe3ee041d5b3e9f11834b45c5ad881523f5c4fe": {
+      "base": "0x52c63247e1f47db19d5ce0460030c497f067ca4cebf71ba98eeadabe20bace00",
+      "label": "erc7201:openzeppelin.storage.ERC20"
+    },
+    "0x531b6c419821a7d4811f896c876d52d9dca51f25": {
+      "base": "0x52c63247e1f47db19d5ce0460030c497f067ca4cebf71ba98eeadabe20bace00",
+      "label": "erc7201:openzeppelin.storage.ERC20"
+    },
+    "0x3f7266af2a873f8b68323c70ffe331a358d99420": {
+      "base": "0x52c63247e1f47db19d5ce0460030c497f067ca4cebf71ba98eeadabe20bace00",
+      "label": "erc7201:openzeppelin.storage.ERC20"
+    },
+    "0x60790fe6cad5015b4589c0d35eed7cf21f03e3cf": {
+      "base": "0x52c63247e1f47db19d5ce0460030c497f067ca4cebf71ba98eeadabe20bace00",
+      "label": "erc7201:openzeppelin.storage.ERC20"
+    },
+    "0x3b79f4e95c49500f4401ac3dc9f46f6b70221191": {
+      "base": "0x52c63247e1f47db19d5ce0460030c497f067ca4cebf71ba98eeadabe20bace00",
+      "label": "erc7201:openzeppelin.storage.ERC20"
+    },
+    "0x09a050eb813ddb0b1eeae7bca83bc1becd04fa31": {
+      "base": "0x52c63247e1f47db19d5ce0460030c497f067ca4cebf71ba98eeadabe20bace00",
+      "label": "erc7201:openzeppelin.storage.ERC20"
+    },
+    "0xe32825bb4bf312688233f68abde3eb6dcbc89caf": {
+      "base": "0x0",
+      "label": "slot 0"
+    },
+    "0xad07162f5f814d9ed2941106026e4e19c8cbe468": {
+      "base": "0x52c63247e1f47db19d5ce0460030c497f067ca4cebf71ba98eeadabe20bace00",
+      "label": "erc7201:openzeppelin.storage.ERC20"
+    }
+  },
+  "unresolved": [],
+  "summary": {
+    "tokens": 84,
+    "resolved": 84,
+    "implementations_searched": 4,
+    "implementations_resolved": 4
+  },
+  "honesty": {
+    "fork_only": "Discovery writes storage, so it runs only against a local fork and restores the original value afterwards.",
+    "balance_only": "This locates where a balance lives. It never touches a credential, and a token whose slot is not found stays unobservable rather than being guessed at."
+  }
+}
