@@ -185,6 +185,62 @@ Member role. The correction is in the repo next to the original claim rather tha
 quietly replacing it, because an absence you produced by looking in the wrong
 place is not a finding about the thing you were looking for.
 
+### CVA, done rather than described — we issued a real A-Token
+
+Track 1 asks for CVA in the core flow from issuance. We issued one.
+
+| | |
+|---|---|
+| A-Token | **`0xf885f753175D1f9C6e7A7e1C39336A80D4dbE29B`** (Base Sepolia) |
+| Name · symbol · decimals | Plumb Verified Receivable · `PVRWB` · 6 |
+| Issuance tx | `0xc2b45fa947122af11c2626979a061f2e511cdaf6ecda2218dc3781eac5cc21bd` |
+| Request | `IA20260808223456233580` · `applyStatus: ISSUED` |
+| Compliance rule | `min_tier: 10`, read back from Cleanverse's own `/atoken/rules` |
+| Admin | `0x0FBDC3209F52bcc999039d67F03F5c888400cFb2`, holds `DEFAULT_ADMIN_ROLE` on chain |
+
+Every step is verified rather than assumed: the contract answers `name`, `symbol` and
+`decimals` on Base Sepolia; the admin wallet's `hasRole(DEFAULT_ADMIN_ROLE)` returns
+true; the rule we submitted reads back from Cleanverse's side as `min_tier: 10`; and
+their own CCP engine rules on it — `verify_apass` returns **4 (allowed)** for a
+credentialed address and **2 (no A-Pass)** for an uncredentialed one.
+
+The `min_tier: 10` floor is the point. It is the substance requirement Cleanverse's
+deployed gate does not itself make, and the one the Register records as unmeasured
+across all 259 permissioned tokens. Our asset enforces it.
+
+The admin wallet was generated fresh for this. The deployer key used elsewhere in this
+repo was exposed in a working transcript, and an exposed key must never hold a
+permanent admin role.
+
+### And a live defect we found in Cleanverse's Monad issuer, with on-chain proof
+
+We tried Monad first, three times, and every attempt failed with `ISSUE_FAILED`. The
+cause is not our payload.
+
+- `query_apply_status` gives the reason and a transaction hash:
+  `launchAToken tx failed, tx_hash=0x0f1783995e130c83a794cf2c9bd0faef3482fe9cf9d947964b786821e0ee5d63`
+- That transaction was sent with a gas limit of **exactly 300,000** and reverted.
+- `eth_estimateGas` on the identical calldata returns **506,422**, and replaying it at
+  600,000 gas **succeeds**. The payload is valid; the gas limit was ~40% short.
+- Every successful Monad launch we sampled was sent with a real estimate — 486,182 /
+  506,300 / 506,361 / 506,374. Every failed one was sent with exactly 300,000.
+- It is **not specific to us**: `BHC26A` and `aJPY`, from other teams, failed the same
+  way at the same 300,000.
+- The controlled comparison closes it: the *same* payload, minutes later, on Base,
+  issued in seven seconds.
+
+So Cleanverse's Monad issuer falls back to a hardcoded 300,000 gas limit when its
+estimate is unavailable, and every application that hits the fallback dies on chain.
+We have reported the addresses, hashes and reproduction above.
+
+**Scope of that claim, stated:** `list_my_atokens` appears to ignore its `page`
+parameter — every page returned the same 20 records — so we sampled 20 of 248
+applications, not all of them. Within that sample the split is 4 failures at exactly
+300,000 and 5 successes at ~500,000. We also found two API defects worth naming: a
+failed launch permanently burns its token symbol (a resubmission returns code 12002),
+and `/atoken/rules` answers **HTTP 500** rather than a validation error when given
+`contract_address` instead of `atoken_address`.
+
 ## Why this is trustworthy
 
 Every rule that could flatter us is a failing test.

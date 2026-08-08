@@ -185,6 +185,14 @@ Stated here as plainly as on the site.
   real A-Pass, so an otherwise undrivable gate can be driven. The credential is
   never fabricated, the fork is reverted afterwards, and the row is flagged — a
   reader who distrusts the method can discard exactly those rows.
+- **CVA is done, not described.** We issued a real Cleanverse A-Token —
+  `0xf885f753175D1f9C6e7A7e1C39336A80D4dbE29B` on Base Sepolia, `PVRWB`, rule
+  `min_tier: 10`, admin held by a freshly generated wallet — and verified every step:
+  the contract answers on chain, the rule reads back from Cleanverse's own API, and
+  their CCP engine returns 4 for a credentialed address and 2 for an uncredentialed
+  one. Monad failed three times for a reason that is theirs, not ours: the issuer
+  sends exactly 300,000 gas where `eth_estimateGas` says 506,422, and the identical
+  calldata succeeds at 600,000. Two other teams' tokens failed the same way.
 - **Two on-chain CVA facts hold; the conclusion we drew from them did not.**
   `Policy.canTransfer` really does return `TokenNotRegistered()` for a third-party
   token, and a contract holding no A-Pass really is refused with `NoAPass(address)`.
