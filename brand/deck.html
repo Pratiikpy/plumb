@@ -218,18 +218,18 @@ recordId = _write(asset, from, to, amount, allowed, reason);
   its own API, not a list we curated — against one versioned ERC-3643 vector set, at
   one block, reproducibly.</p>
   <div class="stats">
-    <div class="stat"><div class="n">218</div><div class="l">tokens measured</div>
+    <div class="stat"><div class="n">292</div><div class="l">tokens measured</div>
       <div class="h">six chains Cleanverse operates on</div></div>
-    <div class="stat"><div class="n">185</div><div class="l">permissioned</div>
+    <div class="stat"><div class="n">259</div><div class="l">permissioned</div>
       <div class="h">plain ERC-20s excluded, and said so</div></div>
-    <div class="stat"><div class="n g">44</div><div class="l">implementations</div>
-      <div class="h">behind those 185 tokens</div></div>
-    <div class="stat"><div class="n">16</div><div class="l">reached stage 0</div>
+    <div class="stat"><div class="n g">48</div><div class="l">implementations</div>
+      <div class="h">behind those 259 tokens</div></div>
+    <div class="stat"><div class="n">24</div><div class="l">reached stage 0</div>
       <div class="h">gate observable at all</div></div>
   </div>
   <p style="margin-top:22px"><strong>Rows are not coverage.</strong> One factory
-  carries 53 of these tokens byte-for-byte. Sixteen passing rows are not sixteen
-  findings. Every row names its implementation, and proxies resolve to the logic they
+  carries 81 of these tokens byte-for-byte. Twenty-four passing rows are not
+  twenty-four findings. Every row names its implementation, and proxies resolve to the logic they
   delegate to. <strong>We also found our own gap this way:</strong> we had been
   measuring 157 tokens on 2 chains until the authenticated API returned 222 on 7 —
   the universe is now derived from Cleanverse every run, never curated.</p>
@@ -275,7 +275,7 @@ recordId = _write(asset, from, to, amount, allowed, reason);
     <tbody>
       <tr><td><span class="t1">Stage 0</span><span class="t2">the gate is observable</span></td>
         <td>gate reaches a decision · contract answers ERC-20 reads</td>
-        <td><span class="good">16</span></td></tr>
+        <td><span class="good">24</span></td></tr>
       <tr><td><span class="t1">Stage 1</span><span class="t2">substance is checked</span></td>
         <td>uncredentialed address refused · KYC and expiry checked · disclosure stated</td>
         <td><span class="unk">0</span></td></tr>
@@ -310,8 +310,8 @@ recordId = _write(asset, from, to, amount, allowed, reason);
       <div class="v">5</div>
       <p>No fault could make them fail. Labelled, never hidden.</p></div>
     <div class="card"><div class="k">On live data</div>
-      <div class="v">13 one-sided</div>
-      <p>Only ever returned one answer across 185 tokens.</p></div>
+      <div class="v">10 one-sided</div>
+      <p>Only ever returned one answer across 259 tokens.</p></div>
     <div class="card"><div class="k">Never exercised</div>
       <div class="v">11</div>
       <p>No live token reached them. Reported, not quietly counted as passes.</p></div>
@@ -421,19 +421,19 @@ recordId = _write(asset, from, to, amount, allowed, reason);
     <tbody>
       <tr><td><span class="t1">Contracts</span><span class="t2">8 Solidity sources</span></td>
         <td><span class="good">Deployed · Monad Testnet 10143</span></td>
-        <td class="mono">88 forge tests, 0 failing</td></tr>
-      <tr><td><span class="t1">The Register</span><span class="t2">222 generated pages</span></td>
+        <td class="mono">102 forge tests, 0 failing<br>25 forked against live Cleanverse</td></tr>
+      <tr><td><span class="t1">The Register</span><span class="t2">297 generated pages</span></td>
         <td><span class="good">Live · plumb.vercel.app/register</span></td>
         <td class="mono">byte-verified against the build</td></tr>
       <tr><td><span class="t1">Conformance suite</span><span class="t2">27 vectors, versioned</span></td>
-        <td><span class="good">Run on 218 tokens, 6 chains</span></td>
+        <td><span class="good">Run on 292 tokens, 6 chains</span></td>
         <td class="mono">22 proven under fault injection</td></tr>
       <tr><td><span class="t1">Archive</span><span class="t2">append-only, chain-anchored</span></td>
         <td><span class="good">Capturing</span></td>
-        <td class="mono">sha256-verified, 1 snapshot</td></tr>
+        <td class="mono">sha256-verified, 6 snapshots</td></tr>
       <tr><td><span class="t1">Visual QA</span><span class="t2">every page, 2 widths, 2 themes</span></td>
         <td><span class="good">0 defects</span></td>
-        <td class="mono">28 screenshots per run, in CI</td></tr>
+        <td class="mono">32 screenshots per run, in CI</td></tr>
     </tbody>
   </table>
   <div class="grow"></div>

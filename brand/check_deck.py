@@ -96,5 +96,56 @@ if contrast:
               f"{c['color']:<20} {c['text']!r}")
 else:
     print("  contrast: every run of text clears AA against its own background")
+
+# ------------------------------------------------------------------ figures
+# The deck fitted its pages perfectly while its headline slide read 218 tokens,
+# 185 permissioned, 44 implementations and 16 at Stage 0 — every one of them stale
+# against a register that had moved to 292 / 259 / 48 / 24. Fit and contrast were
+# measured; the numbers were not, so the most prominent slide in the deck was the
+# least true. A figure a judge reads is a claim, and it is checked here against
+# register.json like every other claim in this project.
+import io, json, os, re                                            # noqa: E402
+
+ROOT = pathlib.Path(__file__).resolve().parent.parent
+drift = []
+try:
+    reg = json.load(io.open(ROOT / "register" / "register.json", encoding="utf-8"))
+except (OSError, ValueError):
+    reg = None
+    print("  FIGURES: register.json unreadable — figures NOT checked. A gap, not a pass.")
+
+if reg:
+    text = " ".join(s["worst"] for s in slides)          # not enough on its own
+    with io.open(src, encoding="utf-8") as fh:
+        html = fh.read()
+    # Each pattern captures the number the deck prints for a figure we can derive.
+    PATTERNS = [
+        (r'<div class="n">(\d+)</div><div class="l">tokens measured</div>',
+         reg["tokens"], "tokens measured"),
+        (r'<div class="n">(\d+)</div><div class="l">permissioned</div>',
+         reg["in_scope"], "permissioned"),
+        (r'<div class="n g">(\d+)</div><div class="l">implementations</div>',
+         reg["implementations"], "implementations"),
+        (r'<div class="n">(\d+)</div><div class="l">reached stage 0</div>',
+         (reg["by_stage"] or {}).get("0", reg.get("stage0")), "reached stage 0"),
+        (r'behind those (\d+) tokens', reg["in_scope"], "behind those N tokens"),
+    ]
+    for pat, want, label in PATTERNS:
+        if want is None:
+            continue
+        found = re.findall(pat, html)
+        if not found:
+            drift.append(f"the deck no longer states {label} — pattern not found, "
+                         "so it is unchecked rather than correct")
+        for got in found:
+            if int(got) != int(want):
+                drift.append(f'the deck says {got} for "{label}" '
+                             f"but register.json says {want}")
+    print("\n  FIGURES")
+    if drift:
+        for d in drift:
+            print(f"    DRIFT  {d}")
+    else:
+        print("    every figure cross-checked against register.json agrees")
 print()
-sys.exit(1 if (bad or contrast) else 0)
+sys.exit(1 if (bad or contrast or drift) else 0)
