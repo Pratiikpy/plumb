@@ -1,0 +1,304 @@
+<title>Does the gate actually fire?</title>
+<style>
+/* Palette and type are the user's own `blank.` brand kit. Fonts are NOT loaded from a
+   CDN — the artifact CSP blocks font hosts and the page would silently fall back — so
+   the stacks below are the brand kit's own declared fallbacks, chosen deliberately. */
+:root{
+  --ink:#0A0A0A; --stone:#1D1D1F; --graphite:#6B7280; --fog:#9CA3AF;
+  --line:#E5E7EB; --veil:#F8FAFC; --halo:#FAFAF7; --paper:#FFFFFF;
+  --cipher:#059669; --cipher-soft:#E7F6EF; --redline:#C2410C; --redline-soft:#FDF0E9;
+  --sans:-apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,Helvetica,Arial,sans-serif;
+  --mono:ui-monospace,"SF Mono",Menlo,Consolas,"Liberation Mono",monospace;
+}
+/* Dark ground keeps the same semantics: cipher still means proof, redline still means
+   risk. Both are lifted for contrast rather than inverted. */
+@media (prefers-color-scheme: dark){
+  :root{
+    --ink:#F5F5F4; --stone:#E7E5E4; --graphite:#A1A1AA; --fog:#71717A;
+    --line:#27272A; --veil:#18181B; --halo:#141416; --paper:#0B0B0C;
+    --cipher:#34D399; --cipher-soft:#0C2C22; --redline:#FB923C; --redline-soft:#2C1810;
+  }
+}
+:root[data-theme="dark"]{
+  --ink:#F5F5F4; --stone:#E7E5E4; --graphite:#A1A1AA; --fog:#71717A;
+  --line:#27272A; --veil:#18181B; --halo:#141416; --paper:#0B0B0C;
+  --cipher:#34D399; --cipher-soft:#0C2C22; --redline:#FB923C; --redline-soft:#2C1810;
+}
+:root[data-theme="light"]{
+  --ink:#0A0A0A; --stone:#1D1D1F; --graphite:#6B7280; --fog:#9CA3AF;
+  --line:#E5E7EB; --veil:#F8FAFC; --halo:#FAFAF7; --paper:#FFFFFF;
+  --cipher:#059669; --cipher-soft:#E7F6EF; --redline:#C2410C; --redline-soft:#FDF0E9;
+}
+*,*::before,*::after{box-sizing:border-box}
+@media (prefers-reduced-motion:reduce){*{animation-duration:.01ms!important;transition-duration:.01ms!important}}
+body{margin:0;background:var(--paper);color:var(--ink);font-family:var(--sans);
+  font-size:17px;line-height:1.58;-webkit-font-smoothing:antialiased}
+.page{max-width:1140px;margin:0 auto;padding:3.5rem 2rem 5rem}
+h1,h2,h3{margin:0;font-weight:600;letter-spacing:-.03em;text-wrap:balance}
+h1{font-size:clamp(2.6rem,6.5vw,4.75rem);line-height:.96;letter-spacing:-.05em;font-weight:800;max-width:15ch}
+h2{font-size:clamp(1.7rem,3.2vw,2.3rem);line-height:1.12;margin-bottom:.6rem}
+h3{font-size:1.02rem;line-height:1.25}
+p{margin:0 0 1rem}
+.lede{font-size:1.14rem;color:var(--stone);max-width:64ch}
+.muted{color:var(--graphite)}
+.kicker{font-family:var(--mono);font-size:.7rem;letter-spacing:.14em;text-transform:uppercase;color:var(--graphite)}
+.topline{display:flex;justify-content:space-between;gap:1rem;flex-wrap:wrap;
+  font-family:var(--mono);font-size:.7rem;letter-spacing:.14em;text-transform:uppercase;
+  color:var(--graphite);padding-bottom:2.25rem}
+.dot{display:inline-block;width:7px;height:7px;border-radius:50%;background:var(--cipher);margin-right:.5rem}
+.hero{padding:1rem 0 3.5rem}
+.hero .lede{font-size:1.26rem;margin-top:1.35rem}
+.section{display:grid;grid-template-columns:170px minmax(0,1fr);gap:3rem;
+  padding:4rem 0;border-bottom:1px solid var(--line)}
+.section-meta{padding-top:.6rem}
+.section-body{min-width:0}
+.stats{display:grid;grid-template-columns:repeat(auto-fit,minmax(170px,1fr));gap:1px;
+  background:var(--line);border:1px solid var(--line);border-radius:12px;overflow:hidden;margin:2rem 0}
+.stat{background:var(--paper);padding:1.35rem}
+.stat strong{display:block;font-size:2.3rem;line-height:1;letter-spacing:-.04em;
+  font-weight:600;margin-bottom:.35rem;font-variant-numeric:tabular-nums}
+.stat span{font-family:var(--mono);font-size:.66rem;letter-spacing:.12em;text-transform:uppercase;color:var(--graphite)}
+.stat.risk strong{color:var(--redline)}
+.stat.proof strong{color:var(--cipher)}
+.pill{display:inline-flex;align-items:center;font-family:var(--mono);font-size:.64rem;
+  letter-spacing:.1em;text-transform:uppercase;padding:.28rem .58rem;border-radius:999px;white-space:nowrap}
+.pill.enforcing{color:var(--cipher);background:var(--cipher-soft)}
+.pill.decorative{color:var(--redline);background:var(--redline-soft)}
+.pill.unobservable{color:var(--graphite);background:var(--veil)}
+.pill.nosupply{color:var(--fog);background:var(--veil)}
+.controls{display:flex;gap:.45rem;flex-wrap:wrap;margin-bottom:1rem}
+.chip{font-family:var(--mono);font-size:.66rem;letter-spacing:.1em;text-transform:uppercase;
+  padding:.42rem .75rem;border:1px solid var(--line);border-radius:999px;background:var(--paper);
+  color:var(--graphite);cursor:pointer}
+.chip[aria-pressed="true"]{background:var(--ink);color:var(--paper);border-color:var(--ink)}
+.chip:focus-visible{outline:2px solid var(--ink);outline-offset:2px}
+.tw{overflow-x:auto;border:1px solid var(--line);border-radius:12px;max-height:30rem}
+table{width:100%;border-collapse:collapse;font-size:.92rem}
+thead th{text-align:left;font-family:var(--mono);font-size:.64rem;letter-spacing:.12em;
+  text-transform:uppercase;color:var(--graphite);font-weight:500;padding:.8rem 1rem;
+  border-bottom:1px solid var(--line);background:var(--veil);position:sticky;top:0}
+td{padding:.72rem 1rem;border-bottom:1px solid var(--line)}
+tbody tr:last-child td{border-bottom:0}
+tbody tr:hover{background:var(--halo)}
+.mono{font-family:var(--mono);font-size:.8rem}
+.num{text-align:right;font-family:var(--mono);font-size:.8rem;font-variant-numeric:tabular-nums}
+td.ref{max-width:14rem;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.refusal{color:var(--redline)}
+.cards{display:grid;grid-template-columns:repeat(auto-fit,minmax(250px,1fr));gap:.9rem}
+.card{border:1px solid var(--line);border-radius:12px;padding:1.25rem;background:var(--paper)}
+.card h3{margin-bottom:.35rem;font-family:var(--mono);font-size:.92rem}
+.card p{font-size:.88rem;color:var(--graphite);margin:0}
+.card p+p{margin-top:.5rem;font-size:.82rem}
+.capture{border:1px solid var(--line);border-radius:12px;padding:1.5rem;background:var(--paper)}
+.vline{display:flex;align-items:center;gap:.7rem;flex-wrap:wrap;margin-bottom:1rem}
+.vline strong{font-size:1.2rem;letter-spacing:-.02em}
+.kv{display:grid;grid-template-columns:150px 1fr;gap:.4rem 1rem;margin:0}
+.kv dt{font-family:var(--mono);font-size:.66rem;letter-spacing:.12em;text-transform:uppercase;
+  color:var(--graphite);padding-top:.15rem}
+.kv dd{margin:0;font-family:var(--mono);font-size:.82rem;word-break:break-all}
+.note{margin-top:1rem;padding:.85rem 1.05rem;border-radius:8px;background:var(--veil);
+  font-size:.9rem;color:var(--stone)}
+.note.risk{background:var(--redline-soft);color:var(--redline)}
+pre{font-family:var(--mono);font-size:.75rem;background:var(--ink);color:var(--paper);
+  padding:1rem 1.1rem;border-radius:8px;overflow-x:auto;margin:1rem 0 0}
+.foot{border-top:1px solid var(--line);padding:2rem 0 0;margin-top:3rem;
+  display:flex;justify-content:space-between;gap:1rem;flex-wrap:wrap;
+  color:var(--graphite);font-size:.85rem}
+@media(max-width:860px){
+  .page{padding:2.5rem 1.15rem 3.5rem}
+  .section{grid-template-columns:1fr;gap:1.1rem;padding:2.75rem 0}
+  .section-meta{padding-top:0}
+  .kv{grid-template-columns:1fr}
+}
+</style>
+
+<div class="page">
+
+<header class="hero">
+  <div class="topline">
+    <span><span class="dot"></span>Monad testnet 10143 &middot; Base Sepolia 84532</span>
+    <span>Scanned 2026-08-05</span>
+  </div>
+  <h1>Does the gate actually fire?</h1>
+  <p class="lede">Every permissioned token claims a compliance gate. Almost nobody has ever
+  tested one. We fired simulated transfers at all 134 of them and published what happened
+  &mdash; including the ones we could not observe.</p>
+</header>
+
+<section class="section">
+  <div class="section-meta kicker">Findings</div>
+  <div class="section-body">
+    <h2>Most of these tokens have never been issued to anyone.</h2>
+    <p class="lede">The gate works wherever we could see it. The problem is how little there
+    is to gate.</p>
+    <div class="stats">
+      <div class="stat"><strong>134</strong><span>A-Tokens scanned</span></div>
+      <div class="stat risk"><strong>58%</strong><span>Zero supply</span></div>
+      <div class="stat proof"><strong>13</strong><span>Gate fired</span></div>
+      <div class="stat"><strong>0</strong><span>Found decorative</span></div>
+    </div>
+    <div class="controls" role="group" aria-label="Filter by verdict">
+      <button class="chip" data-f="all" aria-pressed="true">All</button>
+      <button class="chip" data-f="ENFORCING" aria-pressed="false">Enforcing</button>
+      <button class="chip" data-f="GATE_NOT_OBSERVABLE" aria-pressed="false">Not observable</button>
+      <button class="chip" data-f="NO_SUPPLY" aria-pressed="false">Zero supply</button>
+    </div>
+    <div class="tw">
+      <table>
+        <thead><tr><th>Symbol</th><th>Chain</th><th class="num">Supply</th><th>Verdict</th><th>Refusal seen</th></tr></thead>
+        <tbody id="tb"></tbody>
+      </table>
+    </div>
+    <p class="muted" style="font-size:.84rem;margin-top:.9rem" id="tn"></p>
+  </div>
+</section>
+
+<section class="section">
+  <div class="section-meta kicker">The hole</div>
+  <div class="section-body">
+    <h2>A credential can exist with nobody behind it.</h2>
+    <p class="lede">This is a real address on Monad, captured live. Cleanverse&rsquo;s own gate
+    lets it move tokens freely, because that gate asks whether a credential <em>exists</em>
+    &mdash; not whether anyone was <em>verified</em>.</p>
+
+    <div class="capture">
+      <div class="vline">
+        <span class="pill decorative">Credential exists</span>
+        <strong>Present &mdash; but it does not mean what it looks like.</strong>
+      </div>
+      <dl class="kv">
+        <dt>Address</dt><dd>0x888895E314BF33CEeBCF5320279061aed3a5E2bd</dd>
+        <dt>Status</dt><dd>1 &mdash; active</dd>
+        <dt>Tier</dt><dd>5 &middot; sub 0</dd>
+        <dt>Expiry</dt><dd>0 &mdash; none ever set</dd>
+        <dt>KYC hash</dt><dd>0x000&hellip;000 &mdash; nothing behind it</dd>
+        <dt>Holds</dt><dd>15.1 aUSDC, transferable today</dd>
+      </dl>
+      <div class="note risk">Our CompliantAsset refuses it. Cleanverse&rsquo;s does not. The
+      difference is one rule: require a non-zero KYC hash.</div>
+      <p class="muted" style="font-size:.84rem;margin-top:1rem">Captured from the live chain.
+      This page deliberately does not call the RPC itself &mdash; re-derive it yourself:</p>
+      <pre>cast call 0xbA82D189540CaC9DC6FF46B6837CaC1BFdEC58B9 \
+  "getAPassData(address)" 0x888895E314BF33CEeBCF5320279061aed3a5E2bd \
+  --rpc-url https://testnet-rpc.monad.xyz</pre>
+    </div>
+  </div>
+</section>
+
+<section class="section">
+  <div class="section-meta kicker">Refusal lexicon</div>
+  <div class="section-body">
+    <h2>Every rejection on-chain is an unreadable hex string.</h2>
+    <p class="lede">This is the translation. Two appear in no documentation anywhere; one was
+    absent from the 4byte registry entirely and had to be brute-forced.</p>
+    <div class="cards" id="lex"></div>
+    <p class="muted" style="font-size:.84rem;margin-top:1.15rem">Two selectors resisted ~2,000
+    candidate signatures and are recorded as unknown rather than guessed:
+    <span class="mono">0x9742a8f1</span> (blocks credentialed holders on four tokens) and
+    <span class="mono">0x51d86cca</span>.</p>
+  </div>
+</section>
+
+<section class="section">
+  <div class="section-meta kicker">Method</div>
+  <div class="section-body">
+    <h2>Two rules, and both are load-bearing.</h2>
+    <div class="cards">
+      <div class="card">
+        <h3>Fork-local only</h3>
+        <p>Everything runs against a local copy of public state. Never the issuer&rsquo;s RPC,
+        never a broadcast transaction. Nothing moves, nothing is spent.</p>
+        <p>There is no code path that sends.</p>
+      </div>
+      <div class="card">
+        <h3>Positive control gates every claim</h3>
+        <p>A token is never called decorative unless some vector the same contract genuinely
+        does allow.</p>
+        <p>Without that, the only honest verdict is <em>not observable</em> &mdash; a different
+        claim, and we made it 43 times.</p>
+      </div>
+    </div>
+    <div class="note" style="margin-top:1.5rem"><strong>What this does not measure.</strong>
+    The code layer only. A control enforced by an off-chain signed order, a compliance oracle
+    or a front-end is invisible to a fork and is reported <em>not observable</em>, never
+    <em>decorative</em>. 21 of ~22 documented RWA failures happened off-chain, where no
+    simulator reaches.</div>
+  </div>
+</section>
+
+<footer class="foot">
+  <span>Facts about code and state at a named block. Never conclusions about a party.</span>
+  <span class="mono">134 TOKENS &middot; 2 CHAINS</span>
+</footer>
+</div>
+
+<script>
+const ROWS = __ROWS__;
+const LEX = [
+ ["0xa6725971","NoAPass(address)","The named address holds no A-Pass credential.","Absent from the 4byte registry. Recovered by selector brute-force. Carries the failing address in its payload."],
+ ["0xc8fb0862","TokenNotTransferable()","Soulbound — transfer and approve are disabled.","Confirmed via the 4byte registry."],
+ ["0x308b32a5","CountryBlacklisted(address)","Blocked by a jurisdiction rule.","Proves country gating IS enforced on-chain, which the rule struct alone does not show."],
+ ["0x8a4e1859","ComplianceFailed(address)","Failed the token rule set — tier or group.","The rule-engine refusal."],
+ ["0x649815a5","TokenIsPaused()","Globally paused. No transfer can proceed.","Carries no argument — a global switch, not a per-address decision."]
+];
+const LABEL={ENFORCING:"Enforcing",DECORATIVE:"Decorative",GATE_NOT_OBSERVABLE:"Not observable",NO_SUPPLY:"Zero supply"};
+const CLS={ENFORCING:"enforcing",DECORATIVE:"decorative",GATE_NOT_OBSERVABLE:"unobservable",NO_SUPPLY:"nosupply"};
+let F="all";
+
+function fmt(raw,dec){
+  if(raw===""||raw==null) return "—";
+  let v; try{ v=BigInt(raw); }catch(e){ return "—"; }
+  if(v===0n) return "0";
+  if(dec==null){ const s=v.toString(); return s.length>12 ? s[0]+"."+s.slice(1,3)+"e"+(s.length-1) : Number(v).toLocaleString("en-US"); }
+  const b=10n**BigInt(dec), w=v/b, f=v%b;
+  if(w===0n){ const t=f.toString().padStart(dec,"0").replace(/0+$/,"").slice(0,4); return "0."+(t||"0"); }
+  if(w>10n**15n){ const s=w.toString(); return s[0]+"."+s.slice(1,3)+"e"+(s.length-1); }
+  return Number(w).toLocaleString("en-US");
+}
+function short(r){
+  if(!r) return null;
+  const m=r.match(/^([A-Za-z]+)\(/);
+    const u=r.match(/0x[0-9a-f]{8}/i);
+  // An unknown selector should read as the selector, not as a truncated sentence.
+  return { s: m?m[1]:(u?u[0]:r.slice(0,20)), full:r, unknown:r.indexOf("UNKNOWN")===0 };
+}
+function el(t,c,x){ const n=document.createElement(t); if(c)n.className=c; if(x!==undefined)n.textContent=x; return n; }
+
+function render(){
+  const tb=document.getElementById("tb"); tb.textContent="";
+  const rows=ROWS.filter(function(r){ return F==="all"||r.v===F; })
+    .sort(function(a,b){ try{ const d=BigInt(b.t||0)-BigInt(a.t||0); return d>0n?1:(d<0n?-1:0); }catch(e){ return 0; } });
+  for(const r of rows){
+    const tr=el("tr");
+    tr.appendChild(el("td","mono",r.s||"—"));
+    tr.appendChild(el("td","mono",r.c||"—"));
+    const s=el("td","num",fmt(r.t,r.d)); if(r.t) s.title=r.t+" base units"; tr.appendChild(s);
+    const v=el("td"); v.appendChild(el("span","pill "+(CLS[r.v]||""),LABEL[r.v]||r.v)); tr.appendChild(v);
+    const sh=short(r.r); const rt=el("td","ref mono");
+    if(sh){ const g=el("span",sh.unknown?"muted":"refusal",sh.s); g.title=sh.full; rt.appendChild(g); }
+    else { rt.classList.add("muted"); rt.textContent="—"; }
+    tr.appendChild(rt);
+    tb.appendChild(tr);
+  }
+  document.getElementById("tn").textContent =
+    "Showing "+rows.length+" of "+ROWS.length+". “Not observable” means no credentialed "+
+    "holder could be established — it is not a claim that the gate is broken.";
+}
+
+const lw=document.getElementById("lex");
+for(const row of LEX){
+  const c=el("div","card");
+  c.appendChild(el("div","kicker",row[0]));
+  c.appendChild(el("h3",null,row[1]));
+  c.appendChild(el("p",null,row[2]));
+  c.appendChild(el("p","muted",row[3]));
+  lw.appendChild(c);
+}
+document.querySelectorAll(".chip").forEach(function(c){
+  c.addEventListener("click",function(){
+    document.querySelectorAll(".chip").forEach(function(o){ o.setAttribute("aria-pressed","false"); });
+    c.setAttribute("aria-pressed","true"); F=c.dataset.f; render();
+  });
+});
+render();
+</script>

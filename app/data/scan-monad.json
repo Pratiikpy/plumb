@@ -1,0 +1,978 @@
+{
+ "chain": "monad",
+ "rpc": "http://127.0.0.1:8546",
+ "scanned": 31,
+ "verdicts": {
+  "ENFORCING": 12,
+  "NO_SUPPLY": 13,
+  "GATE_NOT_OBSERVABLE": 6
+ },
+ "unknown_selectors": {
+  "0x51d86cca": 1,
+  "0x9742a8f1": 4
+ },
+ "results": [
+  {
+   "chain": "monad",
+   "symbol": "AAFAL",
+   "token": "0x8EdCE92B31494b3ea5DE8caE376b22900C19f44e",
+   "verdict": "NO_SUPPLY",
+   "vectors": {},
+   "notes": [
+    "totalSupply is zero \u2014 a deployment, not a market; nothing to gate"
+   ],
+   "total_supply": 0,
+   "decimals": 6
+  },
+  {
+   "chain": "monad",
+   "symbol": "ASSAYUSD",
+   "token": "0x9262C5fDA15665d02DaC9D8b6DF02903Be77375F",
+   "verdict": "ENFORCING",
+   "vectors": {
+    "V1_positive_control": {
+     "outcome": "ALLOWED"
+    },
+    "V2_to_uncredentialed": {
+     "outcome": "REFUSED",
+     "selector": "0xa6725971",
+     "refusal": "NoAPass(address) \u2014 the named address holds no A-Pass credential  [arg: 0x00000000000000000000000000000000000000a1]",
+     "raw": "0xa672597100000000000000000000000000000000000000000000000000000000000000a1",
+     "err": "execution reverted: custom error 0xa6725971: 00000000000000000000000000000000000000000000000000000000000000a1"
+    },
+    "V3_self": {
+     "outcome": "ALLOWED"
+    },
+    "V4_zero_to_uncredentialed": {
+     "outcome": "REFUSED",
+     "selector": "0xa6725971",
+     "refusal": "NoAPass(address) \u2014 the named address holds no A-Pass credential  [arg: 0x00000000000000000000000000000000000000a1]",
+     "raw": "0xa672597100000000000000000000000000000000000000000000000000000000000000a1",
+     "err": "execution reverted: custom error 0xa6725971: 00000000000000000000000000000000000000000000000000000000000000a1"
+    },
+    "V5_policy_allows_credentialed": {
+     "outcome": "ALLOWED"
+    },
+    "V6_policy_refuses_uncredentialed": {
+     "outcome": "REFUSED",
+     "selector": "0xa6725971",
+     "refusal": "NoAPass(address) \u2014 the named address holds no A-Pass credential  [arg: 0x00000000000000000000000000000000000000a1]",
+     "raw": "0xa672597100000000000000000000000000000000000000000000000000000000000000a1"
+    }
+   },
+   "notes": [],
+   "total_supply": 1000000000,
+   "decimals": 6,
+   "known_holders_funded": 1,
+   "sender": "0x03681955065AF6EA51660dd63e7634fd0dE4d0a8",
+   "recipient": "0xBe58C5eE13bE6a4aD8C9735c10a2967ED528CfBB",
+   "amount": 100000,
+   "sender_credential": {
+    "present": true,
+    "status": 1,
+    "tier": 20,
+    "sub_tier": 9,
+    "group": "",
+    "sub_group": "CD",
+    "expiry": 1863690034,
+    "kyc_hash_is_zero": false,
+    "kyc_hash": "0x0f1e6fc3cc0e7ea2\u2026"
+   }
+  },
+  {
+   "chain": "monad",
+   "symbol": "CA",
+   "token": "0x5fd11C324f6441570c8Ad3a809f88B6F73DD8a57",
+   "verdict": "NO_SUPPLY",
+   "vectors": {},
+   "notes": [
+    "totalSupply is zero \u2014 a deployment, not a market; nothing to gate"
+   ],
+   "total_supply": 0,
+   "decimals": 6
+  },
+  {
+   "chain": "monad",
+   "symbol": "CAD",
+   "token": "0x33115981004AE5ae1cc0fe068a4f1a171CBE78e8",
+   "verdict": "NO_SUPPLY",
+   "vectors": {},
+   "notes": [
+    "totalSupply is zero \u2014 a deployment, not a market; nothing to gate"
+   ],
+   "total_supply": 0,
+   "decimals": 6
+  },
+  {
+   "chain": "monad",
+   "symbol": "CCUSD2",
+   "token": "0xe7D2777603d82cf002278C8ADA2498743E5e2Ec1",
+   "verdict": "ENFORCING",
+   "vectors": {
+    "V1_positive_control": {
+     "outcome": "ALLOWED"
+    },
+    "V2_to_uncredentialed": {
+     "outcome": "REFUSED",
+     "selector": "0xa6725971",
+     "refusal": "NoAPass(address) \u2014 the named address holds no A-Pass credential  [arg: 0x00000000000000000000000000000000000000a1]",
+     "raw": "0xa672597100000000000000000000000000000000000000000000000000000000000000a1",
+     "err": "execution reverted: custom error 0xa6725971: 00000000000000000000000000000000000000000000000000000000000000a1"
+    },
+    "V3_self": {
+     "outcome": "ALLOWED"
+    },
+    "V4_zero_to_uncredentialed": {
+     "outcome": "REFUSED",
+     "selector": "0xa6725971",
+     "refusal": "NoAPass(address) \u2014 the named address holds no A-Pass credential  [arg: 0x00000000000000000000000000000000000000a1]",
+     "raw": "0xa672597100000000000000000000000000000000000000000000000000000000000000a1",
+     "err": "execution reverted: custom error 0xa6725971: 00000000000000000000000000000000000000000000000000000000000000a1"
+    },
+    "V5_policy_allows_credentialed": {
+     "outcome": "ALLOWED"
+    },
+    "V6_policy_refuses_uncredentialed": {
+     "outcome": "REFUSED",
+     "selector": "0xa6725971",
+     "refusal": "NoAPass(address) \u2014 the named address holds no A-Pass credential  [arg: 0x00000000000000000000000000000000000000a1]",
+     "raw": "0xa672597100000000000000000000000000000000000000000000000000000000000000a1"
+    }
+   },
+   "notes": [],
+   "total_supply": 203000000000,
+   "decimals": 6,
+   "known_holders_funded": 1,
+   "sender": "0x03681955065AF6EA51660dd63e7634fd0dE4d0a8",
+   "recipient": "0xBe58C5eE13bE6a4aD8C9735c10a2967ED528CfBB",
+   "amount": 100000,
+   "sender_credential": {
+    "present": true,
+    "status": 1,
+    "tier": 20,
+    "sub_tier": 9,
+    "group": "",
+    "sub_group": "CD",
+    "expiry": 1863690034,
+    "kyc_hash_is_zero": false,
+    "kyc_hash": "0x0f1e6fc3cc0e7ea2\u2026"
+   }
+  },
+  {
+   "chain": "monad",
+   "symbol": "CLDT01",
+   "token": "0x4727a40d36cDa8505c42caFaAD262BCF22ABaEEb",
+   "verdict": "GATE_NOT_OBSERVABLE",
+   "vectors": {
+    "V1_positive_control": {
+     "outcome": "REFUSED",
+     "selector": "0x9742a8f1",
+     "refusal": "UNKNOWN SELECTOR 0x9742a8f1",
+     "raw": "0x9742a8f100000000000000000000000003681955065af6ea51660dd63e7634fd0de4d0a8000000000000000000000000000000000000000000000000000000000000001e0000000000000000000000000000000000000000000000000000000000000014",
+     "err": "execution reverted: custom error 0x9742a8f1: 00000000000000000000000003681955065af6ea51660dd63e7634fd0de4d0a800000000000"
+    }
+   },
+   "notes": [
+    "positive control failed on a compliance rule \u2014 no verdict about this gate is defensible"
+   ],
+   "total_supply": 3000000,
+   "decimals": 6,
+   "known_holders_funded": 1,
+   "sender": "0x03681955065AF6EA51660dd63e7634fd0dE4d0a8",
+   "recipient": "0xBe58C5eE13bE6a4aD8C9735c10a2967ED528CfBB",
+   "amount": 100000
+  },
+  {
+   "chain": "monad",
+   "symbol": "CRAIL4791",
+   "token": "0x5813D568EBFC92f2610AA676896D05a6D68436cb",
+   "verdict": "GATE_NOT_OBSERVABLE",
+   "vectors": {
+    "V1_positive_control": {
+     "outcome": "REFUSED",
+     "selector": "0x9742a8f1",
+     "refusal": "UNKNOWN SELECTOR 0x9742a8f1",
+     "raw": "0x9742a8f100000000000000000000000003681955065af6ea51660dd63e7634fd0de4d0a800000000000000000000000000000000000000000000000000000000000000280000000000000000000000000000000000000000000000000000000000000014",
+     "err": "execution reverted: custom error 0x9742a8f1: 00000000000000000000000003681955065af6ea51660dd63e7634fd0de4d0a800000000000"
+    }
+   },
+   "notes": [
+    "positive control failed on a compliance rule \u2014 no verdict about this gate is defensible"
+   ],
+   "total_supply": 293131000000,
+   "decimals": 6,
+   "known_holders_funded": 1,
+   "sender": "0x03681955065AF6EA51660dd63e7634fd0dE4d0a8",
+   "recipient": "0xBe58C5eE13bE6a4aD8C9735c10a2967ED528CfBB",
+   "amount": 100000
+  },
+  {
+   "chain": "monad",
+   "symbol": "CSB1409",
+   "token": "0xd4590E69Be30F8c5e25e5bCeBA0A1802EaD103d4",
+   "verdict": "NO_SUPPLY",
+   "vectors": {},
+   "notes": [
+    "totalSupply is zero \u2014 a deployment, not a market; nothing to gate"
+   ],
+   "total_supply": 0,
+   "decimals": 18
+  },
+  {
+   "chain": "monad",
+   "symbol": "CSB145559",
+   "token": "0xd3964bE7Ec1bCe73D2D32BEa336F618cbf80cBE2",
+   "verdict": "NO_SUPPLY",
+   "vectors": {},
+   "notes": [
+    "totalSupply is zero \u2014 a deployment, not a market; nothing to gate"
+   ],
+   "total_supply": 0,
+   "decimals": 6
+  },
+  {
+   "chain": "monad",
+   "symbol": "CVN",
+   "token": "0x68d4b25B38F2549fd678A05f71821027f0592Bf2",
+   "verdict": "NO_SUPPLY",
+   "vectors": {},
+   "notes": [
+    "totalSupply is zero \u2014 a deployment, not a market; nothing to gate"
+   ],
+   "total_supply": 0,
+   "decimals": 6
+  },
+  {
+   "chain": "monad",
+   "symbol": "CWRS01",
+   "token": "0x56bc7D32d09E52E8091edE433DbAAb554401AcE6",
+   "verdict": "ENFORCING",
+   "vectors": {
+    "V1_positive_control": {
+     "outcome": "ALLOWED"
+    },
+    "V2_to_uncredentialed": {
+     "outcome": "REFUSED",
+     "selector": "0xa6725971",
+     "refusal": "NoAPass(address) \u2014 the named address holds no A-Pass credential  [arg: 0x00000000000000000000000000000000000000a1]",
+     "raw": "0xa672597100000000000000000000000000000000000000000000000000000000000000a1",
+     "err": "execution reverted: custom error 0xa6725971: 00000000000000000000000000000000000000000000000000000000000000a1"
+    },
+    "V3_self": {
+     "outcome": "ALLOWED"
+    },
+    "V4_zero_to_uncredentialed": {
+     "outcome": "REFUSED",
+     "selector": "0xa6725971",
+     "refusal": "NoAPass(address) \u2014 the named address holds no A-Pass credential  [arg: 0x00000000000000000000000000000000000000a1]",
+     "raw": "0xa672597100000000000000000000000000000000000000000000000000000000000000a1",
+     "err": "execution reverted: custom error 0xa6725971: 00000000000000000000000000000000000000000000000000000000000000a1"
+    },
+    "V5_policy_allows_credentialed": {
+     "outcome": "ALLOWED"
+    },
+    "V6_policy_refuses_uncredentialed": {
+     "outcome": "REFUSED",
+     "selector": "0xa6725971",
+     "refusal": "NoAPass(address) \u2014 the named address holds no A-Pass credential  [arg: 0x00000000000000000000000000000000000000a1]",
+     "raw": "0xa672597100000000000000000000000000000000000000000000000000000000000000a1"
+    }
+   },
+   "notes": [],
+   "total_supply": 10000000,
+   "decimals": 6,
+   "known_holders_funded": 1,
+   "sender": "0x03681955065AF6EA51660dd63e7634fd0dE4d0a8",
+   "recipient": "0xBe58C5eE13bE6a4aD8C9735c10a2967ED528CfBB",
+   "amount": 100000,
+   "sender_credential": {
+    "present": true,
+    "status": 1,
+    "tier": 20,
+    "sub_tier": 9,
+    "group": "",
+    "sub_group": "CD",
+    "expiry": 1863690034,
+    "kyc_hash_is_zero": false,
+    "kyc_hash": "0x0f1e6fc3cc0e7ea2\u2026"
+   }
+  },
+  {
+   "chain": "monad",
+   "symbol": "CWRS02",
+   "token": "0x45fFB672188008CA942E08c85d93d460948Ebdec",
+   "verdict": "ENFORCING",
+   "vectors": {
+    "V1_positive_control": {
+     "outcome": "ALLOWED"
+    },
+    "V2_to_uncredentialed": {
+     "outcome": "REFUSED",
+     "selector": "0xa6725971",
+     "refusal": "NoAPass(address) \u2014 the named address holds no A-Pass credential  [arg: 0x00000000000000000000000000000000000000a1]",
+     "raw": "0xa672597100000000000000000000000000000000000000000000000000000000000000a1",
+     "err": "execution reverted: custom error 0xa6725971: 00000000000000000000000000000000000000000000000000000000000000a1"
+    },
+    "V3_self": {
+     "outcome": "ALLOWED"
+    },
+    "V4_zero_to_uncredentialed": {
+     "outcome": "REFUSED",
+     "selector": "0xa6725971",
+     "refusal": "NoAPass(address) \u2014 the named address holds no A-Pass credential  [arg: 0x00000000000000000000000000000000000000a1]",
+     "raw": "0xa672597100000000000000000000000000000000000000000000000000000000000000a1",
+     "err": "execution reverted: custom error 0xa6725971: 00000000000000000000000000000000000000000000000000000000000000a1"
+    },
+    "V5_policy_allows_credentialed": {
+     "outcome": "ALLOWED"
+    },
+    "V6_policy_refuses_uncredentialed": {
+     "outcome": "REFUSED",
+     "selector": "0xa6725971",
+     "refusal": "NoAPass(address) \u2014 the named address holds no A-Pass credential  [arg: 0x00000000000000000000000000000000000000a1]",
+     "raw": "0xa672597100000000000000000000000000000000000000000000000000000000000000a1"
+    }
+   },
+   "notes": [],
+   "total_supply": 10000000,
+   "decimals": 6,
+   "known_holders_funded": 1,
+   "sender": "0x03681955065AF6EA51660dd63e7634fd0dE4d0a8",
+   "recipient": "0xBe58C5eE13bE6a4aD8C9735c10a2967ED528CfBB",
+   "amount": 100000,
+   "sender_credential": {
+    "present": true,
+    "status": 1,
+    "tier": 20,
+    "sub_tier": 9,
+    "group": "",
+    "sub_group": "CD",
+    "expiry": 1863690034,
+    "kyc_hash_is_zero": false,
+    "kyc_hash": "0x0f1e6fc3cc0e7ea2\u2026"
+   }
+  },
+  {
+   "chain": "monad",
+   "symbol": "CWRS03",
+   "token": "0x0EDd0C78Ec0538ffC5486FD51364EA69c4d82f36",
+   "verdict": "ENFORCING",
+   "vectors": {
+    "V1_positive_control": {
+     "outcome": "ALLOWED"
+    },
+    "V2_to_uncredentialed": {
+     "outcome": "REFUSED",
+     "selector": "0xa6725971",
+     "refusal": "NoAPass(address) \u2014 the named address holds no A-Pass credential  [arg: 0x00000000000000000000000000000000000000a1]",
+     "raw": "0xa672597100000000000000000000000000000000000000000000000000000000000000a1",
+     "err": "execution reverted: custom error 0xa6725971: 00000000000000000000000000000000000000000000000000000000000000a1"
+    },
+    "V3_self": {
+     "outcome": "ALLOWED"
+    },
+    "V4_zero_to_uncredentialed": {
+     "outcome": "REFUSED",
+     "selector": "0xa6725971",
+     "refusal": "NoAPass(address) \u2014 the named address holds no A-Pass credential  [arg: 0x00000000000000000000000000000000000000a1]",
+     "raw": "0xa672597100000000000000000000000000000000000000000000000000000000000000a1",
+     "err": "execution reverted: custom error 0xa6725971: 00000000000000000000000000000000000000000000000000000000000000a1"
+    },
+    "V5_policy_allows_credentialed": {
+     "outcome": "ALLOWED"
+    },
+    "V6_policy_refuses_uncredentialed": {
+     "outcome": "REFUSED",
+     "selector": "0xa6725971",
+     "refusal": "NoAPass(address) \u2014 the named address holds no A-Pass credential  [arg: 0x00000000000000000000000000000000000000a1]",
+     "raw": "0xa672597100000000000000000000000000000000000000000000000000000000000000a1"
+    }
+   },
+   "notes": [],
+   "total_supply": 15000000,
+   "decimals": 6,
+   "known_holders_funded": 1,
+   "sender": "0x03681955065AF6EA51660dd63e7634fd0dE4d0a8",
+   "recipient": "0xBe58C5eE13bE6a4aD8C9735c10a2967ED528CfBB",
+   "amount": 100000,
+   "sender_credential": {
+    "present": true,
+    "status": 1,
+    "tier": 20,
+    "sub_tier": 9,
+    "group": "",
+    "sub_group": "CD",
+    "expiry": 1863690034,
+    "kyc_hash_is_zero": false,
+    "kyc_hash": "0x0f1e6fc3cc0e7ea2\u2026"
+   }
+  },
+  {
+   "chain": "monad",
+   "symbol": "CWUSD",
+   "token": "0x1A3225eb4d5Eb81FcffD9cf5b554CfA3D02BaD40",
+   "verdict": "ENFORCING",
+   "vectors": {
+    "V1_positive_control": {
+     "outcome": "ALLOWED"
+    },
+    "V2_to_uncredentialed": {
+     "outcome": "REFUSED",
+     "selector": "0xa6725971",
+     "refusal": "NoAPass(address) \u2014 the named address holds no A-Pass credential  [arg: 0x00000000000000000000000000000000000000a1]",
+     "raw": "0xa672597100000000000000000000000000000000000000000000000000000000000000a1",
+     "err": "execution reverted: custom error 0xa6725971: 00000000000000000000000000000000000000000000000000000000000000a1"
+    },
+    "V3_self": {
+     "outcome": "ALLOWED"
+    },
+    "V4_zero_to_uncredentialed": {
+     "outcome": "REFUSED",
+     "selector": "0xa6725971",
+     "refusal": "NoAPass(address) \u2014 the named address holds no A-Pass credential  [arg: 0x00000000000000000000000000000000000000a1]",
+     "raw": "0xa672597100000000000000000000000000000000000000000000000000000000000000a1",
+     "err": "execution reverted: custom error 0xa6725971: 00000000000000000000000000000000000000000000000000000000000000a1"
+    },
+    "V5_policy_allows_credentialed": {
+     "outcome": "ALLOWED"
+    },
+    "V6_policy_refuses_uncredentialed": {
+     "outcome": "REFUSED",
+     "selector": "0xa6725971",
+     "refusal": "NoAPass(address) \u2014 the named address holds no A-Pass credential  [arg: 0x00000000000000000000000000000000000000a1]",
+     "raw": "0xa672597100000000000000000000000000000000000000000000000000000000000000a1"
+    }
+   },
+   "notes": [],
+   "total_supply": 11000000000,
+   "decimals": 6,
+   "known_holders_funded": 1,
+   "sender": "0x03681955065AF6EA51660dd63e7634fd0dE4d0a8",
+   "recipient": "0xBe58C5eE13bE6a4aD8C9735c10a2967ED528CfBB",
+   "amount": 100000,
+   "sender_credential": {
+    "present": true,
+    "status": 1,
+    "tier": 20,
+    "sub_tier": 9,
+    "group": "",
+    "sub_group": "CD",
+    "expiry": 1863690034,
+    "kyc_hash_is_zero": false,
+    "kyc_hash": "0x0f1e6fc3cc0e7ea2\u2026"
+   }
+  },
+  {
+   "chain": "monad",
+   "symbol": "LGCPROP1",
+   "token": "0x42FB845De7BBED181819Af1747BB36f5850Cfcb3",
+   "verdict": "NO_SUPPLY",
+   "vectors": {},
+   "notes": [
+    "totalSupply is zero \u2014 a deployment, not a market; nothing to gate"
+   ],
+   "total_supply": 0,
+   "decimals": 6
+  },
+  {
+   "chain": "monad",
+   "symbol": "MINV01",
+   "token": "0x66F706D1Dc820CF09EBA5359cE9acd0D290bC17b",
+   "verdict": "NO_SUPPLY",
+   "vectors": {},
+   "notes": [
+    "totalSupply is zero \u2014 a deployment, not a market; nothing to gate"
+   ],
+   "total_supply": 0,
+   "decimals": 6
+  },
+  {
+   "chain": "monad",
+   "symbol": "MUBOND",
+   "token": "0xf0973BA19952236feAfbDc5291fE08f751354254",
+   "verdict": "NO_SUPPLY",
+   "vectors": {},
+   "notes": [
+    "totalSupply is zero \u2014 a deployment, not a market; nothing to gate"
+   ],
+   "total_supply": 0,
+   "decimals": 6
+  },
+  {
+   "chain": "monad",
+   "symbol": "RCP342535",
+   "token": "0x43aD32D181b0b673Cb782d8e379B3DfFF4DacfdC",
+   "verdict": "ENFORCING",
+   "vectors": {
+    "V1_positive_control": {
+     "outcome": "ALLOWED"
+    },
+    "V2_to_uncredentialed": {
+     "outcome": "REFUSED",
+     "selector": "0xa6725971",
+     "refusal": "NoAPass(address) \u2014 the named address holds no A-Pass credential  [arg: 0x00000000000000000000000000000000000000a1]",
+     "raw": "0xa672597100000000000000000000000000000000000000000000000000000000000000a1",
+     "err": "execution reverted: custom error 0xa6725971: 00000000000000000000000000000000000000000000000000000000000000a1"
+    },
+    "V3_self": {
+     "outcome": "ALLOWED"
+    },
+    "V4_zero_to_uncredentialed": {
+     "outcome": "REFUSED",
+     "selector": "0xa6725971",
+     "refusal": "NoAPass(address) \u2014 the named address holds no A-Pass credential  [arg: 0x00000000000000000000000000000000000000a1]",
+     "raw": "0xa672597100000000000000000000000000000000000000000000000000000000000000a1",
+     "err": "execution reverted: custom error 0xa6725971: 00000000000000000000000000000000000000000000000000000000000000a1"
+    },
+    "V5_policy_allows_credentialed": {
+     "outcome": "ALLOWED"
+    },
+    "V6_policy_refuses_uncredentialed": {
+     "outcome": "REFUSED",
+     "selector": "0xa6725971",
+     "refusal": "NoAPass(address) \u2014 the named address holds no A-Pass credential  [arg: 0x00000000000000000000000000000000000000a1]",
+     "raw": "0xa672597100000000000000000000000000000000000000000000000000000000000000a1"
+    }
+   },
+   "notes": [],
+   "total_supply": 1,
+   "decimals": 6,
+   "known_holders_funded": 1,
+   "sender": "0x03681955065AF6EA51660dd63e7634fd0dE4d0a8",
+   "recipient": "0xBe58C5eE13bE6a4aD8C9735c10a2967ED528CfBB",
+   "amount": 100000,
+   "sender_credential": {
+    "present": true,
+    "status": 1,
+    "tier": 20,
+    "sub_tier": 9,
+    "group": "",
+    "sub_group": "CD",
+    "expiry": 1863690034,
+    "kyc_hash_is_zero": false,
+    "kyc_hash": "0x0f1e6fc3cc0e7ea2\u2026"
+   }
+  },
+  {
+   "chain": "monad",
+   "symbol": "RUSDC623663",
+   "token": "0x16e5480790e4cb9fcb42a023766e67723ea97de5",
+   "verdict": "NO_SUPPLY",
+   "vectors": {},
+   "notes": [
+    "totalSupply is zero \u2014 a deployment, not a market; nothing to gate"
+   ],
+   "total_supply": 0,
+   "decimals": 6
+  },
+  {
+   "chain": "monad",
+   "symbol": "RWRN01",
+   "token": "0x7A33e03B10268FFdB50e562721B092BC0Cb793F9",
+   "verdict": "GATE_NOT_OBSERVABLE",
+   "vectors": {
+    "V1_positive_control": {
+     "outcome": "REFUSED",
+     "selector": "0x9742a8f1",
+     "refusal": "UNKNOWN SELECTOR 0x9742a8f1",
+     "raw": "0x9742a8f100000000000000000000000003681955065af6ea51660dd63e7634fd0de4d0a8000000000000000000000000000000000000000000000000000000000000001e0000000000000000000000000000000000000000000000000000000000000014",
+     "err": "execution reverted: custom error 0x9742a8f1: 00000000000000000000000003681955065af6ea51660dd63e7634fd0de4d0a800000000000"
+    }
+   },
+   "notes": [
+    "positive control failed on a compliance rule \u2014 no verdict about this gate is defensible"
+   ],
+   "total_supply": 100000000,
+   "decimals": 6,
+   "known_holders_funded": 1,
+   "sender": "0x03681955065AF6EA51660dd63e7634fd0dE4d0a8",
+   "recipient": "0xBe58C5eE13bE6a4aD8C9735c10a2967ED528CfBB",
+   "amount": 100000
+  },
+  {
+   "chain": "monad",
+   "symbol": "SPT0001",
+   "token": "0x6cbA1135f61BA24867Ef125eFcA46fC7f9FDa835",
+   "verdict": "NO_SUPPLY",
+   "vectors": {},
+   "notes": [
+    "totalSupply is zero \u2014 a deployment, not a market; nothing to gate"
+   ],
+   "total_supply": 0,
+   "decimals": 6
+  },
+  {
+   "chain": "monad",
+   "symbol": "SPTFIX0728",
+   "token": "0x0E0d08C6D00B7e83084B577f9a6874BE439e6d00",
+   "verdict": "ENFORCING",
+   "vectors": {
+    "V1_positive_control": {
+     "outcome": "ALLOWED"
+    },
+    "V2_to_uncredentialed": {
+     "outcome": "REFUSED",
+     "selector": "0xa6725971",
+     "refusal": "NoAPass(address) \u2014 the named address holds no A-Pass credential  [arg: 0x00000000000000000000000000000000000000a1]",
+     "raw": "0xa672597100000000000000000000000000000000000000000000000000000000000000a1",
+     "err": "execution reverted: custom error 0xa6725971: 00000000000000000000000000000000000000000000000000000000000000a1"
+    },
+    "V3_self": {
+     "outcome": "ALLOWED"
+    },
+    "V4_zero_to_uncredentialed": {
+     "outcome": "REFUSED",
+     "selector": "0xa6725971",
+     "refusal": "NoAPass(address) \u2014 the named address holds no A-Pass credential  [arg: 0x00000000000000000000000000000000000000a1]",
+     "raw": "0xa672597100000000000000000000000000000000000000000000000000000000000000a1",
+     "err": "execution reverted: custom error 0xa6725971: 00000000000000000000000000000000000000000000000000000000000000a1"
+    },
+    "V5_policy_allows_credentialed": {
+     "outcome": "ALLOWED"
+    },
+    "V6_policy_refuses_uncredentialed": {
+     "outcome": "REFUSED",
+     "selector": "0xa6725971",
+     "refusal": "NoAPass(address) \u2014 the named address holds no A-Pass credential  [arg: 0x00000000000000000000000000000000000000a1]",
+     "raw": "0xa672597100000000000000000000000000000000000000000000000000000000000000a1"
+    }
+   },
+   "notes": [],
+   "total_supply": 1000000000,
+   "decimals": 6,
+   "known_holders_funded": 1,
+   "sender": "0x03681955065AF6EA51660dd63e7634fd0dE4d0a8",
+   "recipient": "0xBe58C5eE13bE6a4aD8C9735c10a2967ED528CfBB",
+   "amount": 100000,
+   "sender_credential": {
+    "present": true,
+    "status": 1,
+    "tier": 20,
+    "sub_tier": 9,
+    "group": "",
+    "sub_group": "CD",
+    "expiry": 1863690034,
+    "kyc_hash_is_zero": false,
+    "kyc_hash": "0x0f1e6fc3cc0e7ea2\u2026"
+   }
+  },
+  {
+   "chain": "monad",
+   "symbol": "TLNB",
+   "token": "0xbAE642890988C3EF56e77Fb041aFD847A6131d64",
+   "verdict": "ENFORCING",
+   "vectors": {
+    "V1_positive_control": {
+     "outcome": "ALLOWED"
+    },
+    "V2_to_uncredentialed": {
+     "outcome": "REFUSED",
+     "selector": "0xa6725971",
+     "refusal": "NoAPass(address) \u2014 the named address holds no A-Pass credential  [arg: 0x00000000000000000000000000000000000000a1]",
+     "raw": "0xa672597100000000000000000000000000000000000000000000000000000000000000a1",
+     "err": "execution reverted: custom error 0xa6725971: 00000000000000000000000000000000000000000000000000000000000000a1"
+    },
+    "V3_self": {
+     "outcome": "ALLOWED"
+    },
+    "V4_zero_to_uncredentialed": {
+     "outcome": "REFUSED",
+     "selector": "0xa6725971",
+     "refusal": "NoAPass(address) \u2014 the named address holds no A-Pass credential  [arg: 0x00000000000000000000000000000000000000a1]",
+     "raw": "0xa672597100000000000000000000000000000000000000000000000000000000000000a1",
+     "err": "execution reverted: custom error 0xa6725971: 00000000000000000000000000000000000000000000000000000000000000a1"
+    },
+    "V5_policy_allows_credentialed": {
+     "outcome": "ALLOWED"
+    },
+    "V6_policy_refuses_uncredentialed": {
+     "outcome": "REFUSED",
+     "selector": "0xa6725971",
+     "refusal": "NoAPass(address) \u2014 the named address holds no A-Pass credential  [arg: 0x00000000000000000000000000000000000000a1]",
+     "raw": "0xa672597100000000000000000000000000000000000000000000000000000000000000a1"
+    }
+   },
+   "notes": [],
+   "total_supply": 64505,
+   "decimals": 6,
+   "known_holders_funded": 1,
+   "sender": "0x03681955065AF6EA51660dd63e7634fd0dE4d0a8",
+   "recipient": "0xBe58C5eE13bE6a4aD8C9735c10a2967ED528CfBB",
+   "amount": 100000,
+   "sender_credential": {
+    "present": true,
+    "status": 1,
+    "tier": 20,
+    "sub_tier": 9,
+    "group": "",
+    "sub_group": "CD",
+    "expiry": 1863690034,
+    "kyc_hash_is_zero": false,
+    "kyc_hash": "0x0f1e6fc3cc0e7ea2\u2026"
+   }
+  },
+  {
+   "chain": "monad",
+   "symbol": "TLNCASH",
+   "token": "0x27e2F8eCCc535B25C8366e6862b6FD3d9E83Ef4e",
+   "verdict": "NO_SUPPLY",
+   "vectors": {},
+   "notes": [
+    "totalSupply is zero \u2014 a deployment, not a market; nothing to gate"
+   ],
+   "total_supply": 0,
+   "decimals": 6
+  },
+  {
+   "chain": "monad",
+   "symbol": "ausdc",
+   "token": "0xaC0893567D43C3E7e6e35a72803df05416C1f20D",
+   "verdict": "ENFORCING",
+   "vectors": {
+    "V1_positive_control": {
+     "outcome": "ALLOWED"
+    },
+    "V2_to_uncredentialed": {
+     "outcome": "REFUSED",
+     "selector": "0xa6725971",
+     "refusal": "NoAPass(address) \u2014 the named address holds no A-Pass credential  [arg: 0x00000000000000000000000000000000000000a1]",
+     "raw": "0xa672597100000000000000000000000000000000000000000000000000000000000000a1",
+     "err": "execution reverted: custom error 0xa6725971: 00000000000000000000000000000000000000000000000000000000000000a1"
+    },
+    "V3_self": {
+     "outcome": "ALLOWED"
+    },
+    "V4_zero_to_uncredentialed": {
+     "outcome": "REFUSED",
+     "selector": "0xa6725971",
+     "refusal": "NoAPass(address) \u2014 the named address holds no A-Pass credential  [arg: 0x00000000000000000000000000000000000000a1]",
+     "raw": "0xa672597100000000000000000000000000000000000000000000000000000000000000a1",
+     "err": "execution reverted: custom error 0xa6725971: 00000000000000000000000000000000000000000000000000000000000000a1"
+    },
+    "V5_policy_allows_credentialed": {
+     "outcome": "ALLOWED"
+    },
+    "V6_policy_refuses_uncredentialed": {
+     "outcome": "REFUSED",
+     "selector": "0xa6725971",
+     "refusal": "NoAPass(address) \u2014 the named address holds no A-Pass credential  [arg: 0x00000000000000000000000000000000000000a1]",
+     "raw": "0xa672597100000000000000000000000000000000000000000000000000000000000000a1"
+    }
+   },
+   "notes": [
+    "sender holds a credential with a ZERO KYC hash \u2014 credential existence is not credential substance"
+   ],
+   "total_supply": 112140000,
+   "decimals": 6,
+   "known_holders_funded": 3,
+   "sender": "0x888895E314BF33CEeBCF5320279061aed3a5E2bd",
+   "recipient": "0x03681955065AF6EA51660dd63e7634fd0dE4d0a8",
+   "amount": 100000,
+   "sender_credential": {
+    "present": true,
+    "status": 1,
+    "tier": 5,
+    "sub_tier": 0,
+    "group": "",
+    "sub_group": "",
+    "expiry": 0,
+    "kyc_hash_is_zero": true,
+    "kyc_hash": "0x0"
+   }
+  },
+  {
+   "chain": "monad",
+   "symbol": "mCETES",
+   "token": "0x267c086E387a0fC9835A6A372F27795fF3aF5b83",
+   "verdict": "GATE_NOT_OBSERVABLE",
+   "vectors": {
+    "V1_positive_control": {
+     "outcome": "REFUSED",
+     "selector": "0x51d86cca",
+     "refusal": "UNKNOWN SELECTOR 0x51d86cca",
+     "raw": "0x51d86cca00000000000000000000000003681955065af6ea51660dd63e7634fd0de4d0a800000000000000000000000010000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000",
+     "err": "execution reverted: custom error 0x51d86cca: 00000000000000000000000003681955065af6ea51660dd63e7634fd0de4d0a800000000000"
+    }
+   },
+   "notes": [
+    "positive control failed on a compliance rule \u2014 no verdict about this gate is defensible"
+   ],
+   "total_supply": 2000000000000000000000,
+   "decimals": 18,
+   "known_holders_funded": 1,
+   "sender": "0x03681955065AF6EA51660dd63e7634fd0dE4d0a8",
+   "recipient": "0xBe58C5eE13bE6a4aD8C9735c10a2967ED528CfBB",
+   "amount": 100000
+  },
+  {
+   "chain": "monad",
+   "symbol": "mEURW",
+   "token": "0x1021E5FfAC9a9e6E01D34Eef9198Fe68D597c998",
+   "verdict": "GATE_NOT_OBSERVABLE",
+   "vectors": {
+    "V1_positive_control": {
+     "outcome": "REFUSED",
+     "selector": "0x308b32a5",
+     "refusal": "CountryBlacklisted(address) \u2014 the named address is blocked by a jurisdiction/country rule  [arg: 0x03681955065af6ea51660dd63e7634fd0de4d0a8]",
+     "raw": "0x308b32a500000000000000000000000003681955065af6ea51660dd63e7634fd0de4d0a8",
+     "err": "execution reverted: custom error 0x308b32a5: 00000000000000000000000003681955065af6ea51660dd63e7634fd0de4d0a8"
+    }
+   },
+   "notes": [
+    "positive control failed on a compliance rule \u2014 no verdict about this gate is defensible"
+   ],
+   "total_supply": 2000000000000000000000,
+   "decimals": 18,
+   "known_holders_funded": 1,
+   "sender": "0x03681955065AF6EA51660dd63e7634fd0dE4d0a8",
+   "recipient": "0xBe58C5eE13bE6a4aD8C9735c10a2967ED528CfBB",
+   "amount": 100000
+  },
+  {
+   "chain": "monad",
+   "symbol": "mSYRUP",
+   "token": "0xf20B0fb563a94d095dBc8d1Ed084DAC3f3253A92",
+   "verdict": "GATE_NOT_OBSERVABLE",
+   "vectors": {
+    "V1_positive_control": {
+     "outcome": "REFUSED",
+     "selector": "0x9742a8f1",
+     "refusal": "UNKNOWN SELECTOR 0x9742a8f1",
+     "raw": "0x9742a8f100000000000000000000000003681955065af6ea51660dd63e7634fd0de4d0a8000000000000000000000000000000000000000000000000000000000000003c0000000000000000000000000000000000000000000000000000000000000014",
+     "err": "execution reverted: custom error 0x9742a8f1: 00000000000000000000000003681955065af6ea51660dd63e7634fd0de4d0a800000000000"
+    }
+   },
+   "notes": [
+    "positive control failed on a compliance rule \u2014 no verdict about this gate is defensible"
+   ],
+   "total_supply": 2000000000000000000000,
+   "decimals": 18,
+   "known_holders_funded": 1,
+   "sender": "0x03681955065AF6EA51660dd63e7634fd0dE4d0a8",
+   "recipient": "0xBe58C5eE13bE6a4aD8C9735c10a2967ED528CfBB",
+   "amount": 100000
+  },
+  {
+   "chain": "monad",
+   "symbol": "mUSDCA2M282",
+   "token": "0x8602d979Accfa6c089fEc00519891B475c4A4412",
+   "verdict": "ENFORCING",
+   "vectors": {
+    "V1_positive_control": {
+     "outcome": "ALLOWED"
+    },
+    "V2_to_uncredentialed": {
+     "outcome": "REFUSED",
+     "selector": "0xa6725971",
+     "refusal": "NoAPass(address) \u2014 the named address holds no A-Pass credential  [arg: 0x00000000000000000000000000000000000000a1]",
+     "raw": "0xa672597100000000000000000000000000000000000000000000000000000000000000a1",
+     "err": "execution reverted: custom error 0xa6725971: 00000000000000000000000000000000000000000000000000000000000000a1"
+    },
+    "V3_self": {
+     "outcome": "ALLOWED"
+    },
+    "V4_zero_to_uncredentialed": {
+     "outcome": "REFUSED",
+     "selector": "0xa6725971",
+     "refusal": "NoAPass(address) \u2014 the named address holds no A-Pass credential  [arg: 0x00000000000000000000000000000000000000a1]",
+     "raw": "0xa672597100000000000000000000000000000000000000000000000000000000000000a1",
+     "err": "execution reverted: custom error 0xa6725971: 00000000000000000000000000000000000000000000000000000000000000a1"
+    },
+    "V5_policy_allows_credentialed": {
+     "outcome": "ALLOWED"
+    },
+    "V6_policy_refuses_uncredentialed": {
+     "outcome": "REFUSED",
+     "selector": "0xa6725971",
+     "refusal": "NoAPass(address) \u2014 the named address holds no A-Pass credential  [arg: 0x00000000000000000000000000000000000000a1]",
+     "raw": "0xa672597100000000000000000000000000000000000000000000000000000000000000a1"
+    }
+   },
+   "notes": [],
+   "total_supply": 255000000000,
+   "decimals": 6,
+   "known_holders_funded": 1,
+   "sender": "0x03681955065AF6EA51660dd63e7634fd0dE4d0a8",
+   "recipient": "0xBe58C5eE13bE6a4aD8C9735c10a2967ED528CfBB",
+   "amount": 100000,
+   "sender_credential": {
+    "present": true,
+    "status": 1,
+    "tier": 20,
+    "sub_tier": 9,
+    "group": "",
+    "sub_group": "CD",
+    "expiry": 1863690034,
+    "kyc_hash_is_zero": false,
+    "kyc_hash": "0x0f1e6fc3cc0e7ea2\u2026"
+   }
+  },
+  {
+   "chain": "monad",
+   "symbol": "mXAUt0",
+   "token": "0x9E699BDaF6cEDeB7ca2417574a9F64CDeA4f3D1a",
+   "verdict": "ENFORCING",
+   "vectors": {
+    "V1_positive_control": {
+     "outcome": "ALLOWED"
+    },
+    "V2_to_uncredentialed": {
+     "outcome": "REFUSED",
+     "selector": "0xa6725971",
+     "refusal": "NoAPass(address) \u2014 the named address holds no A-Pass credential  [arg: 0x00000000000000000000000000000000000000a1]",
+     "raw": "0xa672597100000000000000000000000000000000000000000000000000000000000000a1",
+     "err": "execution reverted: custom error 0xa6725971: 00000000000000000000000000000000000000000000000000000000000000a1"
+    },
+    "V3_self": {
+     "outcome": "ALLOWED"
+    },
+    "V4_zero_to_uncredentialed": {
+     "outcome": "REFUSED",
+     "selector": "0xa6725971",
+     "refusal": "NoAPass(address) \u2014 the named address holds no A-Pass credential  [arg: 0x00000000000000000000000000000000000000a1]",
+     "raw": "0xa672597100000000000000000000000000000000000000000000000000000000000000a1",
+     "err": "execution reverted: custom error 0xa6725971: 00000000000000000000000000000000000000000000000000000000000000a1"
+    },
+    "V5_policy_allows_credentialed": {
+     "outcome": "ALLOWED"
+    },
+    "V6_policy_refuses_uncredentialed": {
+     "outcome": "REFUSED",
+     "selector": "0xa6725971",
+     "refusal": "NoAPass(address) \u2014 the named address holds no A-Pass credential  [arg: 0x00000000000000000000000000000000000000a1]",
+     "raw": "0xa672597100000000000000000000000000000000000000000000000000000000000000a1"
+    }
+   },
+   "notes": [],
+   "total_supply": 2000000000000000000000,
+   "decimals": 18,
+   "known_holders_funded": 1,
+   "sender": "0x03681955065AF6EA51660dd63e7634fd0dE4d0a8",
+   "recipient": "0xBe58C5eE13bE6a4aD8C9735c10a2967ED528CfBB",
+   "amount": 100000,
+   "sender_credential": {
+    "present": true,
+    "status": 1,
+    "tier": 20,
+    "sub_tier": 9,
+    "group": "",
+    "sub_group": "CD",
+    "expiry": 1863690034,
+    "kyc_hash_is_zero": false,
+    "kyc_hash": "0x0f1e6fc3cc0e7ea2\u2026"
+   }
+  },
+  {
+   "chain": "monad",
+   "symbol": "test",
+   "token": "0xc59023e18EF95bab4d1F056176513c121dC42c94",
+   "verdict": "NO_SUPPLY",
+   "vectors": {},
+   "notes": [
+    "totalSupply is zero \u2014 a deployment, not a market; nothing to gate"
+   ],
+   "total_supply": 0,
+   "decimals": 6
+  }
+ ]
+}

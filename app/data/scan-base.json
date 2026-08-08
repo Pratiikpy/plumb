@@ -1,0 +1,1431 @@
+{
+ "chain": "base",
+ "rpc": "http://127.0.0.1:8547",
+ "scanned": 103,
+ "verdicts": {
+  "ENFORCING": 1,
+  "GATE_NOT_OBSERVABLE": 37,
+  "NO_SUPPLY": 65
+ },
+ "unknown_selectors": {
+  "0x51d86cca": 1,
+  "0x9742a8f1": 1
+ },
+ "results": [
+  {
+   "chain": "base",
+   "symbol": "5000000",
+   "token": "0x59933d87370b818a44686a2b56701d994c8d7a8d",
+   "verdict": "GATE_NOT_OBSERVABLE",
+   "vectors": {},
+   "notes": [
+    "no credentialed holder holds this token and balance fabrication failed (non-standard storage layout) \u2014 positive control impossible"
+   ],
+   "total_supply": 100000000000000000000,
+   "decimals": 18,
+   "known_holders_funded": 0
+  },
+  {
+   "chain": "base",
+   "symbol": "AB26",
+   "token": "0x5027d5460ebf25ae10b6ffef32746607a70e4e0e",
+   "verdict": "GATE_NOT_OBSERVABLE",
+   "vectors": {},
+   "notes": [
+    "no credentialed holder holds this token and balance fabrication failed (non-standard storage layout) \u2014 positive control impossible"
+   ],
+   "total_supply": 4000000000,
+   "decimals": 6,
+   "known_holders_funded": 0
+  },
+  {
+   "chain": "base",
+   "symbol": "AL14615115",
+   "token": "0x958450b4896788ae0ac9D3766471b100653798FD",
+   "verdict": "NO_SUPPLY",
+   "vectors": {},
+   "notes": [
+    "totalSupply is zero \u2014 a deployment, not a market; nothing to gate"
+   ],
+   "total_supply": 0,
+   "decimals": null
+  },
+  {
+   "chain": "base",
+   "symbol": "ATK",
+   "token": "0xB6aB08Fc7d759e95c95b69C1fcCC39aB8Ce01348",
+   "verdict": "NO_SUPPLY",
+   "vectors": {},
+   "notes": [
+    "totalSupply is zero \u2014 a deployment, not a market; nothing to gate"
+   ],
+   "total_supply": 0,
+   "decimals": null
+  },
+  {
+   "chain": "base",
+   "symbol": "ATT34824",
+   "token": "0xA6C72cEF5A72253603b30392c316DE20B6447CBe",
+   "verdict": "NO_SUPPLY",
+   "vectors": {},
+   "notes": [
+    "totalSupply is zero \u2014 a deployment, not a market; nothing to gate"
+   ],
+   "total_supply": 0,
+   "decimals": null
+  },
+  {
+   "chain": "base",
+   "symbol": "ATT59380",
+   "token": "0x889b373d29412fa51853d3EEAe0892878bD36401",
+   "verdict": "GATE_NOT_OBSERVABLE",
+   "vectors": {
+    "V1_positive_control": {
+     "outcome": "REFUSED",
+     "selector": "0x649815a5",
+     "refusal": "TokenIsPaused() \u2014 the token is globally paused; no transfer can proceed",
+     "raw": "0x649815a5",
+     "err": "execution reverted: custom error 0x649815a5"
+    }
+   },
+   "notes": [
+    "positive control failed on a compliance rule \u2014 no verdict about this gate is defensible"
+   ],
+   "total_supply": 1000000000,
+   "decimals": 6,
+   "known_holders_funded": 1,
+   "sender": "0x03681955065AF6EA51660dd63e7634fd0dE4d0a8",
+   "recipient": "0xBe58C5eE13bE6a4aD8C9735c10a2967ED528CfBB",
+   "amount": 100000
+  },
+  {
+   "chain": "base",
+   "symbol": "ATTT",
+   "token": "0x559e696bbd69a305aa44cea5220d91d82313de20",
+   "verdict": "GATE_NOT_OBSERVABLE",
+   "vectors": {},
+   "notes": [
+    "no credentialed holder holds this token and balance fabrication failed (non-standard storage layout) \u2014 positive control impossible"
+   ],
+   "total_supply": 1492000000000000000000,
+   "decimals": 18,
+   "known_holders_funded": 0
+  },
+  {
+   "chain": "base",
+   "symbol": "CADRE0090",
+   "token": "0xcBF21e83314DbF20cd5c043d6390FE979B98d1fc",
+   "verdict": "NO_SUPPLY",
+   "vectors": {},
+   "notes": [
+    "totalSupply is zero \u2014 a deployment, not a market; nothing to gate"
+   ],
+   "total_supply": 0,
+   "decimals": null
+  },
+  {
+   "chain": "base",
+   "symbol": "CADRE0100",
+   "token": "0x17C810B0dB076B44028Bd03c9F27ebc8c89b748A",
+   "verdict": "NO_SUPPLY",
+   "vectors": {},
+   "notes": [
+    "totalSupply is zero \u2014 a deployment, not a market; nothing to gate"
+   ],
+   "total_supply": 0,
+   "decimals": null
+  },
+  {
+   "chain": "base",
+   "symbol": "CADRE1001",
+   "token": "0x9e6daCD70dcd24FB4f20AD49981f920B99781a18",
+   "verdict": "NO_SUPPLY",
+   "vectors": {},
+   "notes": [
+    "totalSupply is zero \u2014 a deployment, not a market; nothing to gate"
+   ],
+   "total_supply": 0,
+   "decimals": null
+  },
+  {
+   "chain": "base",
+   "symbol": "CB01617150",
+   "token": "0x948306D99C5aDb23455080f59Ac1732bDAfBE578",
+   "verdict": "NO_SUPPLY",
+   "vectors": {},
+   "notes": [
+    "totalSupply is zero \u2014 a deployment, not a market; nothing to gate"
+   ],
+   "total_supply": 0,
+   "decimals": null
+  },
+  {
+   "chain": "base",
+   "symbol": "CB14430683",
+   "token": "0x556ecA20924980A0a27e762A325573DB31C938B2",
+   "verdict": "NO_SUPPLY",
+   "vectors": {},
+   "notes": [
+    "totalSupply is zero \u2014 a deployment, not a market; nothing to gate"
+   ],
+   "total_supply": 0,
+   "decimals": null
+  },
+  {
+   "chain": "base",
+   "symbol": "CRAIL536450",
+   "token": "0x0f609265C92f688Aff59f0730D041c0814552f01",
+   "verdict": "NO_SUPPLY",
+   "vectors": {},
+   "notes": [
+    "totalSupply is zero \u2014 a deployment, not a market; nothing to gate"
+   ],
+   "total_supply": 0,
+   "decimals": null
+  },
+  {
+   "chain": "base",
+   "symbol": "DNS2",
+   "token": "0x212c3f980d3392fd0170779ffda405a9d52f3766",
+   "verdict": "GATE_NOT_OBSERVABLE",
+   "vectors": {},
+   "notes": [
+    "no credentialed holder holds this token and balance fabrication failed (non-standard storage layout) \u2014 positive control impossible"
+   ],
+   "total_supply": 200000000,
+   "decimals": 6,
+   "known_holders_funded": 0
+  },
+  {
+   "chain": "base",
+   "symbol": "DSE1",
+   "token": "0x1430615fbad0163b4d301086784f0eabf2414fac",
+   "verdict": "NO_SUPPLY",
+   "vectors": {},
+   "notes": [
+    "totalSupply is zero \u2014 a deployment, not a market; nothing to gate"
+   ],
+   "total_supply": 0,
+   "decimals": 6
+  },
+  {
+   "chain": "base",
+   "symbol": "DST1",
+   "token": "0x0234427b9eab9bf4dd45130e54d2209643ec9e52",
+   "verdict": "GATE_NOT_OBSERVABLE",
+   "vectors": {},
+   "notes": [
+    "no credentialed holder holds this token and balance fabrication failed (non-standard storage layout) \u2014 positive control impossible"
+   ],
+   "total_supply": 6000000,
+   "decimals": 6,
+   "known_holders_funded": 0
+  },
+  {
+   "chain": "base",
+   "symbol": "ESGT",
+   "token": "0xd0d3fb863a7e819b9c2e5a4a1924705210f9da26",
+   "verdict": "GATE_NOT_OBSERVABLE",
+   "vectors": {},
+   "notes": [
+    "no credentialed holder holds this token and balance fabrication failed (non-standard storage layout) \u2014 positive control impossible"
+   ],
+   "total_supply": 10000000,
+   "decimals": 6,
+   "known_holders_funded": 0
+  },
+  {
+   "chain": "base",
+   "symbol": "FEES",
+   "token": "0x3afe71376d0b9e5a388e74ea1236090374379c48",
+   "verdict": "NO_SUPPLY",
+   "vectors": {},
+   "notes": [
+    "totalSupply is zero \u2014 a deployment, not a market; nothing to gate"
+   ],
+   "total_supply": 0,
+   "decimals": 6
+  },
+  {
+   "chain": "base",
+   "symbol": "FHCS",
+   "token": "0xbf7ec5f1f41f819a86df086cfce862f93d6e6760",
+   "verdict": "GATE_NOT_OBSERVABLE",
+   "vectors": {},
+   "notes": [
+    "no credentialed holder holds this token and balance fabrication failed (non-standard storage layout) \u2014 positive control impossible"
+   ],
+   "total_supply": 300000000,
+   "decimals": 6,
+   "known_holders_funded": 0
+  },
+  {
+   "chain": "base",
+   "symbol": "GEF",
+   "token": "0x5b9bbafb8a8a2c363d78941ba94559ca2f8c9646",
+   "verdict": "NO_SUPPLY",
+   "vectors": {},
+   "notes": [
+    "totalSupply is zero \u2014 a deployment, not a market; nothing to gate"
+   ],
+   "total_supply": 0,
+   "decimals": 18
+  },
+  {
+   "chain": "base",
+   "symbol": "GEF6",
+   "token": "0xbaae9c75b0f05080af6f25ab180e8b491511ff35",
+   "verdict": "GATE_NOT_OBSERVABLE",
+   "vectors": {},
+   "notes": [
+    "no credentialed holder holds this token and balance fabrication failed (non-standard storage layout) \u2014 positive control impossible"
+   ],
+   "total_supply": 3000000000,
+   "decimals": 6,
+   "known_holders_funded": 0
+  },
+  {
+   "chain": "base",
+   "symbol": "GEFD",
+   "token": "0x264fb9bd0955ab33a6b8e5678c5064f5d6f92bac",
+   "verdict": "GATE_NOT_OBSERVABLE",
+   "vectors": {},
+   "notes": [
+    "no credentialed holder holds this token and balance fabrication failed (non-standard storage layout) \u2014 positive control impossible"
+   ],
+   "total_supply": 40000000,
+   "decimals": 6,
+   "known_holders_funded": 0
+  },
+  {
+   "chain": "base",
+   "symbol": "GEFD6",
+   "token": "0xb3e20bb458d04248336ce590c758f3ccf3cd3acf",
+   "verdict": "GATE_NOT_OBSERVABLE",
+   "vectors": {},
+   "notes": [
+    "no credentialed holder holds this token and balance fabrication failed (non-standard storage layout) \u2014 positive control impossible"
+   ],
+   "total_supply": 300000000,
+   "decimals": 6,
+   "known_holders_funded": 0
+  },
+  {
+   "chain": "base",
+   "symbol": "GREN202602",
+   "token": "0x034e7c3203e1afb7f06fff4e29ea8fab6858f2a5",
+   "verdict": "NO_SUPPLY",
+   "vectors": {},
+   "notes": [
+    "totalSupply is zero \u2014 a deployment, not a market; nothing to gate"
+   ],
+   "total_supply": 0,
+   "decimals": 6
+  },
+  {
+   "chain": "base",
+   "symbol": "GRENT6",
+   "token": "0x8a0cb16fa7e711e55da2ccacf3cb2ad1e9be17e4",
+   "verdict": "GATE_NOT_OBSERVABLE",
+   "vectors": {},
+   "notes": [
+    "no credentialed holder holds this token and balance fabrication failed (non-standard storage layout) \u2014 positive control impossible"
+   ],
+   "total_supply": 10000000,
+   "decimals": 6,
+   "known_holders_funded": 0
+  },
+  {
+   "chain": "base",
+   "symbol": "GRNT",
+   "token": "0xc889431c6cacd9107c2fcd66635113b6b4d69ca9",
+   "verdict": "GATE_NOT_OBSERVABLE",
+   "vectors": {},
+   "notes": [
+    "no credentialed holder holds this token and balance fabrication failed (non-standard storage layout) \u2014 positive control impossible"
+   ],
+   "total_supply": 10000000,
+   "decimals": 6,
+   "known_holders_funded": 0
+  },
+  {
+   "chain": "base",
+   "symbol": "GRNT6",
+   "token": "0x36cc44bd03d4a38dc90c2f8c546862d29375c634",
+   "verdict": "GATE_NOT_OBSERVABLE",
+   "vectors": {},
+   "notes": [
+    "no credentialed holder holds this token and balance fabrication failed (non-standard storage layout) \u2014 positive control impossible"
+   ],
+   "total_supply": 3000000000,
+   "decimals": 6,
+   "known_holders_funded": 0
+  },
+  {
+   "chain": "base",
+   "symbol": "GRT",
+   "token": "0xe93a86a1931cb8e6bd9518d67455173396d23ce5",
+   "verdict": "NO_SUPPLY",
+   "vectors": {},
+   "notes": [
+    "totalSupply is zero \u2014 a deployment, not a market; nothing to gate"
+   ],
+   "total_supply": 0,
+   "decimals": 6
+  },
+  {
+   "chain": "base",
+   "symbol": "GRT26",
+   "token": "0xac1c233efeaa93f6e4770f4f9326fe1d48250469",
+   "verdict": "GATE_NOT_OBSERVABLE",
+   "vectors": {},
+   "notes": [
+    "no credentialed holder holds this token and balance fabrication failed (non-standard storage layout) \u2014 positive control impossible"
+   ],
+   "total_supply": 300000000,
+   "decimals": 6,
+   "known_holders_funded": 0
+  },
+  {
+   "chain": "base",
+   "symbol": "GRTT",
+   "token": "0xb0a004ea013d90c4f4eba4f2b851fa4c5050ec78",
+   "verdict": "NO_SUPPLY",
+   "vectors": {},
+   "notes": [
+    "totalSupply is zero \u2014 a deployment, not a market; nothing to gate"
+   ],
+   "total_supply": 0,
+   "decimals": 6
+  },
+  {
+   "chain": "base",
+   "symbol": "GT26716",
+   "token": "0xad938e31aaf6dce815c4126c1e65a0372ab7af16",
+   "verdict": "NO_SUPPLY",
+   "vectors": {},
+   "notes": [
+    "totalSupply is zero \u2014 a deployment, not a market; nothing to gate"
+   ],
+   "total_supply": 0,
+   "decimals": 6
+  },
+  {
+   "chain": "base",
+   "symbol": "HS001",
+   "token": "0xDDB8d3BD492e23E0969F7320b5c99461171f3B44",
+   "verdict": "NO_SUPPLY",
+   "vectors": {},
+   "notes": [
+    "totalSupply is zero \u2014 a deployment, not a market; nothing to gate"
+   ],
+   "total_supply": 0,
+   "decimals": null
+  },
+  {
+   "chain": "base",
+   "symbol": "HSTT1",
+   "token": "0xB366Fd782896164aBB649eEcbF617624A16970D5",
+   "verdict": "NO_SUPPLY",
+   "vectors": {},
+   "notes": [
+    "totalSupply is zero \u2014 a deployment, not a market; nothing to gate"
+   ],
+   "total_supply": 0,
+   "decimals": null
+  },
+  {
+   "chain": "base",
+   "symbol": "HSTT2",
+   "token": "0x7728Ac88829F7A3B1947E64ffee56eB6F7De0cf3",
+   "verdict": "NO_SUPPLY",
+   "vectors": {},
+   "notes": [
+    "totalSupply is zero \u2014 a deployment, not a market; nothing to gate"
+   ],
+   "total_supply": 0,
+   "decimals": null
+  },
+  {
+   "chain": "base",
+   "symbol": "KUSDC",
+   "token": "0x036BCFeB3cfE93dfc47f5A935D7f663b99ACAb1E",
+   "verdict": "GATE_NOT_OBSERVABLE",
+   "vectors": {
+    "V1_positive_control": {
+     "outcome": "REFUSED",
+     "selector": "0xa6725971",
+     "refusal": "NoAPass(address) \u2014 the named address holds no A-Pass credential  [arg: 0xbe58c5ee13be6a4ad8c9735c10a2967ed528cfbb]",
+     "raw": "0xa6725971000000000000000000000000be58c5ee13be6a4ad8c9735c10a2967ed528cfbb",
+     "err": "execution reverted: custom error 0xa6725971: 000000000000000000000000be58c5ee13be6a4ad8c9735c10a2967ed528cfbb"
+    }
+   },
+   "notes": [
+    "positive control failed on a compliance rule \u2014 no verdict about this gate is defensible"
+   ],
+   "total_supply": 50000000000,
+   "decimals": 6,
+   "known_holders_funded": 1,
+   "sender": "0x03681955065AF6EA51660dd63e7634fd0dE4d0a8",
+   "recipient": "0xBe58C5eE13bE6a4aD8C9735c10a2967ED528CfBB",
+   "amount": 100000
+  },
+  {
+   "chain": "base",
+   "symbol": "LW14685623",
+   "token": "0x504a34499D967169bb1f16d52d3cd8CAE9AB3F80",
+   "verdict": "NO_SUPPLY",
+   "vectors": {},
+   "notes": [
+    "totalSupply is zero \u2014 a deployment, not a market; nothing to gate"
+   ],
+   "total_supply": 0,
+   "decimals": null
+  },
+  {
+   "chain": "base",
+   "symbol": "NT",
+   "token": "0x28ea8e1f1e2c31281b40d2f5ed02b0403b1b5490",
+   "verdict": "GATE_NOT_OBSERVABLE",
+   "vectors": {},
+   "notes": [
+    "no credentialed holder holds this token and balance fabrication failed (non-standard storage layout) \u2014 positive control impossible"
+   ],
+   "total_supply": 100000000000000000000,
+   "decimals": 18,
+   "known_holders_funded": 0
+  },
+  {
+   "chain": "base",
+   "symbol": "NTK",
+   "token": "0xd651dbFbB5A06447154194307FF0777bB9dE0C82",
+   "verdict": "NO_SUPPLY",
+   "vectors": {},
+   "notes": [
+    "totalSupply is zero \u2014 a deployment, not a market; nothing to gate"
+   ],
+   "total_supply": 0,
+   "decimals": null
+  },
+  {
+   "chain": "base",
+   "symbol": "NTT",
+   "token": "0xA273BB761F44b5545F8805669bc1EEa6fa502AB0",
+   "verdict": "NO_SUPPLY",
+   "vectors": {},
+   "notes": [
+    "totalSupply is zero \u2014 a deployment, not a market; nothing to gate"
+   ],
+   "total_supply": 0,
+   "decimals": null
+  },
+  {
+   "chain": "base",
+   "symbol": "PT253647",
+   "token": "0xD8e7ECb4CA770756446E267a536c6fD582B5290f",
+   "verdict": "GATE_NOT_OBSERVABLE",
+   "vectors": {
+    "V1_positive_control": {
+     "outcome": "REFUSED",
+     "selector": "0xa6725971",
+     "refusal": "NoAPass(address) \u2014 the named address holds no A-Pass credential  [arg: 0xbe58c5ee13be6a4ad8c9735c10a2967ed528cfbb]",
+     "raw": "0xa6725971000000000000000000000000be58c5ee13be6a4ad8c9735c10a2967ed528cfbb",
+     "err": "execution reverted: custom error 0xa6725971: 000000000000000000000000be58c5ee13be6a4ad8c9735c10a2967ed528cfbb"
+    }
+   },
+   "notes": [
+    "positive control failed on a compliance rule \u2014 no verdict about this gate is defensible"
+   ],
+   "total_supply": 1000000,
+   "decimals": 6,
+   "known_holders_funded": 1,
+   "sender": "0x03681955065AF6EA51660dd63e7634fd0dE4d0a8",
+   "recipient": "0xBe58C5eE13bE6a4aD8C9735c10a2967ED528CfBB",
+   "amount": 100000
+  },
+  {
+   "chain": "base",
+   "symbol": "PX254067",
+   "token": "0x7f4e52cb2897f4ED040a11F3ACAE8c46C6fA9b13",
+   "verdict": "NO_SUPPLY",
+   "vectors": {},
+   "notes": [
+    "totalSupply is zero \u2014 a deployment, not a market; nothing to gate"
+   ],
+   "total_supply": 0,
+   "decimals": null
+  },
+  {
+   "chain": "base",
+   "symbol": "RT623753",
+   "token": "0xd508cb5e92ea8befc2aa5f51079476cb3cfb7a76",
+   "verdict": "NO_SUPPLY",
+   "vectors": {},
+   "notes": [
+    "totalSupply is zero \u2014 a deployment, not a market; nothing to gate"
+   ],
+   "total_supply": 0,
+   "decimals": 6
+  },
+  {
+   "chain": "base",
+   "symbol": "RT809094",
+   "token": "0xf8cefc601f171cc76fd6ecf42078138ee0df8a4c",
+   "verdict": "NO_SUPPLY",
+   "vectors": {},
+   "notes": [
+    "totalSupply is zero \u2014 a deployment, not a market; nothing to gate"
+   ],
+   "total_supply": 0,
+   "decimals": 6
+  },
+  {
+   "chain": "base",
+   "symbol": "RUSDCW4316",
+   "token": "0x410F96B402e6F07522dC70c3E76C972A7373006e",
+   "verdict": "GATE_NOT_OBSERVABLE",
+   "vectors": {
+    "V1_positive_control": {
+     "outcome": "REFUSED",
+     "selector": "0x9742a8f1",
+     "refusal": "UNKNOWN SELECTOR 0x9742a8f1",
+     "raw": "0x9742a8f100000000000000000000000003681955065af6ea51660dd63e7634fd0de4d0a800000000000000000000000000000000000000000000000000000000000000280000000000000000000000000000000000000000000000000000000000000014",
+     "err": "execution reverted: custom error 0x9742a8f1: 00000000000000000000000003681955065af6ea51660dd63e7634fd0de4d0a800000000000"
+    }
+   },
+   "notes": [
+    "positive control failed on a compliance rule \u2014 no verdict about this gate is defensible"
+   ],
+   "total_supply": 128971625000,
+   "decimals": 6,
+   "known_holders_funded": 1,
+   "sender": "0x03681955065AF6EA51660dd63e7634fd0dE4d0a8",
+   "recipient": "0xBe58C5eE13bE6a4aD8C9735c10a2967ED528CfBB",
+   "amount": 100000
+  },
+  {
+   "chain": "base",
+   "symbol": "RWTE",
+   "token": "0x10b3edea50c3d041e0a892bdc41b8d85cc364991",
+   "verdict": "NO_SUPPLY",
+   "vectors": {},
+   "notes": [
+    "totalSupply is zero \u2014 a deployment, not a market; nothing to gate"
+   ],
+   "total_supply": 0,
+   "decimals": 6
+  },
+  {
+   "chain": "base",
+   "symbol": "SEAS",
+   "token": "0xe23d9ce9c5084d07b162cdece69112ac751992d5",
+   "verdict": "GATE_NOT_OBSERVABLE",
+   "vectors": {},
+   "notes": [
+    "no credentialed holder holds this token and balance fabrication failed (non-standard storage layout) \u2014 positive control impossible"
+   ],
+   "total_supply": 3200000000,
+   "decimals": 6,
+   "known_holders_funded": 0
+  },
+  {
+   "chain": "base",
+   "symbol": "SMFD",
+   "token": "0xf0b1e14b141b2d51e699ce6f25afe6a900b715b8",
+   "verdict": "GATE_NOT_OBSERVABLE",
+   "vectors": {},
+   "notes": [
+    "no credentialed holder holds this token and balance fabrication failed (non-standard storage layout) \u2014 positive control impossible"
+   ],
+   "total_supply": 1000000000,
+   "decimals": 6,
+   "known_holders_funded": 0
+  },
+  {
+   "chain": "base",
+   "symbol": "SOIF",
+   "token": "0x8b8354d6d31b84ace6a2ce33430561267a8e3eb8",
+   "verdict": "NO_SUPPLY",
+   "vectors": {},
+   "notes": [
+    "totalSupply is zero \u2014 a deployment, not a market; nothing to gate"
+   ],
+   "total_supply": 0,
+   "decimals": 6
+  },
+  {
+   "chain": "base",
+   "symbol": "SOIF1",
+   "token": "0x3838fc062cd76eea06a509a60e84a799a8eeb0a1",
+   "verdict": "NO_SUPPLY",
+   "vectors": {},
+   "notes": [
+    "totalSupply is zero \u2014 a deployment, not a market; nothing to gate"
+   ],
+   "total_supply": 0,
+   "decimals": 18
+  },
+  {
+   "chain": "base",
+   "symbol": "SPT260726B",
+   "token": "0x9E178626EE1a97bad8ef9F74E2d9bC4cFC8B58AF",
+   "verdict": "NO_SUPPLY",
+   "vectors": {},
+   "notes": [
+    "totalSupply is zero \u2014 a deployment, not a market; nothing to gate"
+   ],
+   "total_supply": 0,
+   "decimals": null
+  },
+  {
+   "chain": "base",
+   "symbol": "T0727",
+   "token": "0x5ae6c43438a63e9fb6c2e7c97eb02316bcc45a14",
+   "verdict": "NO_SUPPLY",
+   "vectors": {},
+   "notes": [
+    "totalSupply is zero \u2014 a deployment, not a market; nothing to gate"
+   ],
+   "total_supply": 0,
+   "decimals": 18
+  },
+  {
+   "chain": "base",
+   "symbol": "T0728AA",
+   "token": "0xe67d519b60c21778a01f2db5c9d96235e0303ebf",
+   "verdict": "GATE_NOT_OBSERVABLE",
+   "vectors": {},
+   "notes": [
+    "no credentialed holder holds this token and balance fabrication failed (non-standard storage layout) \u2014 positive control impossible"
+   ],
+   "total_supply": 1000000000000000000000,
+   "decimals": 18,
+   "known_holders_funded": 0
+  },
+  {
+   "chain": "base",
+   "symbol": "T205",
+   "token": "0x74a17575c56d309db288d2d332bda523f29e0d5b",
+   "verdict": "NO_SUPPLY",
+   "vectors": {},
+   "notes": [
+    "totalSupply is zero \u2014 a deployment, not a market; nothing to gate"
+   ],
+   "total_supply": 0,
+   "decimals": 18
+  },
+  {
+   "chain": "base",
+   "symbol": "T30",
+   "token": "0xe2634878b1f1caa94fd57d8a0de743d0128ce3b3",
+   "verdict": "GATE_NOT_OBSERVABLE",
+   "vectors": {},
+   "notes": [
+    "no credentialed holder holds this token and balance fabrication failed (non-standard storage layout) \u2014 positive control impossible"
+   ],
+   "total_supply": 100000000000000000000,
+   "decimals": 18,
+   "known_holders_funded": 0
+  },
+  {
+   "chain": "base",
+   "symbol": "T5555",
+   "token": "0xa07665cd8eb8b16b4d3b0b369768bbea13fc3a64",
+   "verdict": "NO_SUPPLY",
+   "vectors": {},
+   "notes": [
+    "totalSupply is zero \u2014 a deployment, not a market; nothing to gate"
+   ],
+   "total_supply": 0,
+   "decimals": 18
+  },
+  {
+   "chain": "base",
+   "symbol": "T5556",
+   "token": "0x0617ccbbfe3a203a190eb0296588b9d02c9f7825",
+   "verdict": "NO_SUPPLY",
+   "vectors": {},
+   "notes": [
+    "totalSupply is zero \u2014 a deployment, not a market; nothing to gate"
+   ],
+   "total_supply": 0,
+   "decimals": 18
+  },
+  {
+   "chain": "base",
+   "symbol": "T5557",
+   "token": "0xc18abd98776ba6202ce5cfa2f9a027a5d7e98880",
+   "verdict": "NO_SUPPLY",
+   "vectors": {},
+   "notes": [
+    "totalSupply is zero \u2014 a deployment, not a market; nothing to gate"
+   ],
+   "total_supply": 0,
+   "decimals": 18
+  },
+  {
+   "chain": "base",
+   "symbol": "T5558",
+   "token": "0xa9dad98ce5606a62ad3e675efc25405e1e18af92",
+   "verdict": "NO_SUPPLY",
+   "vectors": {},
+   "notes": [
+    "totalSupply is zero \u2014 a deployment, not a market; nothing to gate"
+   ],
+   "total_supply": 0,
+   "decimals": 18
+  },
+  {
+   "chain": "base",
+   "symbol": "T5559",
+   "token": "0xc0147dc93b3177fa3581389ff86b74346e4b78cf",
+   "verdict": "NO_SUPPLY",
+   "vectors": {},
+   "notes": [
+    "totalSupply is zero \u2014 a deployment, not a market; nothing to gate"
+   ],
+   "total_supply": 0,
+   "decimals": 18
+  },
+  {
+   "chain": "base",
+   "symbol": "TAT_1774509373",
+   "token": "0xecd7F594f4ecfDb0a978E293f68f2C8c470D3aD6",
+   "verdict": "NO_SUPPLY",
+   "vectors": {},
+   "notes": [
+    "totalSupply is zero \u2014 a deployment, not a market; nothing to gate"
+   ],
+   "total_supply": 0,
+   "decimals": null
+  },
+  {
+   "chain": "base",
+   "symbol": "TCS",
+   "token": "0xdb6ac9f4e7cc66e59f9aebe0a04912a6bca16c0d",
+   "verdict": "NO_SUPPLY",
+   "vectors": {},
+   "notes": [
+    "totalSupply is zero \u2014 a deployment, not a market; nothing to gate"
+   ],
+   "total_supply": 0,
+   "decimals": 18
+  },
+  {
+   "chain": "base",
+   "symbol": "TESG",
+   "token": "0x70034c05520f3ff5ae078620ccf6fd05b4293c02",
+   "verdict": "GATE_NOT_OBSERVABLE",
+   "vectors": {},
+   "notes": [
+    "no credentialed holder holds this token and balance fabrication failed (non-standard storage layout) \u2014 positive control impossible"
+   ],
+   "total_supply": 30000000000,
+   "decimals": 6,
+   "known_holders_funded": 0
+  },
+  {
+   "chain": "base",
+   "symbol": "TEST",
+   "token": "0x201B78518457Ecd5827f12d4704282065dEAb805",
+   "verdict": "NO_SUPPLY",
+   "vectors": {},
+   "notes": [
+    "totalSupply is zero \u2014 a deployment, not a market; nothing to gate"
+   ],
+   "total_supply": 0,
+   "decimals": null
+  },
+  {
+   "chain": "base",
+   "symbol": "TEST99",
+   "token": "0x3603a2ca7ad28c0bbdd32e9a58b0af5f605acbe8",
+   "verdict": "NO_SUPPLY",
+   "vectors": {},
+   "notes": [
+    "totalSupply is zero \u2014 a deployment, not a market; nothing to gate"
+   ],
+   "total_supply": 0,
+   "decimals": 18
+  },
+  {
+   "chain": "base",
+   "symbol": "TESTRW3652",
+   "token": "0x7e9A1A0D5761CffE3E1aD7e0dfA7740F69889114",
+   "verdict": "NO_SUPPLY",
+   "vectors": {},
+   "notes": [
+    "totalSupply is zero \u2014 a deployment, not a market; nothing to gate"
+   ],
+   "total_supply": 0,
+   "decimals": null
+  },
+  {
+   "chain": "base",
+   "symbol": "TRT001",
+   "token": "0x04345ceFdD9AAaAFBD7d04C240c761BbB1884553",
+   "verdict": "NO_SUPPLY",
+   "vectors": {},
+   "notes": [
+    "totalSupply is zero \u2014 a deployment, not a market; nothing to gate"
+   ],
+   "total_supply": 0,
+   "decimals": null
+  },
+  {
+   "chain": "base",
+   "symbol": "TRT002",
+   "token": "0x89a21fAEE4FAf7E8d3d95e7d1236b81dB1FFA48b",
+   "verdict": "GATE_NOT_OBSERVABLE",
+   "vectors": {
+    "V1_positive_control": {
+     "outcome": "REFUSED",
+     "selector": "0x51d86cca",
+     "refusal": "UNKNOWN SELECTOR 0x51d86cca",
+     "raw": "0x51d86cca00000000000000000000000003681955065af6ea51660dd63e7634fd0de4d0a800000100000000200000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000",
+     "err": "execution reverted: custom error 0x51d86cca: 00000000000000000000000003681955065af6ea51660dd63e7634fd0de4d0a800000100000"
+    }
+   },
+   "notes": [
+    "positive control failed on a compliance rule \u2014 no verdict about this gate is defensible"
+   ],
+   "total_supply": 3000000000,
+   "decimals": 6,
+   "known_holders_funded": 1,
+   "sender": "0x03681955065AF6EA51660dd63e7634fd0dE4d0a8",
+   "recipient": "0xBe58C5eE13bE6a4aD8C9735c10a2967ED528CfBB",
+   "amount": 100000
+  },
+  {
+   "chain": "base",
+   "symbol": "TSGD",
+   "token": "0xDBBe59c6EABcC3460Be50Ae25E511DA3A2D4791D",
+   "verdict": "NO_SUPPLY",
+   "vectors": {},
+   "notes": [
+    "totalSupply is zero \u2014 a deployment, not a market; nothing to gate"
+   ],
+   "total_supply": 0,
+   "decimals": null
+  },
+  {
+   "chain": "base",
+   "symbol": "TT20",
+   "token": "0x3818021cc5a3b1bcdf5d4ba4a4001a72aca66a36",
+   "verdict": "GATE_NOT_OBSERVABLE",
+   "vectors": {},
+   "notes": [
+    "no credentialed holder holds this token and balance fabrication failed (non-standard storage layout) \u2014 positive control impossible"
+   ],
+   "total_supply": 1000000000000000000000,
+   "decimals": 18,
+   "known_holders_funded": 0
+  },
+  {
+   "chain": "base",
+   "symbol": "TT20873",
+   "token": "0xafbbd2c62b377907815371cce8ef8242a103ba52",
+   "verdict": "NO_SUPPLY",
+   "vectors": {},
+   "notes": [
+    "totalSupply is zero \u2014 a deployment, not a market; nothing to gate"
+   ],
+   "total_supply": 0,
+   "decimals": 6
+  },
+  {
+   "chain": "base",
+   "symbol": "TT30",
+   "token": "0x858851175039a3a0ce2a252207199ce090a6996d",
+   "verdict": "GATE_NOT_OBSERVABLE",
+   "vectors": {},
+   "notes": [
+    "no credentialed holder holds this token and balance fabrication failed (non-standard storage layout) \u2014 positive control impossible"
+   ],
+   "total_supply": 1000000000000000000,
+   "decimals": 18,
+   "known_holders_funded": 0
+  },
+  {
+   "chain": "base",
+   "symbol": "TT42922",
+   "token": "0xe8a1c1c02a09c86410ba073f7ee0ebc7b64a54cb",
+   "verdict": "NO_SUPPLY",
+   "vectors": {},
+   "notes": [
+    "totalSupply is zero \u2014 a deployment, not a market; nothing to gate"
+   ],
+   "total_supply": 0,
+   "decimals": 6
+  },
+  {
+   "chain": "base",
+   "symbol": "TT42932",
+   "token": "0x7625B38339d657536d5a9e5217AD5a8f77D237aa",
+   "verdict": "NO_SUPPLY",
+   "vectors": {},
+   "notes": [
+    "totalSupply is zero \u2014 a deployment, not a market; nothing to gate"
+   ],
+   "total_supply": 0,
+   "decimals": 6
+  },
+  {
+   "chain": "base",
+   "symbol": "TT44621",
+   "token": "0x259311092c888cac7d83080c92679061fa9890b4",
+   "verdict": "NO_SUPPLY",
+   "vectors": {},
+   "notes": [
+    "totalSupply is zero \u2014 a deployment, not a market; nothing to gate"
+   ],
+   "total_supply": 0,
+   "decimals": 6
+  },
+  {
+   "chain": "base",
+   "symbol": "TT51847",
+   "token": "0x524cdb068476de9185eff23898aa7b5cb963ab53",
+   "verdict": "NO_SUPPLY",
+   "vectors": {},
+   "notes": [
+    "totalSupply is zero \u2014 a deployment, not a market; nothing to gate"
+   ],
+   "total_supply": 0,
+   "decimals": 6
+  },
+  {
+   "chain": "base",
+   "symbol": "TT54964",
+   "token": "0xda894cc3c53362a7126200125bd5309ca0fad531",
+   "verdict": "GATE_NOT_OBSERVABLE",
+   "vectors": {},
+   "notes": [
+    "no credentialed holder holds this token and balance fabrication failed (non-standard storage layout) \u2014 positive control impossible"
+   ],
+   "total_supply": 3000000000,
+   "decimals": 6,
+   "known_holders_funded": 0
+  },
+  {
+   "chain": "base",
+   "symbol": "TT55641",
+   "token": "0x2fC28aFa54A949450a49c48515c794f2503a381D",
+   "verdict": "GATE_NOT_OBSERVABLE",
+   "vectors": {},
+   "notes": [
+    "no credentialed holder holds this token and balance fabrication failed (non-standard storage layout) \u2014 positive control impossible"
+   ],
+   "total_supply": 1000000000,
+   "decimals": 6,
+   "known_holders_funded": 0
+  },
+  {
+   "chain": "base",
+   "symbol": "TT63634",
+   "token": "0xa0B041a23bDF3f379DD928853b5b95fE795fAe24",
+   "verdict": "GATE_NOT_OBSERVABLE",
+   "vectors": {},
+   "notes": [
+    "no credentialed holder holds this token and balance fabrication failed (non-standard storage layout) \u2014 positive control impossible"
+   ],
+   "total_supply": 1000000000,
+   "decimals": 6,
+   "known_holders_funded": 0
+  },
+  {
+   "chain": "base",
+   "symbol": "TT72963",
+   "token": "0xb31d990e05b74bc9096636d34583e54db5b3b25e",
+   "verdict": "NO_SUPPLY",
+   "vectors": {},
+   "notes": [
+    "totalSupply is zero \u2014 a deployment, not a market; nothing to gate"
+   ],
+   "total_supply": 0,
+   "decimals": 6
+  },
+  {
+   "chain": "base",
+   "symbol": "TT76727",
+   "token": "0x7118d75fa5c7b0f9acb1726160f7077b7f351e4e",
+   "verdict": "NO_SUPPLY",
+   "vectors": {},
+   "notes": [
+    "totalSupply is zero \u2014 a deployment, not a market; nothing to gate"
+   ],
+   "total_supply": 0,
+   "decimals": 6
+  },
+  {
+   "chain": "base",
+   "symbol": "TT79795",
+   "token": "0x88bf2a32a33ae8fb56d728a11f50e431ca234f38",
+   "verdict": "NO_SUPPLY",
+   "vectors": {},
+   "notes": [
+    "totalSupply is zero \u2014 a deployment, not a market; nothing to gate"
+   ],
+   "total_supply": 0,
+   "decimals": 6
+  },
+  {
+   "chain": "base",
+   "symbol": "TT82052",
+   "token": "0xd22f6bd2937ca8d2e27e4e2b9150cb1089cb1f55",
+   "verdict": "NO_SUPPLY",
+   "vectors": {},
+   "notes": [
+    "totalSupply is zero \u2014 a deployment, not a market; nothing to gate"
+   ],
+   "total_supply": 0,
+   "decimals": 6
+  },
+  {
+   "chain": "base",
+   "symbol": "TT92078",
+   "token": "0xefcaca36279728c4d776683c23c6c34967ac2e1a",
+   "verdict": "NO_SUPPLY",
+   "vectors": {},
+   "notes": [
+    "totalSupply is zero \u2014 a deployment, not a market; nothing to gate"
+   ],
+   "total_supply": 0,
+   "decimals": 6
+  },
+  {
+   "chain": "base",
+   "symbol": "TTC",
+   "token": "0x144443651fdD29CD8DdCc311bC9EAA6bFc944Cb7",
+   "verdict": "NO_SUPPLY",
+   "vectors": {},
+   "notes": [
+    "totalSupply is zero \u2014 a deployment, not a market; nothing to gate"
+   ],
+   "total_supply": 0,
+   "decimals": null
+  },
+  {
+   "chain": "base",
+   "symbol": "TTESG",
+   "token": "0x7e420b58191515c2f1e18a5f3efabff67f6f99a1",
+   "verdict": "GATE_NOT_OBSERVABLE",
+   "vectors": {},
+   "notes": [
+    "no credentialed holder holds this token and balance fabrication failed (non-standard storage layout) \u2014 positive control impossible"
+   ],
+   "total_supply": 80000000000,
+   "decimals": 6,
+   "known_holders_funded": 0
+  },
+  {
+   "chain": "base",
+   "symbol": "TTK",
+   "token": "0x80f7Cd04A234fC341792D220Fb3856D542cC1080",
+   "verdict": "GATE_NOT_OBSERVABLE",
+   "vectors": {
+    "V1_positive_control": {
+     "outcome": "REFUSED",
+     "selector": "0x8a4e1859",
+     "refusal": "ComplianceFailed(address) \u2014 the named address failed the token's compliance rule set (tier / group / sub-group)  [arg: 0x80f7cd04a234fc341792d220fb3856d542cc1080]",
+     "raw": "0x8a4e185900000000000000000000000080f7cd04a234fc341792d220fb3856d542cc1080",
+     "err": "execution reverted: custom error 0x8a4e1859: 00000000000000000000000080f7cd04a234fc341792d220fb3856d542cc1080"
+    }
+   },
+   "notes": [
+    "positive control failed on a compliance rule \u2014 no verdict about this gate is defensible"
+   ],
+   "total_supply": 100000000,
+   "decimals": 6,
+   "known_holders_funded": 1,
+   "sender": "0x03681955065AF6EA51660dd63e7634fd0dE4d0a8",
+   "recipient": "0xBe58C5eE13bE6a4aD8C9735c10a2967ED528CfBB",
+   "amount": 100000
+  },
+  {
+   "chain": "base",
+   "symbol": "TTK",
+   "token": "0x33c49b179506c4E87c9b17bf68d6D78BB2388e69",
+   "verdict": "NO_SUPPLY",
+   "vectors": {},
+   "notes": [
+    "totalSupply is zero \u2014 a deployment, not a market; nothing to gate"
+   ],
+   "total_supply": 0,
+   "decimals": null
+  },
+  {
+   "chain": "base",
+   "symbol": "TTT",
+   "token": "0x08ffd44645d96161c53ed903cc84c9f0546477e8",
+   "verdict": "GATE_NOT_OBSERVABLE",
+   "vectors": {},
+   "notes": [
+    "no credentialed holder holds this token and balance fabrication failed (non-standard storage layout) \u2014 positive control impossible"
+   ],
+   "total_supply": 123000000000000000000,
+   "decimals": 18,
+   "known_holders_funded": 0
+  },
+  {
+   "chain": "base",
+   "symbol": "TTTT",
+   "token": "0x038dd8a970bd2535a3de954bc27dc851c7e70b1b",
+   "verdict": "NO_SUPPLY",
+   "vectors": {},
+   "notes": [
+    "totalSupply is zero \u2014 a deployment, not a market; nothing to gate"
+   ],
+   "total_supply": 0,
+   "decimals": 18
+  },
+  {
+   "chain": "base",
+   "symbol": "TUSDA",
+   "token": "0x8b47b654ffa60d970aa722a32f6cde0e11b299c8",
+   "verdict": "GATE_NOT_OBSERVABLE",
+   "vectors": {},
+   "notes": [
+    "no credentialed holder holds this token and balance fabrication failed (non-standard storage layout) \u2014 positive control impossible"
+   ],
+   "total_supply": 10000000000000000000000000,
+   "decimals": 18,
+   "known_holders_funded": 0
+  },
+  {
+   "chain": "base",
+   "symbol": "VTB001",
+   "token": "0x86De59798BA08b418C7BBc6c39386Ea7Ef84e77D",
+   "verdict": "GATE_NOT_OBSERVABLE",
+   "vectors": {
+    "V1_positive_control": {
+     "outcome": "REFUSED",
+     "selector": "0xa6725971",
+     "refusal": "NoAPass(address) \u2014 the named address holds no A-Pass credential  [arg: 0xbe58c5ee13be6a4ad8c9735c10a2967ed528cfbb]",
+     "raw": "0xa6725971000000000000000000000000be58c5ee13be6a4ad8c9735c10a2967ed528cfbb",
+     "err": "execution reverted: custom error 0xa6725971: 000000000000000000000000be58c5ee13be6a4ad8c9735c10a2967ed528cfbb"
+    }
+   },
+   "notes": [
+    "positive control failed on a compliance rule \u2014 no verdict about this gate is defensible"
+   ],
+   "total_supply": 1500000000,
+   "decimals": 6,
+   "known_holders_funded": 1,
+   "sender": "0x03681955065AF6EA51660dd63e7634fd0dE4d0a8",
+   "recipient": "0xBe58C5eE13bE6a4aD8C9735c10a2967ED528CfBB",
+   "amount": 100000
+  },
+  {
+   "chain": "base",
+   "symbol": "VYL",
+   "token": "0xc83687452E08F6c0F52516eb7DF2E880CB1A20FE",
+   "verdict": "NO_SUPPLY",
+   "vectors": {},
+   "notes": [
+    "totalSupply is zero \u2014 a deployment, not a market; nothing to gate"
+   ],
+   "total_supply": 0,
+   "decimals": null
+  },
+  {
+   "chain": "base",
+   "symbol": "WAP77223",
+   "token": "0xb154fF616EC1e31A169fe27650E87F766FdA9F8f",
+   "verdict": "NO_SUPPLY",
+   "vectors": {},
+   "notes": [
+    "totalSupply is zero \u2014 a deployment, not a market; nothing to gate"
+   ],
+   "total_supply": 0,
+   "decimals": null
+  },
+  {
+   "chain": "base",
+   "symbol": "WAP84460",
+   "token": "0xe45766A97108f9A7bFb73A5747a0AE19b9D6580f",
+   "verdict": "NO_SUPPLY",
+   "vectors": {},
+   "notes": [
+    "totalSupply is zero \u2014 a deployment, not a market; nothing to gate"
+   ],
+   "total_supply": 0,
+   "decimals": null
+  },
+  {
+   "chain": "base",
+   "symbol": "WAP8837",
+   "token": "0xdf691c7cAE99d0D3c3Dce391F45bB13072Bd29B2",
+   "verdict": "GATE_NOT_OBSERVABLE",
+   "vectors": {
+    "V1_positive_control": {
+     "outcome": "REFUSED",
+     "selector": "0x8a4e1859",
+     "refusal": "ComplianceFailed(address) \u2014 the named address failed the token's compliance rule set (tier / group / sub-group)  [arg: 0xdf691c7cae99d0d3c3dce391f45bb13072bd29b2]",
+     "raw": "0x8a4e1859000000000000000000000000df691c7cae99d0d3c3dce391f45bb13072bd29b2",
+     "err": "execution reverted: custom error 0x8a4e1859: 000000000000000000000000df691c7cae99d0d3c3dce391f45bb13072bd29b2"
+    }
+   },
+   "notes": [
+    "positive control failed on a compliance rule \u2014 no verdict about this gate is defensible"
+   ],
+   "total_supply": 6000000000,
+   "decimals": 6,
+   "known_holders_funded": 1,
+   "sender": "0x03681955065AF6EA51660dd63e7634fd0dE4d0a8",
+   "recipient": "0xBe58C5eE13bE6a4aD8C9735c10a2967ED528CfBB",
+   "amount": 100000
+  },
+  {
+   "chain": "base",
+   "symbol": "WAPTEST",
+   "token": "0xe8885e9363B54b54267240f62B3ddDa7B24E3011",
+   "verdict": "GATE_NOT_OBSERVABLE",
+   "vectors": {
+    "V1_positive_control": {
+     "outcome": "REFUSED",
+     "selector": "0x8a4e1859",
+     "refusal": "ComplianceFailed(address) \u2014 the named address failed the token's compliance rule set (tier / group / sub-group)  [arg: 0xe8885e9363b54b54267240f62b3ddda7b24e3011]",
+     "raw": "0x8a4e1859000000000000000000000000e8885e9363b54b54267240f62b3ddda7b24e3011",
+     "err": "execution reverted: custom error 0x8a4e1859: 000000000000000000000000e8885e9363b54b54267240f62b3ddda7b24e3011"
+    }
+   },
+   "notes": [
+    "positive control failed on a compliance rule \u2014 no verdict about this gate is defensible"
+   ],
+   "total_supply": 5000000,
+   "decimals": 6,
+   "known_holders_funded": 1,
+   "sender": "0x03681955065AF6EA51660dd63e7634fd0dE4d0a8",
+   "recipient": "0xBe58C5eE13bE6a4aD8C9735c10a2967ED528CfBB",
+   "amount": 100000
+  },
+  {
+   "chain": "base",
+   "symbol": "WSEC",
+   "token": "0xaFE6091e88d0b18B5c8a08972bA984d7964395b9",
+   "verdict": "NO_SUPPLY",
+   "vectors": {},
+   "notes": [
+    "totalSupply is zero \u2014 a deployment, not a market; nothing to gate"
+   ],
+   "total_supply": 0,
+   "decimals": null
+  },
+  {
+   "chain": "base",
+   "symbol": "WTUSD",
+   "token": "0x8c1D2f6F4036C37F1eA7A99c62B122059D4a5486",
+   "verdict": "NO_SUPPLY",
+   "vectors": {},
+   "notes": [
+    "totalSupply is zero \u2014 a deployment, not a market; nothing to gate"
+   ],
+   "total_supply": 0,
+   "decimals": null
+  },
+  {
+   "chain": "base",
+   "symbol": "aG",
+   "token": "0x1B6C328a69b1dC412F4228b182d0DfD813B1f2dB",
+   "verdict": "NO_SUPPLY",
+   "vectors": {},
+   "notes": [
+    "totalSupply is zero \u2014 a deployment, not a market; nothing to gate"
+   ],
+   "total_supply": 0,
+   "decimals": null
+  },
+  {
+   "chain": "base",
+   "symbol": "ausdc",
+   "token": "0xaC0893567D43C3E7e6e35a72803df05416C1f20D",
+   "verdict": "ENFORCING",
+   "vectors": {
+    "V1_positive_control": {
+     "outcome": "ALLOWED"
+    },
+    "V2_to_uncredentialed": {
+     "outcome": "REFUSED",
+     "selector": "0xa6725971",
+     "refusal": "NoAPass(address) \u2014 the named address holds no A-Pass credential  [arg: 0x00000000000000000000000000000000000000a1]",
+     "raw": "0xa672597100000000000000000000000000000000000000000000000000000000000000a1",
+     "err": "execution reverted: custom error 0xa6725971: 00000000000000000000000000000000000000000000000000000000000000a1"
+    },
+    "V3_self": {
+     "outcome": "ALLOWED"
+    },
+    "V4_zero_to_uncredentialed": {
+     "outcome": "REFUSED",
+     "selector": "0xa6725971",
+     "refusal": "NoAPass(address) \u2014 the named address holds no A-Pass credential  [arg: 0x00000000000000000000000000000000000000a1]",
+     "raw": "0xa672597100000000000000000000000000000000000000000000000000000000000000a1",
+     "err": "execution reverted: custom error 0xa6725971: 00000000000000000000000000000000000000000000000000000000000000a1"
+    },
+    "V5_policy_allows_credentialed": {
+     "outcome": "ALLOWED"
+    },
+    "V6_policy_refuses_uncredentialed": {
+     "outcome": "REFUSED",
+     "selector": "0xa6725971",
+     "refusal": "NoAPass(address) \u2014 the named address holds no A-Pass credential  [arg: 0x00000000000000000000000000000000000000a1]",
+     "raw": "0xa672597100000000000000000000000000000000000000000000000000000000000000a1"
+    }
+   },
+   "notes": [],
+   "total_supply": 1010577611006,
+   "decimals": 6,
+   "known_holders_funded": 1,
+   "sender": "0x888895E314BF33CEeBCF5320279061aed3a5E2bd",
+   "recipient": "0x03681955065AF6EA51660dd63e7634fd0dE4d0a8",
+   "amount": 100000,
+   "sender_credential": {
+    "present": true,
+    "status": 1,
+    "tier": 5,
+    "sub_tier": 0,
+    "group": "",
+    "sub_group": "",
+    "expiry": 0,
+    "kyc_hash_is_zero": false,
+    "kyc_hash": "0x099598616f6154bd\u2026"
+   }
+  },
+  {
+   "chain": "base",
+   "symbol": "lUSDC",
+   "token": "0x752f2dC4d759b53b5784Eb78B6BbeAd41c3c02B0",
+   "verdict": "NO_SUPPLY",
+   "vectors": {},
+   "notes": [
+    "totalSupply is zero \u2014 a deployment, not a market; nothing to gate"
+   ],
+   "total_supply": 0,
+   "decimals": null
+  },
+  {
+   "chain": "base",
+   "symbol": "tUSDC",
+   "token": "0x60D3B7a32067AdE4adF2F6b47D9262483e41ac69",
+   "verdict": "NO_SUPPLY",
+   "vectors": {},
+   "notes": [
+    "totalSupply is zero \u2014 a deployment, not a market; nothing to gate"
+   ],
+   "total_supply": 0,
+   "decimals": null
+  },
+  {
+   "chain": "base",
+   "symbol": "warpcc",
+   "token": "0xbBbA0b5AB85AB8971F45fE1DF779DAB597655BaF",
+   "verdict": "NO_SUPPLY",
+   "vectors": {},
+   "notes": [
+    "totalSupply is zero \u2014 a deployment, not a market; nothing to gate"
+   ],
+   "total_supply": 0,
+   "decimals": null
+  }
+ ]
+}

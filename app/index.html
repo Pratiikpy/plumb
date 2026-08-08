@@ -1,0 +1,175 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Does the gate actually fire?</title>
+<meta name="description" content="Every permissioned token claims a compliance gate. We check whether it fires, on-chain, and publish what we cannot observe.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Outfit:wght@300;400;500;600;800&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="styles.css">
+</head>
+<body>
+<a class="skip" href="#main">Skip to content</a>
+
+<nav class="nav" id="nav">
+  <a href="#main" class="lockup" aria-label="Home">
+    <svg viewBox="0 0 64 64" width="22" height="22" aria-hidden="true">
+      <rect x="8" y="4" width="14" height="54" rx="1.5" fill="currentColor"/>
+      <circle cx="36" cy="41" r="17" fill="currentColor"/>
+    </svg>
+    <span class="wordmark">gatecheck.</span>
+  </a>
+  <div class="nav-links">
+    <a href="#findings">Findings</a>
+    <a href="#check">Check an address</a>
+    <a href="#lexicon">Lexicon</a>
+    <a href="#method">Method</a>
+  </div>
+</nav>
+
+<main class="page" id="main">
+
+  <header class="hero">
+    <div class="topline">
+      <span><span class="dot"></span> Live · Monad testnet · Base Sepolia</span>
+      <span id="asof">Scanned 2026-08-05</span>
+    </div>
+    <h1>Does the gate actually fire?</h1>
+    <p class="lede">
+      Every permissioned token claims a compliance gate. Almost nobody has ever tested one.
+      We fire simulated transfers at all of them and publish what happened — including
+      the ones we could not observe.
+    </p>
+  </header>
+
+  <!-- ------------------------------------------------------------ findings -->
+  <section class="section" id="findings">
+    <div class="section-meta">01 / Findings</div>
+    <div class="section-body">
+      <h2>Most of these tokens have never been issued to anyone.</h2>
+      <p class="lede">
+        134 A-Tokens across two chains. The gate works wherever we could see it —
+        the problem is how little there is to gate.
+      </p>
+
+      <div class="stats" id="stats" aria-live="polite">
+        <div class="stat"><strong id="s-total">—</strong><span>A-Tokens scanned</span></div>
+        <div class="stat is-risk"><strong id="s-dead">—</strong><span>Zero supply</span></div>
+        <div class="stat is-proof"><strong id="s-enf">—</strong><span>Gate fired</span></div>
+        <div class="stat"><strong id="s-unobs">—</strong><span>No claim made</span></div>
+      </div>
+
+      <div class="controls" role="group" aria-label="Filter by verdict">
+        <button class="chip" data-filter="all" aria-pressed="true">All</button>
+        <button class="chip" data-filter="ENFORCING" aria-pressed="false">Enforcing</button>
+        <button class="chip" data-filter="DECORATIVE" aria-pressed="false">Decorative</button>
+        <button class="chip" data-filter="GATE_NOT_OBSERVABLE" aria-pressed="false">Not observable</button>
+        <button class="chip" data-filter="NO_SUPPLY" aria-pressed="false">Zero supply</button>
+      </div>
+
+      <div class="table-wrap">
+        <table id="tbl">
+          <caption class="skip">Control-enforcement verdicts per token</caption>
+          <thead>
+            <tr>
+              <th scope="col">Symbol</th>
+              <th scope="col">Chain</th>
+              <th scope="col" class="num">Supply</th>
+              <th scope="col">Verdict</th>
+              <th scope="col">Refusal observed</th>
+            </tr>
+          </thead>
+          <tbody id="tbody">
+            <tr><td colspan="5" class="muted">Loading scan results…</td></tr>
+          </tbody>
+        </table>
+      </div>
+      <p class="muted" style="font-size:.85rem;margin-top:1rem" id="tblnote"></p>
+    </div>
+  </section>
+
+  <!-- ------------------------------------------------------------ checker -->
+  <section class="section" id="check">
+    <div class="section-meta">02 / Live check</div>
+    <div class="section-body">
+      <h2>Check any address against the live chain.</h2>
+      <p class="lede">
+        Reads the A-Pass credential straight off Monad. No API key, no signup, nothing
+        stored. The call is free and you can run it yourself — the command is below.
+      </p>
+
+      <div class="checker">
+        <div class="field">
+          <label class="skip" for="addr">Address to check</label>
+          <input type="text" id="addr" placeholder="0x…" spellcheck="false" autocomplete="off"
+                 value="0x888895E314BF33CEeBCF5320279061aed3a5E2bd">
+          <button class="btn" id="go">Check</button>
+          <button class="btn btn--ghost" id="try">Try the tier-5 hole</button>
+        </div>
+        <div class="result" id="result" aria-live="polite"></div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ------------------------------------------------------------ lexicon -->
+  <section class="section" id="lexicon">
+    <div class="section-meta">03 / Refusal lexicon</div>
+    <div class="section-body">
+      <h2>Every rejection on-chain is an unreadable hex string.</h2>
+      <p class="lede">
+        This is the translation. Two of these appear in no documentation anywhere;
+        one was absent from the 4byte registry entirely and had to be brute-forced.
+      </p>
+      <div class="cards" id="lex"></div>
+      <p class="muted" style="font-size:.85rem;margin-top:1.25rem" id="lexpending"></p>
+    </div>
+  </section>
+
+  <!-- ------------------------------------------------------------ method -->
+  <section class="section" id="method">
+    <div class="section-meta">04 / Method</div>
+    <div class="section-body">
+      <h2>Two rules, and both are load-bearing.</h2>
+
+      <div class="cards">
+        <div class="card">
+          <h3>Fork-local only</h3>
+          <p>Everything runs against a local copy of public state. Never the issuer's RPC,
+             never a broadcast transaction. Nothing moves, nothing is spent, nothing is
+             touched. There is no code path that sends.</p>
+        </div>
+        <div class="card">
+          <h3>The positive control gates every claim</h3>
+          <p>A token is never called decorative unless some vector the same contract
+             genuinely does allow. Without that, the only honest verdict is
+             <em>not observable</em> — which is a different claim, and we make it often.</p>
+        </div>
+      </div>
+
+      <p class="lede" style="margin-top:2rem">Reproduce any verdict yourself:</p>
+      <pre class="repro">cast call &lt;token&gt; "transfer(address,uint256)(bool)" \
+  0x00000000000000000000000000000000000000A1 100000 \
+  --from &lt;credentialed-holder&gt; \
+  --rpc-url https://testnet-rpc.monad.xyz</pre>
+
+      <div class="note">
+        <strong>What this does not measure.</strong> The code layer only. A control enforced
+        by an off-chain signed order, a compliance oracle or a front-end is invisible to a
+        fork and is reported <em>not observable</em>, never <em>decorative</em>. 21 of ~22
+        documented RWA failures happened off-chain, where no simulator reaches.
+      </div>
+    </div>
+  </section>
+
+</main>
+
+<footer class="foot">
+  <span>Facts about code and state at a named block. Never conclusions about a party.</span>
+  <span class="mono">MONAD 10143 · BASE SEPOLIA 84532</span>
+</footer>
+
+<script src="app.js"></script>
+</body>
+</html>

@@ -1,0 +1,337 @@
+/* Design system — from the `blank.` brand kit.
+   Ratio discipline: Paper/Veil 60%, Ink 33%, Cipher 7%.
+   Cipher is ONLY proof/verified. Redline is ONLY risk/error. */
+
+:root {
+  --ink: #0A0A0A;
+  --stone: #1D1D1F;
+  --graphite: #6B7280;
+  --fog: #9CA3AF;
+  --line: #E5E7EB;
+  --veil: #F8FAFC;
+  --halo: #FAFAF7;
+  --paper: #FFFFFF;
+  --cipher: #059669;
+  --cipher-soft: #E7F6EF;
+  --redline: #C2410C;
+  --redline-soft: #FDF0E9;
+
+  --sans: "Outfit", -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+  --mono: "JetBrains Mono", ui-monospace, "SF Mono", Menlo, Consolas, monospace;
+
+  --r-sm: 8px;
+  --r-md: 12px;
+  --r-lg: 20px;
+}
+
+*, *::before, *::after { box-sizing: border-box; }
+
+@media (prefers-reduced-motion: reduce) {
+  *, *::before, *::after {
+    animation-duration: .01ms !important;
+    transition-duration: .01ms !important;
+  }
+}
+
+html { -webkit-text-size-adjust: 100%; }
+
+body {
+  margin: 0;
+  background: var(--paper);
+  color: var(--ink);
+  font-family: var(--sans);
+  font-size: 18px;
+  line-height: 1.56;
+  -webkit-font-smoothing: antialiased;
+}
+
+/* ---------------------------------------------------------------- skip link */
+.skip {
+  position: absolute;
+  left: -9999px;
+  top: 0;
+  background: var(--ink);
+  color: var(--paper);
+  padding: .75rem 1.25rem;
+  z-index: 100;
+  border-radius: 0 0 var(--r-sm) 0;
+}
+.skip:focus { left: 0; }
+
+:focus-visible {
+  outline: 2px solid var(--ink);
+  outline-offset: 3px;
+}
+
+/* ---------------------------------------------------------------- nav */
+.nav {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 1.25rem 2.5rem;
+  position: sticky;
+  top: 0;
+  z-index: 40;
+  background: rgba(255,255,255,.78);
+  backdrop-filter: saturate(180%) blur(16px);
+  border-bottom: 1px solid transparent;
+  transition: border-color .25s;
+}
+.nav.scrolled { border-bottom-color: var(--line); }
+.nav a { color: inherit; text-decoration: none; }
+.nav-links { display: flex; gap: 1.5rem; font-size: .95rem; }
+.nav-links a:hover { color: var(--graphite); }
+
+.lockup { display: inline-flex; align-items: center; gap: .55rem; font-weight: 800; }
+.lockup svg { display: block; }
+.wordmark { font-size: 1.35rem; letter-spacing: -.055em; }
+
+/* ---------------------------------------------------------------- layout */
+.page { max-width: 1200px; margin: 0 auto; padding: 4.5rem 2rem 6rem; }
+
+.section {
+  display: grid;
+  grid-template-columns: 190px minmax(0, 1fr);
+  gap: 3.25rem;
+  padding: 5rem 0;
+  border-bottom: 1px solid var(--line);
+}
+.section-meta,
+.kicker {
+  font-family: var(--mono);
+  font-size: .72rem;
+  letter-spacing: .14em;
+  text-transform: uppercase;
+  color: var(--graphite);
+}
+.section-meta { padding-top: .7rem; }
+.section-body { min-width: 0; }
+
+h1, h2, h3 { margin: 0; font-weight: 600; letter-spacing: -.03em; }
+h1 {
+  font-size: clamp(3rem, 7vw, 5.5rem);
+  line-height: .95;
+  letter-spacing: -.055em;
+  font-weight: 800;
+}
+h2 { font-size: clamp(1.9rem, 3.4vw, 2.5rem); line-height: 1.1; margin-bottom: .75rem; }
+h3 { font-size: 1.5rem; line-height: 1.2; }
+p { margin: 0 0 1rem; }
+.lede { font-size: 1.15rem; color: var(--stone); max-width: 62ch; }
+.muted { color: var(--graphite); }
+
+/* ---------------------------------------------------------------- hero */
+.hero { padding: 3rem 0 5rem; }
+.hero h1 { max-width: 16ch; margin-bottom: 1.5rem; }
+.hero .lede { font-size: 1.3rem; max-width: 58ch; }
+
+.topline {
+  display: flex;
+  justify-content: space-between;
+  font-family: var(--mono);
+  font-size: .72rem;
+  letter-spacing: .14em;
+  text-transform: uppercase;
+  color: var(--graphite);
+  padding-bottom: 2.5rem;
+}
+.dot {
+  display: inline-block;
+  width: 7px; height: 7px;
+  border-radius: 50%;
+  background: var(--cipher);
+  margin-right: .5rem;
+}
+
+/* ---------------------------------------------------------------- stats */
+.stats {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(190px, 1fr));
+  gap: 1px;
+  background: var(--line);
+  border: 1px solid var(--line);
+  border-radius: var(--r-md);
+  overflow: hidden;
+  margin: 2.5rem 0;
+}
+.stat { background: var(--paper); padding: 1.5rem; }
+.stat strong {
+  display: block;
+  font-size: 2.4rem;
+  line-height: 1;
+  letter-spacing: -.04em;
+  font-weight: 600;
+  margin-bottom: .4rem;
+}
+.stat span {
+  font-family: var(--mono);
+  font-size: .68rem;
+  letter-spacing: .12em;
+  text-transform: uppercase;
+  color: var(--graphite);
+}
+.stat.is-risk strong { color: var(--redline); }
+.stat.is-proof strong { color: var(--cipher); }
+
+/* ---------------------------------------------------------------- verdict pills */
+.pill {
+  display: inline-flex;
+  align-items: center;
+  gap: .4rem;
+  font-family: var(--mono);
+  font-size: .66rem;
+  letter-spacing: .1em;
+  text-transform: uppercase;
+  padding: .3rem .6rem;
+  border-radius: 999px;
+  border: 1px solid var(--line);
+  white-space: nowrap;
+}
+/* Cipher = proven. Redline = risk. Grey = we make no claim — deliberately NOT amber,
+   because amber reads as a mild warning and this is an absence of data. */
+.pill.enforcing   { color: var(--cipher);  background: var(--cipher-soft);  border-color: transparent; }
+.pill.decorative  { color: var(--redline); background: var(--redline-soft); border-color: transparent; }
+.pill.unobservable{ color: var(--graphite); background: var(--veil); border-color: transparent; }
+.pill.nosupply    { color: var(--fog); background: var(--veil); border-color: transparent; }
+
+/* ---------------------------------------------------------------- table */
+.table-wrap { overflow-x: auto; border: 1px solid var(--line); border-radius: var(--r-md); }
+table { width: 100%; border-collapse: collapse; font-size: .95rem; }
+thead th {
+  text-align: left;
+  font-family: var(--mono);
+  font-size: .66rem;
+  letter-spacing: .12em;
+  text-transform: uppercase;
+  color: var(--graphite);
+  font-weight: 500;
+  padding: .85rem 1rem;
+  border-bottom: 1px solid var(--line);
+  background: var(--veil);
+  position: sticky;
+  top: 0;
+}
+tbody td { padding: .8rem 1rem; border-bottom: 1px solid var(--line); vertical-align: middle; }
+tbody tr:last-child td { border-bottom: 0; }
+tbody tr:hover { background: var(--halo); }
+.mono { font-family: var(--mono); font-size: .82rem; }
+.num { text-align: right; font-family: var(--mono); font-size: .82rem; font-variant-numeric: tabular-nums; }
+
+.controls { display: flex; gap: .5rem; flex-wrap: wrap; margin-bottom: 1rem; }
+.chip {
+  font-family: var(--mono);
+  font-size: .68rem;
+  letter-spacing: .1em;
+  text-transform: uppercase;
+  padding: .45rem .8rem;
+  border: 1px solid var(--line);
+  border-radius: 999px;
+  background: var(--paper);
+  color: var(--graphite);
+  cursor: pointer;
+}
+.chip[aria-pressed="true"] { background: var(--ink); color: var(--paper); border-color: var(--ink); }
+
+/* ---------------------------------------------------------------- checker */
+.checker { border: 1px solid var(--line); border-radius: var(--r-md); padding: 1.75rem; }
+.field { display: flex; gap: .6rem; flex-wrap: wrap; }
+input[type="text"] {
+  flex: 1 1 22rem;
+  font-family: var(--mono);
+  font-size: .9rem;
+  padding: .85rem 1rem;
+  border: 1px solid var(--line);
+  border-radius: var(--r-sm);
+  background: var(--paper);
+  color: var(--ink);
+}
+input[type="text"]:focus { outline: 2px solid var(--ink); outline-offset: 1px; border-color: transparent; }
+
+.btn {
+  font-family: var(--sans);
+  font-size: .95rem;
+  font-weight: 500;
+  padding: .85rem 1.4rem;
+  border-radius: var(--r-sm);
+  border: 1px solid var(--ink);
+  background: var(--ink);
+  color: var(--paper);
+  cursor: pointer;
+  transition: background .15s;
+}
+.btn:hover { background: var(--stone); }
+.btn:disabled { opacity: .45; cursor: not-allowed; }
+.btn--ghost { background: transparent; color: var(--ink); }
+.btn--ghost:hover { background: var(--veil); }
+
+.result { margin-top: 1.5rem; }
+.kv { display: grid; grid-template-columns: 170px 1fr; gap: .5rem 1rem; margin-top: 1rem; }
+.kv dt {
+  font-family: var(--mono);
+  font-size: .68rem;
+  letter-spacing: .12em;
+  text-transform: uppercase;
+  color: var(--graphite);
+  padding-top: .2rem;
+}
+.kv dd { margin: 0; font-family: var(--mono); font-size: .85rem; word-break: break-all; }
+
+.verdict-line { display: flex; align-items: center; gap: .75rem; flex-wrap: wrap; }
+.verdict-line strong { font-size: 1.35rem; letter-spacing: -.02em; }
+
+.note {
+  margin-top: 1rem;
+  padding: .9rem 1.1rem;
+  border-radius: var(--r-sm);
+  background: var(--veil);
+  font-size: .92rem;
+  color: var(--stone);
+}
+.note.risk { background: var(--redline-soft); color: var(--redline); }
+.note.proof { background: var(--cipher-soft); color: var(--cipher); }
+
+/* ---------------------------------------------------------------- cards */
+.cards { display: grid; grid-template-columns: repeat(auto-fit, minmax(260px, 1fr)); gap: 1rem; }
+.card { border: 1px solid var(--line); border-radius: var(--r-md); padding: 1.4rem; background: var(--paper); }
+.card h3 { font-size: 1.05rem; margin-bottom: .4rem; }
+.card p { font-size: .92rem; color: var(--graphite); margin: 0; }
+
+.repro {
+  font-family: var(--mono);
+  font-size: .78rem;
+  background: var(--ink);
+  color: #E6E6E6;
+  padding: 1rem 1.1rem;
+  border-radius: var(--r-sm);
+  overflow-x: auto;
+  white-space: pre;
+  margin-top: 1rem;
+}
+
+/* ---------------------------------------------------------------- footer */
+.foot {
+  padding: 3rem 2.5rem;
+  border-top: 1px solid var(--line);
+  color: var(--graphite);
+  font-size: .88rem;
+  display: flex;
+  justify-content: space-between;
+  gap: 1rem;
+  flex-wrap: wrap;
+}
+
+/* ---------------------------------------------------------------- responsive */
+@media (max-width: 900px) {
+  .nav { padding: 1rem 1.25rem; }
+  .nav-links { display: none; }
+  .page { padding: 3rem 1.25rem 4rem; }
+  .section { grid-template-columns: 1fr; gap: 1.25rem; padding: 3.5rem 0; }
+  .section-meta { padding-top: 0; }
+  .kv { grid-template-columns: 1fr; }
+  .kv dd { margin-bottom: .5rem; }
+}
+
+/* Refusal names are errors, so they carry Redline — but muted, because the table
+   is a scan surface, not an alarm. Full text lives in the tooltip. */
+.refusal { color: var(--redline); }
+tbody td:nth-child(5) { max-width: 15rem; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
