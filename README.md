@@ -159,9 +159,17 @@ write path was "closed by a role we were not granted". That was wrong, and the e
 was ours: 21 cooperate endpoints require the request body to be AES-encrypted and sent
 as `{"data": "<base64>"}`, and we were posting plain JSON to them. The 403s and 500s
 that produced were never evidence about our permissions. With the documented envelope,
-`GET /atoken/list_my_atokens` returns **241 A-Token applications, 247 of them ISSUED**,
-across Base, Monad and Arbitrum — `LAUNCH` and `REGISTER_ATOKEN` both work under these
+`GET /atoken/list_my_atokens` returns **251 A-Token applications — 178 ISSUED, 60
+ISSUE_FAILED, 9 FROZEN, 4 PENDING** across Monad (127), Base (116), Ethereum (7) and
+Arbitrum (1). `LAUNCH`, `LAUNCH_WRAPPED` and `REGISTER_ATOKEN` all work under these
 credentials. The write surface was open the whole time. See `cleanverse/crypto.py`.
+
+We first published "241 applications, 247 ISSUED", which cannot be true — 247 is
+larger than 241. The list endpoint takes `page` and `page_size` as **query-string**
+parameters on a GET, and we were sending `pageSize` inside the encrypted body, so
+paging was ignored and one page of 20 was counted repeatedly. Third time a malformed
+request of ours became a published number; the enumeration now walks every page and
+the counts above are the whole set.
 
 An earlier version of our research claimed only 2 endpoints were reachable. That
 was wrong — guessed names, wrong base path — and the retraction is recorded in

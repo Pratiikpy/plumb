@@ -317,10 +317,16 @@ checks. <strong>Just under a tenth of that token's float sat behind one.</strong
   Every A-Token write is on that list. We were posting plain JSON, so the 403s and 500s we
   collected were evidence about our request shape and nothing else.</p>
   <p>With the documented envelope, <code>GET /atoken/list_my_atokens</code> returns
-  <strong>HTTP 200, 241 A-Token applications — 247 ISSUED, 13 ISSUE_FAILED</strong>,
-  across Base (156), Monad (91) and Arbitrum (13); <strong>78 LAUNCH</strong> and
-  <strong>182 REGISTER_ATOKEN</strong>. Other teams launched minutes before we read it.
-  The write surface was open the whole time.</p>
+  <strong>HTTP 200 and 251 A-Token applications — 178 ISSUED, 60 ISSUE_FAILED, 9
+  FROZEN, 4 PENDING</strong> across Monad (127), Base (116), Ethereum (7) and
+  Arbitrum (1). Other teams launched minutes before we read it, and are still
+  launching now. The write surface was open the whole time.</p>
+  <p>We published these counts wrong first: "241 applications, 247 ISSUED", which
+  contradicts itself. <code>page</code> and <code>page_size</code> are
+  <strong>query-string</strong> parameters on the GET and we sent
+  <code>pageSize</code> in the encrypted body, so paging was ignored and one page of
+  20 was counted repeatedly. Third malformed request of ours to become a published
+  number.</p>
   <p>A second trap sat behind it: a request with no <code>User-Agent</code> is rejected by
   the gateway with HTTP 403 and a bare <code>error code: 1010</code> — indistinguishable
   from a permission failure until you send one.</p>

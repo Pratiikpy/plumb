@@ -159,10 +159,18 @@ that list. We were posting plain JSON to all of them, so the 403s and 500s we
 collected said nothing whatever about our permissions.
 
 With the documented envelope, `GET /atoken/list_my_atokens` returns **HTTP 200,
-`code 0000`, 241 A-Token applications — 247 ISSUED and 13 ISSUE_FAILED** across Base
-(156), Monad (91) and Arbitrum (13), of which **78 are `LAUNCH` and 182 are
-`REGISTER_ATOKEN`**. Other teams were launching minutes before we read it. The
-"Issue Member" role these endpoints require is one these credentials evidently have.
+`code 0000`, and 251 A-Token applications — 178 ISSUED, 60 ISSUE_FAILED, 9 FROZEN, 4
+PENDING** across Monad (127), Base (116), Ethereum (7) and Arbitrum (1), split
+**177 `LAUNCH`, 40 `LAUNCH_WRAPPED`, 34 `REGISTER_ATOKEN`**. Other teams were
+launching minutes before we read it. The "Issue Member" role these endpoints require
+is one these credentials evidently have.
+
+**We got these counts wrong first, twice over.** We published "241 applications, 247
+ISSUED" — a figure that contradicts itself, since 247 exceeds 241. The list endpoint
+takes `page` and `page_size` as **query-string** parameters on a GET; we sent
+`pageSize` in the encrypted body, so paging was silently ignored and a single page of
+20 was counted repeatedly. That is the third time one of our malformed requests became
+a published number, and the first two were the same mistake in a different place.
 
 A third trap sat behind the second: a request with no `User-Agent` is rejected by the
 gateway with HTTP 403 and a bare `error code: 1010`, which is indistinguishable from
@@ -233,13 +241,26 @@ So Cleanverse's Monad issuer falls back to a hardcoded 300,000 gas limit when it
 estimate is unavailable, and every application that hits the fallback dies on chain.
 We have reported the addresses, hashes and reproduction above.
 
-**Scope of that claim, stated:** `list_my_atokens` appears to ignore its `page`
-parameter — every page returned the same 20 records — so we sampled 20 of 248
-applications, not all of them. Within that sample the split is 4 failures at exactly
-300,000 and 5 successes at ~500,000. We also found two API defects worth naming: a
-failed launch permanently burns its token symbol (a resubmission returns code 12002),
-and `/atoken/rules` answers **HTTP 500** rather than a validation error when given
-`contract_address` instead of `atoken_address`.
+**How widely it bites, from the full set of 251 applications.** Once paging worked,
+the scale of it is visible:
+
+| | applications | ISSUED | ISSUE_FAILED | failure rate |
+|---|---|---|---|---|
+| Monad, all time | 127 | 87 | 33 | **26%** |
+| Base, all time | 116 | 84 | 26 | 22% |
+| **Monad, today** | **40** | **28** | **9** | **22%** |
+| **Base, today** | **50** | **46** | **1** | **2%** |
+
+Today, a launch on Monad is **eleven times** more likely to fail than the same launch
+on Base. `SCPN`, another team's token, failed on Monad nine minutes after our last
+attempt — this is live and still costing teams their assets.
+
+We also found three further API defects worth naming: a failed launch **permanently
+burns its token symbol** (resubmitting returns code 12002), `/atoken/rules` answers
+**HTTP 500** rather than a validation error when given `contract_address` instead of
+`atoken_address`, and `page`/`page_size` are query-string parameters whose body
+equivalents are silently ignored rather than rejected — which is what produced our own
+bad count above.
 
 ## Why this is trustworthy
 

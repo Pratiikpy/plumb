@@ -26,9 +26,14 @@ WHAT ACTUALLY WORKS, MEASURED
     Those 18 are on the encrypted list: they require the plaintext body to be
     AES-encrypted and sent as {"data": "<base64>"} (see crypto.py). We were
     posting plain JSON, so their refusals described our request, not our rights.
-    With the envelope, GET /atoken/list_my_atokens returns 200 and 241 A-Token
-    applications — 247 ISSUED, 13 ISSUE_FAILED, 78 LAUNCH and 182
-    REGISTER_ATOKEN across Base, Monad and Arbitrum. The write surface answers.
+    With the envelope, GET /atoken/list_my_atokens returns 200 and 251 A-Token
+    applications — 178 ISSUED, 60 ISSUE_FAILED, 9 FROZEN, 4 PENDING across Monad
+    (127), Base (116), Ethereum (7) and Arbitrum (1). The write surface answers.
+
+    NOTE ON THOSE COUNTS. `page` and `page_size` are QUERY-STRING parameters on
+    the GET, not body fields. Sending pageSize in the encrypted body left paging
+    ignored and returned the same 20 rows for every page, which we published as
+    "241 applications, 247 ISSUED" — a figure that contradicts itself.
 
     A third trap: no User-Agent header means HTTP 403 and a bare
     "error code: 1010" from the gateway, which is indistinguishable from a
@@ -210,8 +215,8 @@ class Cleanverse:
     # Posting plain JSON to them produced 403s and 500s, which this project read
     # as "closed by a role we were not granted" and published as a finding about
     # Cleanverse's permissions. It was a finding about our request shape. With the
-    # envelope, GET /atoken/list_my_atokens returns 200 and 241 A-Token
-    # applications, 247 of them ISSUED. The write surface was never closed.
+    # envelope, GET /atoken/list_my_atokens returns 200 and 251 A-Token
+    # applications, 178 of them ISSUED. The write surface was never closed.
     #
     # That is twice now that a wrong request shape became a confident claim about
     # someone else's system — the first was a wrong base path. Both retracted.
