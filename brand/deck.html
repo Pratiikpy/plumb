@@ -1,0 +1,466 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8">
+<title>Plumb — Cleanverse Build: Trusted Assets</title>
+<style>
+/* Print-first. Every slide is exactly one 1280x720 page so the PDF paginates
+   without a stray blank page, which is the usual way an HTML deck goes wrong. */
+@page { size: 1280px 720px; margin: 0; }
+
+:root{
+  --ink:#0A0A0A; --stone:#1D1D1F;
+  --cipher:#059669; --cipher-text:#047857; --redline:#C2410C;
+  --paper:#FFFFFF; --halo:#FAFAF7; --line:#E5E7EB;
+  --graphite:#4B5563; --fog:#6B7280;
+  --sans:"Outfit",system-ui,-apple-system,"Segoe UI",sans-serif;
+  --mono:"JetBrains Mono",ui-monospace,"Cascadia Mono",Consolas,monospace;
+}
+*{box-sizing:border-box;-webkit-print-color-adjust:exact;print-color-adjust:exact}
+html,body{margin:0;padding:0;background:var(--fog);font-family:var(--sans);
+  color:var(--ink);line-height:1.5;-webkit-font-smoothing:antialiased}
+
+.slide{width:1280px;height:720px;background:var(--paper);position:relative;
+  padding:76px 88px 44px;overflow:hidden;page-break-after:always;break-after:page;
+  display:flex;flex-direction:column}
+.slide:last-child{page-break-after:auto;break-after:auto}
+@media screen{ body{padding:28px;display:flex;flex-direction:column;gap:28px;
+  align-items:center} .slide{border:1px solid var(--line)} }
+
+.eyebrow{font-family:var(--mono);font-size:11px;letter-spacing:.18em;
+  text-transform:uppercase;color:var(--graphite);margin-bottom:20px}
+.eyebrow b{color:var(--cipher-text);font-weight:400}
+h1{font-size:66px;font-weight:600;letter-spacing:-.045em;line-height:1.04;
+  margin:0 0 22px;max-width:19ch;text-wrap:balance}
+h2{font-size:44px;font-weight:600;letter-spacing:-.04em;line-height:1.1;
+  margin:0 0 18px;max-width:22ch;text-wrap:balance}
+p{font-size:19px;color:var(--graphite);max-width:74ch;margin:0 0 14px}
+p strong,li strong{color:var(--ink);font-weight:600}
+.lede{font-size:23px;color:var(--stone);max-width:62ch}
+.foot{position:absolute;left:88px;right:88px;bottom:26px;display:flex;
+  justify-content:space-between;font-family:var(--mono);font-size:10.5px;
+  letter-spacing:.14em;text-transform:uppercase;color:var(--fog);
+  border-top:1px solid var(--line);padding-top:11px}
+.grow{flex:1}
+
+.mark{display:flex;align-items:center;gap:16px;margin-bottom:34px}
+.mark svg{width:52px;height:52px;display:block}
+.wordmark{font-size:34px;font-weight:600;letter-spacing:-.05em}
+.wordmark span{color:var(--cipher)}
+
+.cols{display:grid;grid-template-columns:repeat(3,1fr);gap:30px;margin-top:8px}
+.cols.two{grid-template-columns:1.05fr .95fr;gap:52px}
+.cols.four{grid-template-columns:repeat(4,1fr);gap:22px}
+.card{border:1px solid var(--line);border-radius:12px;padding:22px 22px 24px;
+  background:var(--halo)}
+.card .k{font-family:var(--mono);font-size:10px;letter-spacing:.15em;
+  text-transform:uppercase;color:var(--graphite);margin-bottom:9px}
+.card .v{font-size:17.5px;font-weight:600;letter-spacing:-.02em;margin-bottom:7px}
+.card p{font-size:14.5px;margin:0;color:var(--graphite)}
+
+.stats{display:flex;gap:54px;margin:26px 0 4px;flex-wrap:wrap}
+.stat .n{font-size:52px;font-weight:600;letter-spacing:-.04em;line-height:1}
+.stat .n.g{color:var(--cipher-text)}
+.stat .l{font-family:var(--mono);font-size:10px;letter-spacing:.15em;
+  text-transform:uppercase;color:var(--graphite);margin-top:8px}
+.stat .h{font-size:13px;color:var(--fog);font-style:italic;margin-top:3px}
+
+ul{margin:6px 0 0;padding-left:0;list-style:none}
+li{font-size:18px;color:var(--graphite);margin-bottom:13px;padding-left:26px;
+  position:relative;max-width:66ch}
+li::before{content:"";position:absolute;left:0;top:11px;width:11px;height:1.5px;
+  background:var(--cipher)}
+li.no::before{background:var(--redline)}
+
+.quote{border-left:2px solid var(--cipher);padding:4px 0 4px 22px;margin:22px 0 26px;
+  max-width:64ch}
+.quote .q{font-size:24px;color:var(--ink);letter-spacing:-.02em;line-height:1.34}
+.quote .c{font-family:var(--mono);font-size:11px;letter-spacing:.12em;
+  text-transform:uppercase;color:var(--fog);margin-top:12px}
+
+pre{font-family:var(--mono);font-size:13px;line-height:1.62;background:var(--ink);
+  color:#F5F5F4;border-radius:11px;padding:20px 22px;margin:16px 0 0;overflow:hidden}
+pre .g{color:#34D399} pre .d{color:#9CA3AF} pre .o{color:#FB923C}
+
+table{width:100%;border-collapse:collapse;margin-top:14px}
+th{text-align:left;font-family:var(--mono);font-size:9.5px;letter-spacing:.14em;
+  text-transform:uppercase;color:var(--graphite);font-weight:400;
+  padding:0 14px 9px 0;border-bottom:1px solid var(--line)}
+td{padding:var(--rowpad,11px) 14px var(--rowpad,11px) 0;border-bottom:1px solid var(--line);font-size:15.5px;
+  vertical-align:top;color:var(--graphite)}
+td .t1{display:block;color:var(--ink);font-weight:500}
+td .t2{display:block;font-size:12.5px;color:var(--fog);margin-top:2px}
+.good{color:var(--cipher-text)} .bad{color:var(--redline)} .unk{color:var(--fog)}
+.mono{font-family:var(--mono);font-size:12.5px}
+
+.dark{background:var(--ink);color:#F5F5F4}
+.dark h1,.dark h2{color:#FFFFFF}
+.dark p{color:#C9C9CF}
+/* strong inherits --ink, which is black — invisible on a dark slide. */
+.dark p strong,.dark li strong,.dark td .t1,.dark strong{color:#FFFFFF}
+.dark .mono{color:#C9C9CF}
+.dark td{color:#A1A1AA;border-bottom-color:#2A2A2E}
+.dark th{color:#A1A1AA;border-bottom-color:#2A2A2E}
+.dark .good{color:#34D399} .dark .bad{color:#FB923C} .dark .unk{color:#8A8A96}
+.dark .eyebrow{color:#A1A1AA}
+.dark .eyebrow b{color:#34D399}
+.dark .foot{color:#8A8A96;border-top-color:#2A2A2E}
+.dark li{color:#C9C9CF}
+.dark li::before{background:#34D399}
+.dark .card{background:#141416;border-color:#2A2A2E}
+.dark .card .k{color:#A1A1AA}
+.dark .card .v{color:#FFFFFF}
+.dark .card p{color:#A1A1AA}
+.dark .stat .n{color:#FFFFFF}
+.dark .stat .n.g{color:#34D399}
+.dark .stat .l{color:#A1A1AA}
+.dark .stat .h{color:#8A8A96}
+.dark .quote{border-left-color:#34D399}
+.dark .quote .q{color:#FFFFFF}
+.dark .quote .c{color:#8A8A96}
+.dark .lede{color:#E7E5E4}
+.dark .wordmark{color:#FFFFFF}
+.dark .wordmark span{color:#34D399}
+</style></head>
+<body>
+
+<!-- ─────────────────────────────────────────────────────────── 1. cover -->
+<section class="slide dark" style="justify-content:center">
+  <div class="mark">
+    <svg viewBox="0 0 512 512" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
+      <rect width="512" height="512" rx="112" fill="#141416"/>
+      <path d="M256 84 V300" stroke="#FAFAF7" stroke-width="10" stroke-linecap="round"/>
+      <circle cx="256" cy="84" r="17" fill="#FAFAF7"/>
+      <path d="M256 292 L312 350 L256 462 L200 350 Z" fill="#34D399"/>
+    </svg>
+    <div class="wordmark">plumb<span>.</span></div>
+  </div>
+  <h1>A refusal that reverts leaves no evidence it happened.</h1>
+  <p class="lede">Plumb makes compliance decisions survive as records, then measures
+  whether anyone else's actually do — and publishes the answer.</p>
+  <div class="grow"></div>
+  <div class="foot"><span>Cleanverse Build · Trusted Assets · Track 01 RWA</span>
+    <span>plumb.vercel.app</span></div>
+</section>
+
+<!-- ─────────────────────────────────────────────────────── 2. the problem -->
+<section class="slide">
+  <div class="eyebrow">The problem — <b>stated by the incumbent</b></div>
+  <h2>Every compliance system can prove what it allowed. None can prove what it stopped.</h2>
+  <div class="quote">
+    <div class="q">“…indexes only <em>successful</em> transactions.”</div>
+    <div class="c">Chainlink ACE documentation, on its own compliance index</div>
+  </div>
+  <p>A blocked transfer reverts. The revert discards state, so the refusal — the
+  single event a regulator, an auditor or a counterparty most needs — is the one
+  event that leaves nothing behind. It is not under-indexed. It does not exist.</p>
+  <p><strong>Consequences.</strong> An issuer cannot show a control ever fired. An
+  auditor cannot distinguish a gate that works from a gate that was never tested.
+  A buyer cannot tell enforcement from decoration.</p>
+  <div class="grow"></div>
+  <div class="foot"><span>02 · The problem</span><span>plumb<span>.</span></span></div>
+</section>
+
+<!-- ────────────────────────────────────────────────────── 3. the mechanism -->
+<section class="slide">
+  <div class="eyebrow">The mechanism — <b>record, then act</b></div>
+  <h2>The refusing transaction has to succeed.</h2>
+  <p>If a refusal reverts, it erases its own record along with everything else. So
+  the desk writes the decision first and returns a <em>status</em> instead of
+  throwing. The transfer does not happen; the fact that it was refused does.</p>
+  <pre><span class="d">// TransferDesk.send() — deployed, Monad Testnet</span>
+<span class="d">// 1. RECORD — and crucially, do not revert afterwards, or this is undone.</span>
+recordId = _write(asset, from, to, amount, allowed, reason);
+
+<span class="d">// 2. ACT — only if allowed. On refusal the transaction still succeeds,</span>
+<span class="d">//    which is precisely what keeps the record alive.</span>
+<span class="o">if</span> (allowed) { CompliantAsset(asset).transferFrom(from, to, amount); }</pre>
+  <p style="margin-top:16px">Each reason is a typed selector, not a string, so the
+  ledger is machine-readable and the vocabulary is fixed:
+  <span class="mono">compliance</span> · <span class="mono">mechanical</span> ·
+  <span class="mono">registration</span>. A failed transfer for insufficient balance
+  is <strong>never</strong> recorded as a compliance refusal.</p>
+  <div class="grow"></div>
+  <div class="foot"><span>03 · The mechanism</span><span>plumb.</span></div>
+</section>
+
+<!-- ───────────────────────────────────────────────────────── 4. cvi / cva -->
+<section class="slide">
+  <div class="eyebrow">Cleanverse integration — <b>CVI and CVA, in the core path</b></div>
+  <h2>The gate is Cleanverse's own decision, recorded.</h2>
+  <div class="cols">
+    <div class="card"><div class="k">CVI</div>
+      <div class="v">Eligibility.sol</div>
+      <p>Reads A-Pass identity directly — <span class="mono">getAPassData</span>,
+      soulbound token per holder. Every refusal names the credential that was
+      missing, not a generic denial.</p></div>
+    <div class="card"><div class="k">CVA</div>
+      <div class="v">CvaDesk.sol</div>
+      <p>Routes Cleanverse's own registered A-Tokens through the ledger, so a
+      genuine CVA asset gains durable refusals without changing the asset.</p></div>
+    <div class="card"><div class="k">CCP</div>
+      <div class="v">PolicyGate.sol</div>
+      <p>Consults the rules engine and keeps
+      <span class="mono">NotRegistered</span> and <span class="mono">Unreachable</span>
+      as first-class outcomes — never silently folded into “refused”.</p></div>
+  </div>
+  <p style="margin-top:26px"><strong>Deployed and live on Monad Testnet (10143).</strong>
+  <span class="mono">RefusalLedger 0x85d4fb97…13a2</span> ·
+  <span class="mono">TransferDesk 0x57fcf5cc…59a7</span> ·
+  <span class="mono">CompliantAsset 0x88cc48fd…40e5</span></p>
+  <div class="grow"></div>
+  <div class="foot"><span>04 · Cleanverse integration</span><span>plumb.</span></div>
+</section>
+
+<!-- ───────────────────────────────────────────────────────── 5. finding 1 -->
+<section class="slide dark">
+  <div class="eyebrow">What we found — <b>measured, not asserted</b></div>
+  <h2>We pointed the instrument at the whole ecosystem first.</h2>
+  <p>Before claiming anything, we measured every token Cleanverse lists — read from
+  its own API, not a list we curated — against one versioned ERC-3643 vector set, at
+  one block, reproducibly.</p>
+  <div class="stats">
+    <div class="stat"><div class="n">218</div><div class="l">tokens measured</div>
+      <div class="h">six chains Cleanverse operates on</div></div>
+    <div class="stat"><div class="n">185</div><div class="l">permissioned</div>
+      <div class="h">plain ERC-20s excluded, and said so</div></div>
+    <div class="stat"><div class="n g">44</div><div class="l">implementations</div>
+      <div class="h">behind those 185 tokens</div></div>
+    <div class="stat"><div class="n">16</div><div class="l">reached stage 0</div>
+      <div class="h">gate observable at all</div></div>
+  </div>
+  <p style="margin-top:22px"><strong>Rows are not coverage.</strong> One factory
+  carries 53 of these tokens byte-for-byte. Sixteen passing rows are not sixteen
+  findings. Every row names its implementation, and proxies resolve to the logic they
+  delegate to. <strong>We also found our own gap this way:</strong> we had been
+  measuring 157 tokens on 2 chains until the authenticated API returned 222 on 7 —
+  the universe is now derived from Cleanverse every run, never curated.</p>
+  <div class="grow"></div>
+  <div class="foot"><span>05 · What we found</span><span>plumb.</span></div>
+</section>
+
+<!-- ─────────────────────────────────────────────── 5b. why not just score -->
+<section class="slide">
+  <div class="eyebrow">Why a ladder — <b>and not a score</b></div>
+  <h2>A score works. It just has to be someone's.</h2>
+  <p><strong>S&amp;P Global already publishes this format.</strong> Stablecoin Stability
+  Assessments: an ordinal 1 to 5, eleven named issuers, each dated. It moves markets —
+  the 26 Nov 2025 cut of USDT to 5 was covered by Bloomberg and cited by HSBC, and
+  S&amp;P publishes the numbers on chain via Chainlink.</p>
+  <div class="cols two" style="margin-top:24px">
+    <div class="card"><div class="k">So the usual argument is wrong</div>
+      <div class="v">A score is not automatically opaque</div>
+      <p>We are not going to claim otherwise. An ordinal grade, dated and revised, is a
+      proven and credible format at the top of this market.</p></div>
+    <div class="card"><div class="k">But it is credible because it is theirs</div>
+      <div class="v">Verifiability replaces brand</div>
+      <p>S&amp;P's number carries decades of NRSRO standing. We have none, so we cannot
+      ask a reader to trust a number. Every requirement here is re-runnable instead —
+      that is the only substitute a new entrant has.</p></div>
+  </div>
+  <p style="margin-top:18px">Not overstated: S&amp;P's is subscription-gated. A
+  <em>published</em> register being credible does not prove a <em>free</em> one is
+  demanded — ours is free because verifiability is the product, which is a strategy,
+  not a measured fact.</p>
+  <div class="grow"></div>
+  <div class="foot"><span>06 · Why a ladder</span><span>plumb.</span></div>
+</section>
+
+<!-- ───────────────────────────────────────────────────────── 6. the register -->
+<section class="slide" style="--rowpad:8px">
+  <div class="eyebrow">The Register — <b>live at plumb.vercel.app/register</b></div>
+  <h2>A ladder, because we are not S&amp;P.</h2>
+  <p>Every requirement is a binary question a stranger can re-run against the same
+  block, on published vectors.</p>
+  <table>
+    <thead><tr><th>Stage</th><th>Earned by</th><th>Tokens</th></tr></thead>
+    <tbody>
+      <tr><td><span class="t1">Stage 0</span><span class="t2">the gate is observable</span></td>
+        <td>gate reaches a decision · contract answers ERC-20 reads</td>
+        <td><span class="good">16</span></td></tr>
+      <tr><td><span class="t1">Stage 1</span><span class="t2">substance is checked</span></td>
+        <td>uncredentialed address refused · KYC and expiry checked · disclosure stated</td>
+        <td><span class="unk">0</span></td></tr>
+      <tr><td><span class="t1">Stage 2</span><span class="t2">refusals are durable</span></td>
+        <td>refusal survives its own transaction · exit proven · no seizure</td>
+        <td><span class="unk">0</span></td></tr>
+      <tr><td><span class="t1">No stage</span><span class="t2">we could not look</span></td>
+        <td>no funded credentialed holder — a fact about our access, not the token</td>
+        <td><span class="unk">169</span></td></tr>
+    </tbody>
+  </table>
+  <p style="margin-top:14px"><strong>No stage is never Stage 0.</strong> Stage 0 is an
+  achievement; “we could not observe it” is no grade at all. Collapsing the two would
+  flatter every unmeasured token in the table.</p>
+  <div class="grow"></div>
+  <div class="foot"><span>07 · The Register</span><span>plumb.</span></div>
+</section>
+
+<!-- ───────────────────────────────────────────────────────── 7. the ruler -->
+<section class="slide">
+  <div class="eyebrow">The ruler is graded too — <b>a test that cannot fail is not a test</b></div>
+  <h2>Before grading anyone, we graded the instrument.</h2>
+  <p>Every vector is scored on whether it has ever been <em>observed</em> producing
+  both a pass and a fail. On live data most cannot be: if every token behaves the
+  same way, a vector looks satisfied when it may simply be inert. So a fixture is
+  deployed and deliberately broken.</p>
+  <div class="cols four" style="margin-top:20px">
+    <div class="card"><div class="k">Under fault injection</div>
+      <div class="v" style="color:var(--cipher-text)">22 of 27 proven</div>
+      <p>Driven to both a pass and a fail on chain.</p></div>
+    <div class="card"><div class="k">Not inducible</div>
+      <div class="v">5</div>
+      <p>No fault could make them fail. Labelled, never hidden.</p></div>
+    <div class="card"><div class="k">On live data</div>
+      <div class="v">13 one-sided</div>
+      <p>Only ever returned one answer across 185 tokens.</p></div>
+    <div class="card"><div class="k">Never exercised</div>
+      <div class="v">11</div>
+      <p>No live token reached them. Reported, not quietly counted as passes.</p></div>
+  </div>
+  <p style="margin-top:24px">The honesty rule that governs the whole system:
+  <strong>a vector that has never been shown able to fail is labelled on the page
+  beside every grade it produced.</strong></p>
+  <div class="grow"></div>
+  <div class="foot"><span>08 · The ruler</span><span>plumb.</span></div>
+</section>
+
+<!-- ───────────────────────────────────────────────────────── 8. the moat -->
+<section class="slide dark">
+  <div class="eyebrow">The part nobody can copy — <b>plumb.vercel.app/register/history</b></div>
+  <h2>An archive cannot be backfilled.</h2>
+  <p>Every measurement here is reproducible by design — which means today's table is
+  worth nothing a competitor could not rebuild tomorrow. What cannot be rebuilt is
+  <strong>yesterday</strong>.</p>
+  <ul>
+    <li>A gate that was enforcing before an upgrade and is decorative after it.</li>
+    <li>An identity registry that quietly went to zero.</li>
+    <li>An address whose implementation was swapped — meaning every earlier
+      measurement described different code.</li>
+  </ul>
+  <p style="margin-top:8px">The only way to know any of these is to have been watching
+  before it happened. Each snapshot is stored whole, content-addressed, anchored to the
+  head block of every chain measured, in an append-only index where a correction is a
+  new record and never an edit.</p>
+  <p><strong>Today is the earliest possible start date.</strong> Whoever starts later
+  can never have today.</p>
+  <div class="grow"></div>
+  <div class="foot"><span>09 · The moat</span><span>plumb.</span></div>
+</section>
+
+<!-- ───────────────────────────────────────────────────── 9. honesty rules -->
+<section class="slide">
+  <div class="eyebrow">Why this is trustworthy — <b>the rules are enforced in code</b></div>
+  <h2>Every rule that could flatter us is a failing test.</h2>
+  <div class="cols two">
+    <div>
+      <ul>
+        <li><strong>A positive control gates every negative claim.</strong> Nothing is
+          called decorative until a transfer the same contract does allow has passed.</li>
+        <li><strong>Mechanical is not compliance.</strong> Insufficient balance is
+          recorded as its own kind and never inflates a refusal count.</li>
+        <li><strong>Unknown blocks a stage exactly as a failure does</strong>, and is
+          reported separately — they are different facts.</li>
+        <li><strong>Grey never reads as red.</strong> An unobserved control is not a
+          failed one; the palette enforces the distinction.</li>
+      </ul>
+    </div>
+    <div>
+      <ul>
+        <li><strong>Networks are named from their chain id.</strong> These are testnets and
+          the table says so.</li>
+        <li><strong>Our own token sits in the table</strong>, under the same rules,
+          graded by the same vectors.</li>
+        <li class="no"><strong>Where we fall short, the page says so.</strong> No token
+          reaches Stage 1; no refusal ledger is wired in the wild. Both are on the index.</li>
+      </ul>
+      <div class="card" style="margin-top:8px">
+        <div class="k">Enforced by</div>
+        <div class="v">268 tests · 13 mutants killed</div>
+        <p>Each honesty rule was deliberately broken to confirm its test fails. A test
+        that cannot fail protects nothing.</p>
+      </div>
+    </div>
+  </div>
+  <div class="grow"></div>
+  <div class="foot"><span>10 · Why it is trustworthy</span><span>plumb.</span></div>
+</section>
+
+<!-- ──────────────────────────────────────────────────── 10. who uses it -->
+<section class="slide">
+  <div class="eyebrow">Who this is for</div>
+  <h2>Three readers, one artefact.</h2>
+  <div class="cols">
+    <div class="card"><div class="k">Issuer</div>
+      <div class="v">Prove the control fired</div>
+      <p>A dated, on-chain record that a transfer was refused and why — the evidence an
+      audit asks for and a revert destroys. Wired by routing through the desk; the asset
+      does not change.</p></div>
+    <div class="card"><div class="k">Allocator &amp; auditor</div>
+      <div class="v">Compare without a score</div>
+      <p>A stage that travels in a memo, backed by binary questions they can re-run
+      themselves against the same block. Every row links to its own evidence page.</p></div>
+    <div class="card"><div class="k">Counterparty</div>
+      <div class="v">Enforcement or decoration</div>
+      <p>Before accepting a permissioned asset, see whether its gate has ever actually
+      refused anyone — and whether that has changed since last week.</p></div>
+  </div>
+  <p style="margin-top:26px"><strong>Why Cleanverse is essential, not decorative.</strong>
+  A refusal record is only worth keeping if the decision behind it is authoritative.
+  CVI supplies the credential, CVA supplies the asset, CCP supplies the rule. Plumb
+  supplies the one thing the stack has no way to produce on its own: proof that the
+  rule was applied.</p>
+  <div class="grow"></div>
+  <div class="foot"><span>11 · Who this is for</span><span>plumb.</span></div>
+</section>
+
+<!-- ───────────────────────────────────────────────────────── 11. status -->
+<section class="slide">
+  <div class="eyebrow">Status — <b>built, deployed, verified</b> · every row on the site reproduces from the command on its own page, with the real RPC</div>
+  <h2>Everything on these slides is running.</h2>
+  <table>
+    <thead><tr><th>Surface</th><th>State</th><th>Evidence</th></tr></thead>
+    <tbody>
+      <tr><td><span class="t1">Contracts</span><span class="t2">8 Solidity sources</span></td>
+        <td><span class="good">Deployed · Monad Testnet 10143</span></td>
+        <td class="mono">88 forge tests, 0 failing</td></tr>
+      <tr><td><span class="t1">The Register</span><span class="t2">222 generated pages</span></td>
+        <td><span class="good">Live · plumb.vercel.app/register</span></td>
+        <td class="mono">byte-verified against the build</td></tr>
+      <tr><td><span class="t1">Conformance suite</span><span class="t2">27 vectors, versioned</span></td>
+        <td><span class="good">Run on 218 tokens, 6 chains</span></td>
+        <td class="mono">22 proven under fault injection</td></tr>
+      <tr><td><span class="t1">Archive</span><span class="t2">append-only, chain-anchored</span></td>
+        <td><span class="good">Capturing</span></td>
+        <td class="mono">sha256-verified, 1 snapshot</td></tr>
+      <tr><td><span class="t1">Visual QA</span><span class="t2">every page, 2 widths, 2 themes</span></td>
+        <td><span class="good">0 defects</span></td>
+        <td class="mono">28 screenshots per run, in CI</td></tr>
+    </tbody>
+  </table>
+  <div class="grow"></div>
+  <div class="foot"><span>12 · Status</span><span>plumb.</span></div>
+</section>
+
+<!-- ─────────────────────────────────────────────────────────── 12. next -->
+<section class="slide dark">
+  <div class="eyebrow">What the API unlocks — <b>and what happens after</b></div>
+  <h2>With production CVI and CVA, the ladder finishes.</h2>
+  <ul>
+    <li><strong>Stage 1 becomes measurable.</strong> Credential <em>substance</em> —
+      KYC hash, expiry, jurisdiction — needs the identity registry the sandbox exposes.
+      Today no deployed token exposes one, so the rung is honestly empty.</li>
+    <li><strong>Travel Rule records join the ledger</strong>, so a refusal and its
+      originator/beneficiary data are one auditable object.</li>
+    <li><strong>The Register widens</strong> to every chain Cleanverse operates on —
+      the tooling is already chain-agnostic; only endpoints are needed.</li>
+    <li><strong>Daily capture runs unattended</strong>, and the history compounds from
+      the first day, permanently.</li>
+  </ul>
+  <p style="margin-top:12px">Plumb is not a demo of Cleanverse. It is the evidence
+  layer the stack is missing, and it makes every rule Cleanverse enforces provable to
+  someone who was not there when it fired.</p>
+  <div class="grow"></div>
+  <div class="foot"><span>Prateek — author and developer · Track 01 RWA</span>
+    <span>plumb.vercel.app</span></div>
+</section>
+
+</body></html>
