@@ -97,7 +97,12 @@ a.addr:hover{border-bottom-color:var(--cipher)}
 .step p{margin:5px 0 0;font-size:14.5px;color:var(--graphite)}
 
 .face{display:grid;grid-template-columns:1fr 1fr;gap:14px;margin:26px 0}
-.fbox{border:1px solid var(--line);border-radius:12px;padding:20px;background:var(--halo)}
+.fbox{border:1px solid var(--line);border-radius:12px;padding:20px;
+  background:var(--halo);min-width:0}
+/* A 40-character hex address has no break opportunity, so it set the grid
+   track's min-content width and pushed the card 37px past a 390px viewport.
+   The track is minmax(0,1fr) below and the address is allowed to wrap. */
+.fbox .mono,.fbox .tiny{overflow-wrap:anywhere}
 .fbox.bad{border-color:var(--redline)}
 .fbox.good{border-color:var(--cipher)}
 .verdict{font-family:var(--mono);font-size:19px;font-weight:600;margin:6px 0}
@@ -136,13 +141,13 @@ footer .mono{color:var(--fog)}
 @media(max-width:860px){
   .sec{grid-template-columns:1fr;gap:14px;padding:44px 0}
   .meta{position:static}
-  .face{grid-template-columns:1fr}
+  .face{grid-template-columns:minmax(0,1fr)}
   .wrap{padding:0 20px}
 }
 </style>
-
 </head>
 <body>
+
 <header class="top"><div class="wrap">
   <div class="brand">plumb<span>.</span></div>
   <p class="kicker" style="margin-top:26px">Product proof · Monad testnet · chain 10143 · snapshot 2026-08-06</p>
@@ -152,8 +157,8 @@ footer .mono{color:var(--fog)}
   30 seconds.</p>
   <div class="chips">
     <span class="chip live">● deployed on Monad</span>
-    <span class="chip">405 checks passing</span>
-    <span class="chip">134 tokens measured</span>
+    <span class="chip">550 checks passing</span>
+    <span class="chip">292 tokens measured</span>
     <span class="chip">12.36M blocks scanned</span>
     <span class="chip">reads live Cleanverse CVI</span>
   </div>
@@ -178,8 +183,8 @@ answer is on Monad right now.</p>
     <p>A refusal that survives its own transaction, with the rule that caused it,
     queryable on-chain.</p></div>
   <div class="card"><span class="lab">Measured</span>
-    <p>134 tokens against the ERC-3643 standard. 12.36M blocks of refusal history.
-    Every figure re-derivable.</p></div>
+    <p>292 tokens against the ERC-3643 standard. 12.36M blocks of refusal
+    history. Every figure re-derivable.</p></div>
   <div class="card warn"><span class="lab">Not claimed</span>
     <p>Not an audit, not a rating, not investment advice. It measures the code layer
     only — an off-chain control is invisible here and is reported
@@ -258,19 +263,42 @@ cannot originate a transfer as them — that limit is stated rather than papered
     <p>"credential has no KYC behind it"</p></div>
 </div>
 <table class="tbl">
-<tr><th>Live A-Pass record</th><th>Value</th></tr>
+<tr><th>A-Pass record as read on 2026-08-06</th><th>Value</th></tr>
 <tr><td>address</td><td><a class="mono addr" href="https://testnet.monadexplorer.com/address/0x888895E314BF33CEeBCF5320279061aed3a5E2bd" target="_blank" rel="noopener">0x888895E314BF33CEeBCF5320279061aed3a5E2bd</a></td></tr>
 <tr><td>status</td><td class="mono">1 — active</td></tr>
 <tr><td>tier</td><td class="mono">5</td></tr>
 <tr><td>expirationTime</td><td class="mono">0 — never set</td></tr>
 <tr><td>currentKycHash</td><td class="mono bad-t">0x0 — nothing behind it</td></tr>
 <tr><td>code</td><td class="mono">0xef0100… — EIP-7702 delegated smart account</td></tr>
-<tr><td>holds</td><td class="mono">15,100,000 of 152,140,000 = <strong>9.93% of supply</strong></td></tr>
+<tr><td>holds</td><td class="mono">15.1 of 152.14 aUSDC = <strong>9.93% of supply</strong></td></tr>
 </table>
 <p>A credential can exist with nothing behind it, and existence is all the deployed gate
-checks. <strong>Just under a tenth of that token's float sits behind one.</strong></p>
-<p class="note">Pinned by a fork test. If Cleanverse ever backfills that KYC hash, the test
-fails and this claim comes down.</p>
+checks. <strong>Just under a tenth of that token's float sat behind one.</strong></p>
+
+<div class="card warn" style="margin-top:18px">
+  <span class="lab">Correction — 2026-08-08</span>
+  <p>This page said the claim would come down if Cleanverse ever backfilled that KYC
+  hash, and pinned it with a fork test. <strong>The hash was backfilled and the test
+  failed.</strong> The record above is kept as read on 2026-08-06; here is the same
+  address today.</p>
+  <table class="tbl">
+  <tr><th>Read 2026-08-08</th><th>Then</th><th>Now</th></tr>
+  <tr><td>currentKycHash</td><td class="mono bad-t">0x0</td>
+      <td class="mono">0x0100…0000 — <em>0x01 and 31 zero bytes, not a digest</em></td></tr>
+  <tr><td>tier</td><td class="mono">5</td><td class="mono">5 — unchanged</td></tr>
+  <tr><td>expirationTime</td><td class="mono">0</td><td class="mono">0 — still never set</td></tr>
+  <tr><td>share of supply</td><td class="mono">9.93%</td>
+      <td class="mono">4.84% — it holds the same 15.1, and supply grew to 312</td></tr>
+  </table>
+  <p>An A-Pass carries no version and we found no event announcing the edit, so an issuer
+  who read this credential, recorded "no KYC behind it" and acted on it had no way to
+  learn otherwise. <strong>That is this project's own thesis, arriving uninvited.</strong></p>
+  <p>The finding itself survives, on a credential we did not choose in advance:
+  <a class="mono addr" href="https://testnet.monadexplorer.com/address/0x7f7098632b0258Af07e527015D65e6bc743f4CF5" target="_blank" rel="noopener">0x7f7098632b0258Af07e527015D65e6bc743f4CF5</a> is active, tier 5, no expiry, <code>currentKycHash 0x0</code>. The
+  fork tests now discover such an address rather than naming one, so the claim no longer
+  depends on a single record holding still — and if none remains, they fail loudly rather
+  than passing with nothing to test.</p>
+</div>
   </div>
 </section>
 <section class="sec" id="s05">
@@ -360,7 +388,7 @@ CONCLUSION: CVA is closed to third parties on this chain. Not skipped - unreacha
     
 <table class="tbl feat">
 <tr><th>Tool</th><th>Question</th><th>Result, this snapshot</th></tr>
-<tr><td class="mono strong">probe</td><td>Does the gate actually fire, or is it decorative?</td><td>31 Monad A-Tokens: 12 ENFORCING · 13 NO_SUPPLY · 6 GATE_NOT_OBSERVABLE · <strong>0 decorative</strong></td></tr><tr><td class="mono strong">conformance</td><td>Does this token implement ERC-3643?</td><td><strong>0 of 134</strong> permissioned tokens conform. 134/134 miss <code>identityRegistry()</code> and <code>compliance()</code>.</td></tr><tr><td class="mono strong">exit</td><td>Who may this holder legally sell to?</td><td>3 of 3 enumerable counterparties reachable. Bid depth <strong>NOT_MEASURED</strong> — reach is not liquidity.</td></tr><tr><td class="mono strong">sentinel</td><td>At what position size does each right switch on?</td><td>transfer/approve: no ceiling to 10¹². <strong>redeem and burn: FUNCTION_ABSENT.</strong></td></tr><tr><td class="mono strong">leakage</td><td>Is there a route around the gate?</td><td>36 candidates, 3 holders, <strong>no structural route</strong>. Found the 7702 account holding 9.93%.</td></tr><tr><td class="mono strong">circularity</td><td>Is the backstop denominated in what it backstops?</td><td>992/992 pairs readable, 0 holding edges, <strong>no cycle in a complete graph</strong>.</td></tr><tr><td class="mono strong">heartbeat</td><td>What has gone quiet?</td><td>32 assets observed. All <strong>NO_BASELINE</strong> — refuses to alarm on one observation.</td></tr>
+<tr><td class="mono strong">probe</td><td>Does the gate actually fire, or is it decorative?</td><td>31 Monad A-Tokens: 12 ENFORCING · 13 NO_SUPPLY · 6 GATE_NOT_OBSERVABLE · <strong>0 decorative</strong></td></tr><tr><td class="mono strong">conformance</td><td>Does this token implement ERC-3643?</td><td><strong>0 of 259</strong> permissioned tokens conform. 259/259 miss <code>identityRegistry()</code> and <code>compliance()</code>.</td></tr><tr><td class="mono strong">exit</td><td>Who may this holder legally sell to?</td><td>3 of 3 enumerable counterparties reachable. Bid depth <strong>NOT_MEASURED</strong> — reach is not liquidity.</td></tr><tr><td class="mono strong">sentinel</td><td>At what position size does each right switch on?</td><td>transfer/approve: no ceiling to 10¹². <strong>redeem and burn: FUNCTION_ABSENT.</strong></td></tr><tr><td class="mono strong">leakage</td><td>Is there a route around the gate?</td><td>36 candidates, 3 holders, <strong>no structural route</strong>. Found the 7702 account holding 9.93%.</td></tr><tr><td class="mono strong">circularity</td><td>Is the backstop denominated in what it backstops?</td><td>992/992 pairs readable, 0 holding edges, <strong>no cycle in a complete graph</strong>.</td></tr><tr><td class="mono strong">heartbeat</td><td>What has gone quiet?</td><td>32 assets observed. All <strong>NO_BASELINE</strong> — refuses to alarm on one observation.</td></tr>
 <tr><td class="mono strong">archaeology</td><td>Has a compliance control ever been used?</td>
 <td><strong>0 times</strong> across 12,356,415 blocks of complete history. 43,088 such events found on 4,961 other contracts — the built-in positive control.</td></tr>
 <tr><td class="mono strong">depth</td><td>How many parties stand between you and the asset?</td>
@@ -691,7 +719,7 @@ totalSupply      : 1000000 [1e6]</pre></details>
     
 <p>No credentials, no permission, nothing held. Paste and run:</p>
 <pre class="term">git clone &lt;repo&gt; &amp;&amp; cd cleanverse
-./run.sh test        # 405 checks across fifteen suites
+./run.sh test        # 550 checks across 11 unit suites, forked
 
 # the headline, straight off the chain
 cast call 0x36489bE45fa84f70a0c2BDB11D824Be608CB12Dd \

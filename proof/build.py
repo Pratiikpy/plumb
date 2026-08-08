@@ -18,6 +18,34 @@ ROOT = os.path.dirname(HERE)
 D = json.load(io.open(os.path.join(HERE, "_data.json"), encoding="utf-8"))
 SHOTS, EV = D["shots"], D["ev"]
 
+
+def _load(path, what):
+    """Read a generated figure source, or stop. A missing source used to mean the
+    builder fell back to whatever number was typed into it, which is how this page
+    published "134 tokens measured" for two days after the register reached 292."""
+    try:
+        with io.open(path, encoding="utf-8") as f:
+            return json.load(f)
+    except (OSError, ValueError) as e:
+        raise SystemExit(
+            f"  proof/build.py: cannot read {what} ({e}).\n"
+            "  Figures on this page are derived, never typed. Run ./run.sh register\n"
+            "  and ./run.sh test first — building with a stale number is the defect\n"
+            "  this indirection exists to prevent.")
+
+
+REG = _load(os.path.join(ROOT, "register", "register.json"), "register.json")
+GATE = _load(os.path.join(HERE, "gate-totals.json"), "gate-totals.json")
+
+# Every scale figure on this page comes from here, so the page cannot disagree with
+# the register or with the gate that produced it.
+TOKENS = REG["tokens"]
+GRADED = REG["in_scope"]
+IMPLS = REG["implementations"]
+CHECKS = GATE["total_check_executions"]
+SUITES = GATE["unit_suites"]
+FORGE = GATE["forge_distinct"]
+
 SNAPSHOT = "2026-08-06"
 CHAIN = "Monad testnet · chain 10143"
 LEDGER = "0x85D4fb97f61756c1934Ce7C0d2A26B51fA7813A2"
@@ -29,6 +57,10 @@ HOLE = "0x888895E314BF33CEeBCF5320279061aed3a5E2bd"
 APASS = "0xbA82D189540CaC9DC6FF46B6837CaC1BFdEC58B9"
 POLICY = "0x36489bE45fa84f70a0c2BDB11D824Be608CB12Dd"
 EXPLORER = "https://testnet.monadexplorer.com"
+# The date the S4 correction was measured. The snapshot above is left as it was read.
+CORRECTED = "2026-08-08"
+# Active, tier 5, no expiry, zero KYC hash as read on 2026-08-08. Discovered, not chosen.
+ZERO_KYC_NOW = "0x7f7098632b0258Af07e527015D65e6bc743f4CF5"
 
 
 def esc(s):
@@ -76,8 +108,8 @@ answer is on Monad right now.</p>
     <p>A refusal that survives its own transaction, with the rule that caused it,
     queryable on-chain.</p></div>
   <div class="card"><span class="lab">Measured</span>
-    <p>134 tokens against the ERC-3643 standard. 12.36M blocks of refusal history.
-    Every figure re-derivable.</p></div>
+    <p>{TOKENS} tokens against the ERC-3643 standard. 12.36M blocks of refusal
+    history. Every figure re-derivable.</p></div>
   <div class="card warn"><span class="lab">Not claimed</span>
     <p>Not an audit, not a rating, not investment advice. It measures the code layer
     only — an off-chain control is invisible here and is reported
@@ -135,19 +167,42 @@ S4 = section("04", "The finding", "Cleanverse's own gate approves a credential w
     <p>"credential has no KYC behind it"</p></div>
 </div>
 <table class="tbl">
-<tr><th>Live A-Pass record</th><th>Value</th></tr>
+<tr><th>A-Pass record as read on {SNAPSHOT}</th><th>Value</th></tr>
 <tr><td>address</td><td>{addr(HOLE)}</td></tr>
 <tr><td>status</td><td class="mono">1 — active</td></tr>
 <tr><td>tier</td><td class="mono">5</td></tr>
 <tr><td>expirationTime</td><td class="mono">0 — never set</td></tr>
 <tr><td>currentKycHash</td><td class="mono bad-t">0x0 — nothing behind it</td></tr>
 <tr><td>code</td><td class="mono">0xef0100… — EIP-7702 delegated smart account</td></tr>
-<tr><td>holds</td><td class="mono">15,100,000 of 152,140,000 = <strong>9.93% of supply</strong></td></tr>
+<tr><td>holds</td><td class="mono">15.1 of 152.14 aUSDC = <strong>9.93% of supply</strong></td></tr>
 </table>
 <p>A credential can exist with nothing behind it, and existence is all the deployed gate
-checks. <strong>Just under a tenth of that token's float sits behind one.</strong></p>
-<p class="note">Pinned by a fork test. If Cleanverse ever backfills that KYC hash, the test
-fails and this claim comes down.</p>""")
+checks. <strong>Just under a tenth of that token's float sat behind one.</strong></p>
+
+<div class="card warn" style="margin-top:18px">
+  <span class="lab">Correction — {CORRECTED}</span>
+  <p>This page said the claim would come down if Cleanverse ever backfilled that KYC
+  hash, and pinned it with a fork test. <strong>The hash was backfilled and the test
+  failed.</strong> The record above is kept as read on {SNAPSHOT}; here is the same
+  address today.</p>
+  <table class="tbl">
+  <tr><th>Read {CORRECTED}</th><th>Then</th><th>Now</th></tr>
+  <tr><td>currentKycHash</td><td class="mono bad-t">0x0</td>
+      <td class="mono">0x0100…0000 — <em>0x01 and 31 zero bytes, not a digest</em></td></tr>
+  <tr><td>tier</td><td class="mono">5</td><td class="mono">5 — unchanged</td></tr>
+  <tr><td>expirationTime</td><td class="mono">0</td><td class="mono">0 — still never set</td></tr>
+  <tr><td>share of supply</td><td class="mono">9.93%</td>
+      <td class="mono">4.84% — it holds the same 15.1, and supply grew to 312</td></tr>
+  </table>
+  <p>An A-Pass carries no version and we found no event announcing the edit, so an issuer
+  who read this credential, recorded "no KYC behind it" and acted on it had no way to
+  learn otherwise. <strong>That is this project's own thesis, arriving uninvited.</strong></p>
+  <p>The finding itself survives, on a credential we did not choose in advance:
+  {addr(ZERO_KYC_NOW)} is active, tier 5, no expiry, <code>currentKycHash 0x0</code>. The
+  fork tests now discover such an address rather than naming one, so the claim no longer
+  depends on a single record holding still — and if none remains, they fail loudly rather
+  than passing with nothing to test.</p>
+</div>""")
 
 
 S4B = section("05", "The CVA finding", "Cleanverse's asset path is closed to third parties. We proved it three ways.", f"""
@@ -197,7 +252,7 @@ FEATURES = [
     ("probe", "Does the gate actually fire, or is it decorative?",
      "31 Monad A-Tokens: 12 ENFORCING · 13 NO_SUPPLY · 6 GATE_NOT_OBSERVABLE · <strong>0 decorative</strong>", "08-scan"),
     ("conformance", "Does this token implement ERC-3643?",
-     "<strong>0 of 134</strong> permissioned tokens conform. 134/134 miss <code>identityRegistry()</code> and <code>compliance()</code>.", "03-conform"),
+     f"<strong>0 of {GRADED}</strong> permissioned tokens conform. {GRADED}/{GRADED} miss <code>identityRegistry()</code> and <code>compliance()</code>.", "03-conform"),
     ("exit", "Who may this holder legally sell to?",
      "3 of 3 enumerable counterparties reachable. Bid depth <strong>NOT_MEASURED</strong> — reach is not liquidity.", "02-reach"),
     ("sentinel", "At what position size does each right switch on?",
@@ -258,7 +313,7 @@ from the run it came from.</p>
 S8 = section("09", "Reproduce it", "Every figure re-derives from public state.", f"""
 <p>No credentials, no permission, nothing held. Paste and run:</p>
 <pre class="term">git clone &lt;repo&gt; &amp;&amp; cd cleanverse
-./run.sh test        # 405 checks across fifteen suites
+./run.sh test        # {CHECKS} checks across {SUITES} unit suites, forked
 
 # the headline, straight off the chain
 cast call {POLICY} \\
@@ -299,7 +354,18 @@ S9 = section("10", "What this does not prove", "Stated here, and enforced in cod
 
 BODY = S1 + S2 + S3 + S4 + S4B + S5 + S6 + S7 + S8 + S9
 
-HTML = f"""<title>Plumb · proof deck</title>
+# The document wrapper is emitted here, not left to the browser. Regenerating this
+# page once replaced a hand-finished document with the builder's fragment, which
+# dropped the doctype (quirks mode), the charset, and the viewport meta — so the
+# page rendered at desktop width on every phone. A generator that emits less than
+# the file it replaces is a regression the diff makes look like a cleanup.
+HTML = f"""<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="description" content="Plumb proof deck — every claim backed by a Monad testnet transaction, contract call or product screenshot.">
+<title>Plumb · proof deck</title>
 <style>
 :root{{
   --ink:#0A0A0A; --stone:#1D1D1F; --cipher:#059669; --redline:#C2410C;
@@ -392,7 +458,12 @@ a.addr:hover{{border-bottom-color:var(--cipher)}}
 .step p{{margin:5px 0 0;font-size:14.5px;color:var(--graphite)}}
 
 .face{{display:grid;grid-template-columns:1fr 1fr;gap:14px;margin:26px 0}}
-.fbox{{border:1px solid var(--line);border-radius:12px;padding:20px;background:var(--halo)}}
+.fbox{{border:1px solid var(--line);border-radius:12px;padding:20px;
+  background:var(--halo);min-width:0}}
+/* A 40-character hex address has no break opportunity, so it set the grid
+   track's min-content width and pushed the card 37px past a 390px viewport.
+   The track is minmax(0,1fr) below and the address is allowed to wrap. */
+.fbox .mono,.fbox .tiny{{overflow-wrap:anywhere}}
 .fbox.bad{{border-color:var(--redline)}}
 .fbox.good{{border-color:var(--cipher)}}
 .verdict{{font-family:var(--mono);font-size:19px;font-weight:600;margin:6px 0}}
@@ -431,10 +502,12 @@ footer .mono{{color:var(--fog)}}
 @media(max-width:860px){{
   .sec{{grid-template-columns:1fr;gap:14px;padding:44px 0}}
   .meta{{position:static}}
-  .face{{grid-template-columns:1fr}}
+  .face{{grid-template-columns:minmax(0,1fr)}}
   .wrap{{padding:0 20px}}
 }}
 </style>
+</head>
+<body>
 
 <header class="top"><div class="wrap">
   <div class="brand">plumb<span>.</span></div>
@@ -445,8 +518,8 @@ footer .mono{{color:var(--fog)}}
   30 seconds.</p>
   <div class="chips">
     <span class="chip live">● deployed on Monad</span>
-    <span class="chip">405 checks passing</span>
-    <span class="chip">134 tokens measured</span>
+    <span class="chip">{CHECKS} checks passing</span>
+    <span class="chip">{TOKENS} tokens measured</span>
     <span class="chip">12.36M blocks scanned</span>
     <span class="chip">reads live Cleanverse CVI</span>
   </div>
@@ -459,8 +532,19 @@ footer .mono{{color:var(--fog)}}
   Not a rating, not an audit, not advice.</p>
   <p class="mono">snapshot {SNAPSHOT} · {CHAIN}</p>
 </footer>
+
+</body>
+</html>
 """
 
 out = os.path.join(HERE, "proof-deck.html")
 io.open(out, "w", encoding="utf-8").write(HTML)
 print("wrote", out, round(os.path.getsize(out) / 1e6, 2), "MB")
+
+# The deployed tree serves ui/proof-deck.html, which was a hand-made copy. That is
+# how the live page kept advertising figures the source had already corrected: the
+# builder updated one file and the internet served the other. Both are written here
+# so the deployed copy cannot lag the source it is generated from.
+deployed = os.path.join(ROOT, "ui", "proof-deck.html")
+io.open(deployed, "w", encoding="utf-8").write(HTML)
+print("wrote", deployed, "(the deployed copy — generated, never edited there)")
