@@ -79,10 +79,10 @@ behaviour vectors exercisable **42 → 83**; on Base, **157 of 157** and **143 o
 assumed to get there, and a reader who distrusts the method can discard exactly
 the rows that used it.
 
-**Three findings that only fell out of measuring everything:**
+**Four findings that only fell out of measuring everything:**
 
-- **259 permissioned tokens run on 49 .** One factory carries 81 of
-  them byte-for-byte. Sixteen passing rows are not sixteen findings — they are a few
+- **{{graded}} permissioned tokens run on {{implementations}} distinct implementations.** One factory carries 81 of
+  them byte-for-byte. {{stage0}} passing rows are not {{stage0}} findings — they are a few
   contracts observed repeatedly. Every row names its implementation, and proxies are
   resolved to the logic they delegate to, so identical shells pointing at different
   code are never merged.
@@ -94,6 +94,19 @@ the rows that used it.
 - **The ecosystem grew 74 tokens in 20 hours** — 222 → 296 between our first and
   latest snapshot, as other teams deployed. The archive caught it because it was
   already watching.
+- **A live credential was edited underneath us, and nothing recorded it.** The A-Pass
+  at `0x8888…E2bd` is the address this project cited as proof that Cleanverse's gate
+  admits a credential with nothing behind it: active, tier 5, no expiry, and
+  `currentKycHash == 0x0`. It now returns `0x01` followed by 31 zero bytes — not a
+  digest, and not the shape of the hashes on credentials that have real ones. Tier and
+  expiry are unchanged. An A-Pass carries no version and we found no event announcing
+  the edit, so an issuer who read that credential, recorded "no KYC behind it" and
+  acted on it has no way to learn it is no longer true. **This is the project's own
+  thesis arriving uninvited**, and it is the reason the fixture is now discovered at
+  run time instead of named: the finding survives, and the specific address does not
+  get to be load-bearing. The hole itself is still open on a different live credential
+  (`0x7f70…4CF5` — active, tier 5, no expiry, zero KYC hash), which is how we know the
+  claim stands rather than assuming it.
 
 ## CVI · CVA integration points
 
@@ -168,11 +181,20 @@ Every rule that could flatter us is a failing test.
   every requirement here is individually re-runnable instead. Verifiability replaces
   brand.
 
-**Enforced by 294 Python unit tests across 11 suites, 143 user-acceptance checks
-across 5 suites, 88 Foundry tests, and an automated visual QA pass over every page in
-two themes and two widths — 0 defects.** Each honesty rule was deliberately broken to
-confirm its test fails: **17 mutations, 17 caught.** A test that cannot fail protects
-nothing.
+**Enforced by 304 Python unit tests across 11 suites, 143 user-acceptance checks
+across 5 suites, 102 Foundry tests — 77 against mocks and 25 forked against live
+Cleanverse — and an automated visual QA pass over every page in two themes and two
+widths, 0 defects.** Each honesty rule was deliberately broken to confirm its test
+fails: **24 mutations, 24 caught.** A test that cannot fail protects nothing.
+
+**And we found 11 of ours that could not fail.** The Foundry count was 88 until the
+fork suites were actually run. One used `modifier onlyFork { if (block.chainid !=
+10143) return; _; }`, so off-fork every test in it returned immediately and forge
+recorded **PASS** — 11 green tests executing nothing, which is worse than a skip
+because it reads as cover. The other suite skipped in `setUp`, so an entire file of
+live-state assertions never ran at all. Both now skip visibly, both run forked in
+`./run.sh test`, and a skip there fails the gate. The honest count is 102 passing,
+not 88.
 
 ## The artifact an issuer can hand upward
 

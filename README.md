@@ -57,8 +57,9 @@ ui/                 the refusal-ledger reader and the proof deck
 No pip dependencies for anything that produces evidence.
 
 ```bash
-./run.sh test                 # the gate: 294 unit tests, 143 acceptance checks,
-                              # 88 Foundry tests, visual QA over every page
+./run.sh test                 # the gate: 304 unit tests, 143 acceptance checks,
+                              # 102 Foundry tests (77 mock + 25 forked against
+                              # live Cleanverse), visual QA over every page
 ./run.sh register             # derive the universe, measure, assemble, render
 ./run.sh register-snapshot    # append one immutable, chain-anchored snapshot
 ./run.sh register-serve       # read it locally
@@ -81,8 +82,8 @@ never grades.
 
 ## What it measured
 
-**292 tokens across 6 EVM chains. 259 permissioned. 49 
-behind them. 24 reached Stage 0. None reached Stage 1.**
+**292 tokens across 6 EVM chains. 259 permissioned. 48 distinct
+implementations behind them. 24 reached Stage 0. None reached Stage 1.**
 
 Chains: Monad Testnet (10143) · Base Sepolia (84532) · Ethereum Sepolia
 (11155111) · Polygon Amoy (80002) · BNB Smart Chain Testnet (97) · HashKey Chain
@@ -93,7 +94,7 @@ than those tokens.
 ## The rules this codebase enforces on itself
 
 Every one of these is a failing test, not a paragraph of intent. Each was
-deliberately broken to confirm its test fires: **17 mutations, 17 caught.**
+deliberately broken to confirm its test fires: **24 mutations, 24 caught.**
 
 - **A positive control gates every negative claim.** Nothing is called decorative
   until a transfer the same contract *does* allow has passed first.
@@ -121,6 +122,17 @@ deliberately broken to confirm its test fires: **17 mutations, 17 caught.**
   and a correction is a new record rather than an edit.
 - **Our own token is in the table**, under the same rules, graded by the same
   vectors.
+- **A test that cannot fail is a defect, and two files of ours could not.** One fork
+  suite returned early off-fork and forge recorded 11 **passes** for tests that
+  executed nothing; the other skipped in `setUp`, so a whole file of live-state
+  assertions never ran. Both now skip visibly and both run forked in the gate, where a
+  skip fails the build. Running them found five real breakages, including a live
+  credential edited on chain since it was written.
+- **No published sentence may contain a control character.** `"\1"` in a non-raw Python
+  string, meant as a backreference, inserted byte `0x01` and deleted two words from the
+  README, the one-page summary and the live site. Every check passed, because every
+  check read numbers and the numbers were still there. Checked now in two places, on
+  tracked text and on the built page.
 
 ## What the Cleanverse API gives us
 
