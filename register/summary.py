@@ -173,6 +173,43 @@ def substitute(md: str, vals: dict) -> tuple:
     return re.sub(r"\{\{(\w+)\}\}", one, md), unknown
 
 
+# A number is only checkable if we know what it claims to count. Each entry maps a
+# live figure to the phrases that follow it in prose, so "49 distinct implementations"
+# is compared against the data instead of merely being present somewhere.
+#
+# This exists because the table row said 48 and a sentence four lines below it said 49,
+# and every check passed: the row matched, and "48" appeared *somewhere*, which is all
+# the loose test ever asked. A figure repeated in prose is the same claim as the figure
+# in the table and has to be held to the same standard.
+PHRASE_FIGURES = (
+    ("implementations", r"distinct implementations"),
+    ("in_scope", r"permissioned tokens"),
+    ("tokens", r"tokens across"),
+    ("chains", r"EVM chains"),
+    ("stage0", r"reached Stage 0"),
+)
+
+
+def phrase_problems(text: str, f: dict, where: str) -> list:
+    """Every "<number> <phrase>" in prose must agree with the data."""
+    out = []
+    for key, phrase in PHRASE_FIGURES:
+        if key not in f:
+            continue
+        want = f[key]
+        # Prose is hard-wrapped, so the phrase itself can straddle a newline —
+        # README.md really does read "49 distinct\nimplementations". A pattern that
+        # assumes single spaces silently matches nothing and reports success, which
+        # is how this check passed on its first run while the drift was still there.
+        flexible = phrase.replace(" ", r"\s+")
+        for m in re.finditer(r"\*{0,2}(\d[\d,]*)\*{0,2}\s+" + flexible, text):
+            got = int(m.group(1).replace(",", ""))
+            if got != want:
+                out.append(f'{where} says "{m.group(1)} {phrase}" '
+                           f"but the data says {want}")
+    return out
+
+
 def check(md: str, f: dict) -> list:
     """Assert the summary's headline figures appear and no superseded one does.
     A one-pager with a stale number is worse than one with fewer numbers."""
@@ -233,6 +270,46 @@ def check(md: str, f: dict) -> list:
             continue                       # currently true, not stale
         if re.search(rf"\b{n}\b", md):
             problems.append(f"{n} appears but is {what} that no longer holds")
+
+    # Every check above reads numbers, so all of them passed while this page was
+    # shipping a broken sentence. `"\1"` written in a non-raw Python string,
+    # meant as a regex backreference, inserted byte 0x01 instead of the captured
+    # text and deleted the words "distinct implementations" from this summary,
+    # the README and the live site. A control character renders as nothing, so
+    # it removes words without looking like damage — which is precisely why it
+    # needs a check of its own rather than a careful reader.
+    for m in re.finditer(r"[\x00-\x08\x0b\x0c\x0e-\x1f\x7f]", md):
+        problems.append(
+            f"a control character (0x{ord(m.group()):02x}) on line "
+            f"{md[: m.start()].count(chr(10)) + 1} — it renders as nothing, so it "
+            "deletes text silently")
+
+    # Spelled-out figures dodge every numeric check above. "Sixteen passing rows are
+    # not sixteen findings" survived on the live page long after Stage 0 moved from 16
+    # to 24, because no regex looking for digits can see the word. The durable fix is
+    # a placeholder, so a spelled-out count is treated as a defect and told to use one.
+    #
+    # LIMIT, stated rather than implied: this catches the words listed, not every
+    # English numeral. Prose that spells out a figure not named here is still
+    # unchecked, which is why figures belong in {{placeholders}} and not in words.
+    WORD_NUMBERS = ("sixteen", "thirteen", "forty-four", "forty-eight",
+                    "twenty-four", "eleven", "twenty-two")
+    for w in WORD_NUMBERS:
+        for m in re.finditer(rf"(?i)\b{w}\b(?=[^.\n]*\b(rows|findings|tokens|"
+                             rf"implementations|vectors)\b)", md):
+            problems.append(
+                f'"{md[m.start():m.start() + 40].strip()}…" spells out a figure. '
+                "Use a {{placeholder}} so it cannot go stale silently")
+
+    problems += phrase_problems(md, f, "SUBMISSION.md")
+
+    # The README is the first page a judge reads and is not generated from the data,
+    # so nothing was holding its figures to the data at all. It is checked here rather
+    # than trusted, and a drift blocks the publish exactly as a bad summary does.
+    readme = os.path.join(ROOT, "README.md")
+    if os.path.exists(readme):
+        with io.open(readme, encoding="utf-8") as fh:
+            problems += phrase_problems(fh.read(), f, "README.md")
     return problems
 
 
@@ -284,8 +361,11 @@ def main(argv=None) -> int:
     if problems:
         print()
         for pr in problems:
-            print(f"    STALE  {pr}")
-        print(f"\n  {len(problems)} figure problem(s). Fix SUBMISSION.md.\n")
+            # Not every problem is a stale number — a control character is a
+            # different fault, and labelling it "STALE" sends the reader hunting
+            # for a figure that is perfectly correct.
+            print(f"    PROBLEM  {pr}")
+        print(f"\n  {len(problems)} problem(s) in the summary. Fix SUBMISSION.md.\n")
         return 1
     print("\n    every headline figure matches the data\n")
 
