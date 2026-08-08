@@ -130,9 +130,44 @@ sys.exit(0 if s.connect_ex(('127.0.0.1',$REGISTER_QA_PORT))==0 else 1)" && break
     printf '(run ./run.sh register) — this is a gap, not a pass\n'
     fail=1
   fi
+  # The deck is a judge-facing artifact and was never in the gate. It fitted its
+  # pages and cleared contrast while its headline slide read 218 tokens / 185
+  # permissioned / 44 implementations / 16 at Stage 0 against a register that had
+  # moved to 292 / 259 / 48 / 24 — the most prominent numbers in the deck were the
+  # only ones nothing checked. And the PDF, which is what actually gets sent, had
+  # drifted a day behind deck.html.
+  say "brand — deck fit, contrast and figures"
+  $PY brand/check_deck.py || fail=1
+  $PY brand/build_deck.py --check || fail=1
+
   if command -v forge >/dev/null 2>&1; then
     say "contracts — forge"
     ( cd contracts && forge test ) || fail=1
+
+    # The fork suite is the only place anything is checked against the LIVE
+    # Cleanverse registry; every other contract test runs against a mock we wrote
+    # and therefore only proves we are self-consistent. Without --fork-url it
+    # calls vm.skip and forge exits 0, so for a long time the gate printed a green
+    # line while an entire file tested nothing. When it was finally run, 4 of 13
+    # tests failed: the credential the suite hardcoded as "the hole" had been
+    # edited in place on chain.
+    #
+    # So it runs here, with the fork, and a skip is a gap rather than a pass.
+    # Matched by CONTRACT name, not file name: the second fork suite lives in
+    # Eligibility.t.sol, so a path match covered one of the two and the other went
+    # on reporting vacuous passes.
+    say "contracts — forge, forked against live Cleanverse"
+    local fout
+    fout=$( cd contracts && forge test --match-contract 'Fork' \
+              --fork-url "$MONAD_RPC" 2>&1 )
+    printf '%s\n' "$fout"
+    if printf '%s' "$fout" | grep -qE "[1-9][0-9]* skipped"; then
+      printf '\n  SKIPPED the live fork suite — it reports a skip, which means it\n'
+      printf '  measured nothing. That is a gap, not a pass.\n'
+      fail=1
+    elif ! printf '%s' "$fout" | grep -q "0 failed"; then
+      fail=1
+    fi
   else
     printf '\n  SKIPPED contracts: forge not installed (this is a gap, not a pass)\n'
     fail=1
