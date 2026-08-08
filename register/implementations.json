@@ -1,0 +1,3945 @@
+{
+  "networks": {
+    "base": {
+      "rpc": "https://base-sepolia-rpc.publicnode.com",
+      "chain_id": 84532
+    },
+    "bsc": {
+      "rpc": "https://bsc-testnet-rpc.publicnode.com",
+      "chain_id": 97
+    },
+    "ethereum": {
+      "rpc": "https://ethereum-sepolia-rpc.publicnode.com",
+      "chain_id": 11155111
+    },
+    "hashkey": {
+      "rpc": "https://testnet.hsk.xyz",
+      "chain_id": 133
+    },
+    "monad": {
+      "rpc": "https://testnet-rpc.monad.xyz",
+      "chain_id": 10143
+    },
+    "polygon": {
+      "rpc": "https://polygon-amoy-bor-rpc.publicnode.com",
+      "chain_id": 80002
+    }
+  },
+  "tokens": {
+    "0x543b96420d072bf587b63c41c0b0922762e986ce": {
+      "chain": "base",
+      "symbol": "usdc",
+      "in_scope": false,
+      "impl": "4c38cacf24b58f6f",
+      "kind": "direct",
+      "size": 4929
+    },
+    "0xac0893567d43c3e7e6e35a72803df05416c1f20d": {
+      "chain": "polygon",
+      "symbol": "ausdc",
+      "in_scope": true,
+      "impl": "78bdd43dfea44d28",
+      "kind": "erc1967-proxy",
+      "size": 122
+    },
+    "0xe8885e9363b54b54267240f62b3ddda7b24e3011": {
+      "chain": "base",
+      "symbol": "WAPTEST",
+      "in_scope": true,
+      "impl": "78bdd43dfea44d28",
+      "kind": "erc1967-proxy",
+      "size": 122
+    },
+    "0x3265841087f07f6149d8fe098fb31ee82bb39724": {
+      "chain": "base",
+      "symbol": "Org36760",
+      "in_scope": false,
+      "impl": "32895df53496ac85",
+      "kind": "direct",
+      "size": 3744
+    },
+    "0xb074c1df4ea123183ac8c6bac8ab74d38a61eb2d": {
+      "chain": "base",
+      "symbol": "lUSDC",
+      "in_scope": false,
+      "impl": "78bdd43dfea44d28",
+      "kind": "erc1967-proxy",
+      "size": 122
+    },
+    "0x752f2dc4d759b53b5784eb78b6bbead41c3c02b0": {
+      "chain": "base",
+      "symbol": "lUSDC",
+      "in_scope": true,
+      "impl": "78bdd43dfea44d28",
+      "kind": "erc1967-proxy",
+      "size": 122
+    },
+    "0x9b05228f298825b59e548967bff2c149c656f594": {
+      "chain": "base",
+      "symbol": "G",
+      "in_scope": false,
+      "impl": "78bdd43dfea44d28",
+      "kind": "erc1967-proxy",
+      "size": 122
+    },
+    "0x1b6c328a69b1dc412f4228b182d0dfd813b1f2db": {
+      "chain": "base",
+      "symbol": "aG",
+      "in_scope": true,
+      "impl": "78bdd43dfea44d28",
+      "kind": "erc1967-proxy",
+      "size": 122
+    },
+    "0xe45766a97108f9a7bfb73a5747a0ae19b9d6580f": {
+      "chain": "base",
+      "symbol": "WAP84460",
+      "in_scope": true,
+      "impl": "78bdd43dfea44d28",
+      "kind": "erc1967-proxy",
+      "size": 122
+    },
+    "0x090e7c1dccaa7a9eb624b374ce0113d1dcf83412": {
+      "chain": "base",
+      "symbol": "ORG68095",
+      "in_scope": false,
+      "impl": "1dca316569dd175e",
+      "kind": "direct",
+      "size": 1995
+    },
+    "0x7118d75fa5c7b0f9acb1726160f7077b7f351e4e": {
+      "chain": "base",
+      "symbol": "TT76727",
+      "in_scope": true,
+      "impl": "329ca71675ff86eb",
+      "kind": "direct",
+      "size": 2288
+    },
+    "0xbb0066cfb65c1a507aba9ffea6bc4991102a2797": {
+      "chain": "base",
+      "symbol": "ORG78568",
+      "in_scope": false,
+      "impl": "1dca316569dd175e",
+      "kind": "direct",
+      "size": 1995
+    },
+    "0x88bf2a32a33ae8fb56d728a11f50e431ca234f38": {
+      "chain": "base",
+      "symbol": "TT79795",
+      "in_scope": true,
+      "impl": "329ca71675ff86eb",
+      "kind": "direct",
+      "size": 2288
+    },
+    "0x57d437ef286a8f3d1c2c5de675aa96c1501d710c": {
+      "chain": "base",
+      "symbol": "ORG76174",
+      "in_scope": false,
+      "impl": "1dca316569dd175e",
+      "kind": "direct",
+      "size": 1995
+    },
+    "0x27f2a1d1bcaa435bc1a7e9d8915a84ea17d6265d": {
+      "chain": "base",
+      "symbol": "ccc",
+      "in_scope": false,
+      "impl": "78bdd43dfea44d28",
+      "kind": "erc1967-proxy",
+      "size": 122
+    },
+    "0xbbba0b5ab85ab8971f45fe1df779dab597655baf": {
+      "chain": "base",
+      "symbol": "warpcc",
+      "in_scope": true,
+      "impl": "78bdd43dfea44d28",
+      "kind": "erc1967-proxy",
+      "size": 122
+    },
+    "0x889b373d29412fa51853d3eeae0892878bd36401": {
+      "chain": "base",
+      "symbol": "ATT59380",
+      "in_scope": true,
+      "impl": "78bdd43dfea44d28",
+      "kind": "erc1967-proxy",
+      "size": 122
+    },
+    "0xdf691c7cae99d0d3c3dce391f45bb13072bd29b2": {
+      "chain": "base",
+      "symbol": "WAP8837",
+      "in_scope": true,
+      "impl": "78bdd43dfea44d28",
+      "kind": "erc1967-proxy",
+      "size": 122
+    },
+    "0x25713107e0bc95f06dd8747bbaf3331cff216f51": {
+      "chain": "base",
+      "symbol": "ORG42339",
+      "in_scope": false,
+      "impl": "1dca316569dd175e",
+      "kind": "direct",
+      "size": 1995
+    },
+    "0xefcaca36279728c4d776683c23c6c34967ac2e1a": {
+      "chain": "base",
+      "symbol": "TT92078",
+      "in_scope": true,
+      "impl": "329ca71675ff86eb",
+      "kind": "direct",
+      "size": 2288
+    },
+    "0x259311092c888cac7d83080c92679061fa9890b4": {
+      "chain": "base",
+      "symbol": "TT44621",
+      "in_scope": true,
+      "impl": "329ca71675ff86eb",
+      "kind": "direct",
+      "size": 2288
+    },
+    "0x8996eb45404ee713bd60c5156b150e65d80d41a4": {
+      "chain": "base",
+      "symbol": "ORG26768",
+      "in_scope": false,
+      "impl": "1dca316569dd175e",
+      "kind": "direct",
+      "size": 1995
+    },
+    "0xecd7f594f4ecfdb0a978e293f68f2c8c470d3ad6": {
+      "chain": "base",
+      "symbol": "TAT_1774509373",
+      "in_scope": true,
+      "impl": "78bdd43dfea44d28",
+      "kind": "erc1967-proxy",
+      "size": 122
+    },
+    "0x60d3b7a32067ade4adf2f6b47d9262483e41ac69": {
+      "chain": "base",
+      "symbol": "tUSDC",
+      "in_scope": true,
+      "impl": "78bdd43dfea44d28",
+      "kind": "erc1967-proxy",
+      "size": 122
+    },
+    "0x2fc28afa54a949450a49c48515c794f2503a381d": {
+      "chain": "base",
+      "symbol": "TT55641",
+      "in_scope": true,
+      "impl": "329ca71675ff86eb",
+      "kind": "direct",
+      "size": 2288
+    },
+    "0x90a9ba2b902f753e38effbf269fa61b783d0dbac": {
+      "chain": "base",
+      "symbol": "ORG10438",
+      "in_scope": false,
+      "impl": "1dca316569dd175e",
+      "kind": "direct",
+      "size": 1995
+    },
+    "0xddb8d3bd492e23e0969f7320b5c99461171f3b44": {
+      "chain": "base",
+      "symbol": "HS001",
+      "in_scope": true,
+      "impl": "78bdd43dfea44d28",
+      "kind": "erc1967-proxy",
+      "size": 122
+    },
+    "0xb366fd782896164abb649eecbf617624a16970d5": {
+      "chain": "base",
+      "symbol": "HSTT1",
+      "in_scope": true,
+      "impl": "78bdd43dfea44d28",
+      "kind": "erc1967-proxy",
+      "size": 122
+    },
+    "0xd8adeecc027854000a06f1b961a3a33fd83e9119": {
+      "chain": "base",
+      "symbol": "HSUUUDT",
+      "in_scope": false,
+      "impl": "a57031f64c123167",
+      "kind": "direct",
+      "size": 3808
+    },
+    "0x7625b38339d657536d5a9e5217ad5a8f77d237aa": {
+      "chain": "base",
+      "symbol": "TT42932",
+      "in_scope": true,
+      "impl": "329ca71675ff86eb",
+      "kind": "direct",
+      "size": 2288
+    },
+    "0xe8a1c1c02a09c86410ba073f7ee0ebc7b64a54cb": {
+      "chain": "base",
+      "symbol": "TT42922",
+      "in_scope": true,
+      "impl": "329ca71675ff86eb",
+      "kind": "direct",
+      "size": 2288
+    },
+    "0xa0b041a23bdf3f379dd928853b5b95fe795fae24": {
+      "chain": "base",
+      "symbol": "TT63634",
+      "in_scope": true,
+      "impl": "9d647f4129e99e2e",
+      "kind": "direct",
+      "size": 2549
+    },
+    "0xda894cc3c53362a7126200125bd5309ca0fad531": {
+      "chain": "base",
+      "symbol": "TT54964",
+      "in_scope": true,
+      "impl": "329ca71675ff86eb",
+      "kind": "direct",
+      "size": 2288
+    },
+    "0xa9fc452040977ea5b19b46239aa6400cb2fceff5": {
+      "chain": "base",
+      "symbol": "HSRGT",
+      "in_scope": false,
+      "impl": "a57031f64c123167",
+      "kind": "direct",
+      "size": 3808
+    },
+    "0x7728ac88829f7a3b1947e64ffee56eb6f7de0cf3": {
+      "chain": "base",
+      "symbol": "HSTT2",
+      "in_scope": true,
+      "impl": "78bdd43dfea44d28",
+      "kind": "erc1967-proxy",
+      "size": 122
+    },
+    "0x29bcefe7e4b9e7aa40d2d1afa35190affd286589": {
+      "chain": "base",
+      "symbol": "HSWRAP01",
+      "in_scope": false,
+      "impl": "a57031f64c123167",
+      "kind": "direct",
+      "size": 3808
+    },
+    "0xafbbd2c62b377907815371cce8ef8242a103ba52": {
+      "chain": "base",
+      "symbol": "TT20873",
+      "in_scope": true,
+      "impl": "329ca71675ff86eb",
+      "kind": "direct",
+      "size": 2288
+    },
+    "0x524cdb068476de9185eff23898aa7b5cb963ab53": {
+      "chain": "base",
+      "symbol": "TT51847",
+      "in_scope": true,
+      "impl": "329ca71675ff86eb",
+      "kind": "direct",
+      "size": 2288
+    },
+    "0x80f7cd04a234fc341792d220fb3856d542cc1080": {
+      "chain": "base",
+      "symbol": "TTK",
+      "in_scope": true,
+      "impl": "78bdd43dfea44d28",
+      "kind": "erc1967-proxy",
+      "size": 122
+    },
+    "0x8c1d2f6f4036c37f1ea7a99c62b122059d4a5486": {
+      "chain": "base",
+      "symbol": "WTUSD",
+      "in_scope": true,
+      "impl": "78bdd43dfea44d28",
+      "kind": "erc1967-proxy",
+      "size": 122
+    },
+    "0x18ae362a86908c3d82ff52500d329eabbced797e": {
+      "chain": "base",
+      "symbol": "TUSD",
+      "in_scope": false,
+      "impl": "f3a031fc7cfe8caa",
+      "kind": "direct",
+      "size": 3808
+    },
+    "0xd651dbfbb5a06447154194307ff0777bb9de0c82": {
+      "chain": "base",
+      "symbol": "NTK",
+      "in_scope": true,
+      "impl": "78bdd43dfea44d28",
+      "kind": "erc1967-proxy",
+      "size": 122
+    },
+    "0xdbbe59c6eabcc3460be50ae25e511da3a2d4791d": {
+      "chain": "base",
+      "symbol": "TSGD",
+      "in_scope": true,
+      "impl": "78bdd43dfea44d28",
+      "kind": "erc1967-proxy",
+      "size": 122
+    },
+    "0x28ea8e1f1e2c31281b40d2f5ed02b0403b1b5490": {
+      "chain": "base",
+      "symbol": "NT",
+      "in_scope": true,
+      "impl": "3d6a238d74bbfd7f",
+      "kind": "direct",
+      "size": 5228
+    },
+    "0xafe6091e88d0b18b5c8a08972ba984d7964395b9": {
+      "chain": "base",
+      "symbol": "WSEC",
+      "in_scope": true,
+      "impl": "78bdd43dfea44d28",
+      "kind": "erc1967-proxy",
+      "size": 122
+    },
+    "0xc81898b9a72d0483aaf881c5923ddbfac53f00a8": {
+      "chain": "base",
+      "symbol": "CES",
+      "in_scope": false,
+      "impl": "a57031f64c123167",
+      "kind": "direct",
+      "size": 3808
+    },
+    "0x08ffd44645d96161c53ed903cc84c9f0546477e8": {
+      "chain": "base",
+      "symbol": "TTT",
+      "in_scope": true,
+      "impl": "3d6a238d74bbfd7f",
+      "kind": "direct",
+      "size": 5228
+    },
+    "0x559e696bbd69a305aa44cea5220d91d82313de20": {
+      "chain": "base",
+      "symbol": "ATTT",
+      "in_scope": true,
+      "impl": "3d6a238d74bbfd7f",
+      "kind": "direct",
+      "size": 5228
+    },
+    "0x144443651fdd29cd8ddcc311bc9eaa6bfc944cb7": {
+      "chain": "base",
+      "symbol": "TTC",
+      "in_scope": true,
+      "impl": "78bdd43dfea44d28",
+      "kind": "erc1967-proxy",
+      "size": 122
+    },
+    "0xa273bb761f44b5545f8805669bc1eea6fa502ab0": {
+      "chain": "base",
+      "symbol": "NTT",
+      "in_scope": true,
+      "impl": "78bdd43dfea44d28",
+      "kind": "erc1967-proxy",
+      "size": 122
+    },
+    "0x33c49b179506c4e87c9b17bf68d6d78bb2388e69": {
+      "chain": "base",
+      "symbol": "TTK",
+      "in_scope": true,
+      "impl": "78bdd43dfea44d28",
+      "kind": "erc1967-proxy",
+      "size": 122
+    },
+    "0xb6ab08fc7d759e95c95b69c1fccc39ab8ce01348": {
+      "chain": "base",
+      "symbol": "ATK",
+      "in_scope": true,
+      "impl": "78bdd43dfea44d28",
+      "kind": "erc1967-proxy",
+      "size": 122
+    },
+    "0x948306d99c5adb23455080f59ac1732bdafbe578": {
+      "chain": "base",
+      "symbol": "CB01617150",
+      "in_scope": true,
+      "impl": "78bdd43dfea44d28",
+      "kind": "erc1967-proxy",
+      "size": 122
+    },
+    "0xa6c72cef5a72253603b30392c316de20b6447cbe": {
+      "chain": "base",
+      "symbol": "ATT34824",
+      "in_scope": true,
+      "impl": "78bdd43dfea44d28",
+      "kind": "erc1967-proxy",
+      "size": 122
+    },
+    "0xd22f6bd2937ca8d2e27e4e2b9150cb1089cb1f55": {
+      "chain": "base",
+      "symbol": "TT82052",
+      "in_scope": true,
+      "impl": "329ca71675ff86eb",
+      "kind": "direct",
+      "size": 2288
+    },
+    "0xb154ff616ec1e31a169fe27650e87f766fda9f8f": {
+      "chain": "base",
+      "symbol": "WAP77223",
+      "in_scope": true,
+      "impl": "78bdd43dfea44d28",
+      "kind": "erc1967-proxy",
+      "size": 122
+    },
+    "0xd6d3c3e3f27ee8eabea6123050f862b5d4bd269c": {
+      "chain": "base",
+      "symbol": "ORG53045",
+      "in_scope": false,
+      "impl": "1dca316569dd175e",
+      "kind": "direct",
+      "size": 1995
+    },
+    "0xb31d990e05b74bc9096636d34583e54db5b3b25e": {
+      "chain": "base",
+      "symbol": "TT72963",
+      "in_scope": true,
+      "impl": "329ca71675ff86eb",
+      "kind": "direct",
+      "size": 2288
+    },
+    "0x444ab5f90c79e5d5c3b9c52c6de79cbf760fae86": {
+      "chain": "base",
+      "symbol": "ORG48973",
+      "in_scope": false,
+      "impl": "1dca316569dd175e",
+      "kind": "direct",
+      "size": 1995
+    },
+    "0x8b47b654ffa60d970aa722a32f6cde0e11b299c8": {
+      "chain": "base",
+      "symbol": "TUSDA",
+      "in_scope": true,
+      "impl": "0b9b21157fbaed52",
+      "kind": "direct",
+      "size": 5228
+    },
+    "0x70034c05520f3ff5ae078620ccf6fd05b4293c02": {
+      "chain": "base",
+      "symbol": "TESG",
+      "in_scope": true,
+      "impl": "cea27d58aa021540",
+      "kind": "direct",
+      "size": 5228
+    },
+    "0x7e420b58191515c2f1e18a5f3efabff67f6f99a1": {
+      "chain": "base",
+      "symbol": "TTESG",
+      "in_scope": true,
+      "impl": "a7582a5a94889593",
+      "kind": "direct",
+      "size": 5228
+    },
+    "0x038dd8a970bd2535a3de954bc27dc851c7e70b1b": {
+      "chain": "base",
+      "symbol": "TTTT",
+      "in_scope": true,
+      "impl": "79fdc0233f10d8fa",
+      "kind": "direct",
+      "size": 8004
+    },
+    "0x10b3edea50c3d041e0a892bdc41b8d85cc364991": {
+      "chain": "base",
+      "symbol": "RWTE",
+      "in_scope": true,
+      "impl": "a4ebe9575eb328df",
+      "kind": "direct",
+      "size": 8957
+    },
+    "0x3afe71376d0b9e5a388e74ea1236090374379c48": {
+      "chain": "base",
+      "symbol": "FEES",
+      "in_scope": true,
+      "impl": "cb94afe50c3bce59",
+      "kind": "direct",
+      "size": 8957
+    },
+    "0x556eca20924980a0a27e762a325573db31c938b2": {
+      "chain": "base",
+      "symbol": "CB14430683",
+      "in_scope": true,
+      "impl": "78bdd43dfea44d28",
+      "kind": "erc1967-proxy",
+      "size": 122
+    },
+    "0x958450b4896788ae0ac9d3766471b100653798fd": {
+      "chain": "base",
+      "symbol": "AL14615115",
+      "in_scope": true,
+      "impl": "78bdd43dfea44d28",
+      "kind": "erc1967-proxy",
+      "size": 122
+    },
+    "0xd508cb5e92ea8befc2aa5f51079476cb3cfb7a76": {
+      "chain": "base",
+      "symbol": "RT623753",
+      "in_scope": true,
+      "impl": "329ca71675ff86eb",
+      "kind": "direct",
+      "size": 2288
+    },
+    "0x504a34499d967169bb1f16d52d3cd8cae9ab3f80": {
+      "chain": "base",
+      "symbol": "LW14685623",
+      "in_scope": true,
+      "impl": "78bdd43dfea44d28",
+      "kind": "erc1967-proxy",
+      "size": 122
+    },
+    "0x2740fdfd7eb26085424b2b79ac28992691645c82": {
+      "chain": "base",
+      "symbol": "OR644448",
+      "in_scope": false,
+      "impl": "1dca316569dd175e",
+      "kind": "direct",
+      "size": 1995
+    },
+    "0xf8cefc601f171cc76fd6ecf42078138ee0df8a4c": {
+      "chain": "base",
+      "symbol": "RT809094",
+      "in_scope": true,
+      "impl": "329ca71675ff86eb",
+      "kind": "direct",
+      "size": 2288
+    },
+    "0x5580ed660551da375cba248f02a6106897b3df92": {
+      "chain": "base",
+      "symbol": "OR794975",
+      "in_scope": false,
+      "impl": "1dca316569dd175e",
+      "kind": "direct",
+      "size": 1995
+    },
+    "0xd0d3fb863a7e819b9c2e5a4a1924705210f9da26": {
+      "chain": "base",
+      "symbol": "ESGT",
+      "in_scope": true,
+      "impl": "2da7720fcc075c5d",
+      "kind": "direct",
+      "size": 9115
+    },
+    "0xe93a86a1931cb8e6bd9518d67455173396d23ce5": {
+      "chain": "base",
+      "symbol": "GRT",
+      "in_scope": true,
+      "impl": "0b95a434b1e28874",
+      "kind": "direct",
+      "size": 9115
+    },
+    "0xb0a004ea013d90c4f4eba4f2b851fa4c5050ec78": {
+      "chain": "base",
+      "symbol": "GRTT",
+      "in_scope": true,
+      "impl": "c181a5b70568c316",
+      "kind": "direct",
+      "size": 9115
+    },
+    "0xc889431c6cacd9107c2fcd66635113b6b4d69ca9": {
+      "chain": "base",
+      "symbol": "GRNT",
+      "in_scope": true,
+      "impl": "2da7720fcc075c5d",
+      "kind": "direct",
+      "size": 9115
+    },
+    "0x3818021cc5a3b1bcdf5d4ba4a4001a72aca66a36": {
+      "chain": "base",
+      "symbol": "TT20",
+      "in_scope": true,
+      "impl": "71cc0d249a8c914c",
+      "kind": "direct",
+      "size": 8034
+    },
+    "0x858851175039a3a0ce2a252207199ce090a6996d": {
+      "chain": "base",
+      "symbol": "TT30",
+      "in_scope": true,
+      "impl": "9e5b1f7f62214481",
+      "kind": "direct",
+      "size": 9223
+    },
+    "0x5b9bbafb8a8a2c363d78941ba94559ca2f8c9646": {
+      "chain": "base",
+      "symbol": "GEF",
+      "in_scope": true,
+      "impl": "1bf939b634238b76",
+      "kind": "direct",
+      "size": 11532
+    },
+    "0x8a0cb16fa7e711e55da2ccacf3cb2ad1e9be17e4": {
+      "chain": "base",
+      "symbol": "GRENT6",
+      "in_scope": true,
+      "impl": "ed8d7a9d3c6df9b1",
+      "kind": "direct",
+      "size": 9223
+    },
+    "0xe2634878b1f1caa94fd57d8a0de743d0128ce3b3": {
+      "chain": "base",
+      "symbol": "T30",
+      "in_scope": true,
+      "impl": "bde534e7d0b27efa",
+      "kind": "direct",
+      "size": 11532
+    },
+    "0x034e7c3203e1afb7f06fff4e29ea8fab6858f2a5": {
+      "chain": "base",
+      "symbol": "GREN202602",
+      "in_scope": true,
+      "impl": "f9017c159dadad04",
+      "kind": "direct",
+      "size": 9223
+    },
+    "0xad938e31aaf6dce815c4126c1e65a0372ab7af16": {
+      "chain": "base",
+      "symbol": "GT26716",
+      "in_scope": true,
+      "impl": "27e34ba3ece9ad38",
+      "kind": "direct",
+      "size": 11532
+    },
+    "0x8b8354d6d31b84ace6a2ce33430561267a8e3eb8": {
+      "chain": "base",
+      "symbol": "SOIF",
+      "in_scope": true,
+      "impl": "27e34ba3ece9ad38",
+      "kind": "direct",
+      "size": 11532
+    },
+    "0x3838fc062cd76eea06a509a60e84a799a8eeb0a1": {
+      "chain": "base",
+      "symbol": "SOIF1",
+      "in_scope": true,
+      "impl": "d6ee22ebf40f5e51",
+      "kind": "direct",
+      "size": 11532
+    },
+    "0x0234427b9eab9bf4dd45130e54d2209643ec9e52": {
+      "chain": "base",
+      "symbol": "DST1",
+      "in_scope": true,
+      "impl": "27e34ba3ece9ad38",
+      "kind": "direct",
+      "size": 11532
+    },
+    "0xdb6ac9f4e7cc66e59f9aebe0a04912a6bca16c0d": {
+      "chain": "base",
+      "symbol": "TCS",
+      "in_scope": true,
+      "impl": "1bf939b634238b76",
+      "kind": "direct",
+      "size": 11532
+    },
+    "0x1430615fbad0163b4d301086784f0eabf2414fac": {
+      "chain": "base",
+      "symbol": "DSE1",
+      "in_scope": true,
+      "impl": "27e34ba3ece9ad38",
+      "kind": "direct",
+      "size": 11532
+    },
+    "0x212c3f980d3392fd0170779ffda405a9d52f3766": {
+      "chain": "base",
+      "symbol": "DNS2",
+      "in_scope": true,
+      "impl": "056abacda33c28e1",
+      "kind": "direct",
+      "size": 11532
+    },
+    "0x74a17575c56d309db288d2d332bda523f29e0d5b": {
+      "chain": "base",
+      "symbol": "T205",
+      "in_scope": true,
+      "impl": "1bf939b634238b76",
+      "kind": "direct",
+      "size": 11532
+    },
+    "0xac1c233efeaa93f6e4770f4f9326fe1d48250469": {
+      "chain": "base",
+      "symbol": "GRT26",
+      "in_scope": true,
+      "impl": "c81b90cd8bdd3296",
+      "kind": "direct",
+      "size": 11532
+    },
+    "0xa07665cd8eb8b16b4d3b0b369768bbea13fc3a64": {
+      "chain": "base",
+      "symbol": "T5555",
+      "in_scope": true,
+      "impl": "1bf939b634238b76",
+      "kind": "direct",
+      "size": 11532
+    },
+    "0x0617ccbbfe3a203a190eb0296588b9d02c9f7825": {
+      "chain": "base",
+      "symbol": "T5556",
+      "in_scope": true,
+      "impl": "1bf939b634238b76",
+      "kind": "direct",
+      "size": 11532
+    },
+    "0xc18abd98776ba6202ce5cfa2f9a027a5d7e98880": {
+      "chain": "base",
+      "symbol": "T5557",
+      "in_scope": true,
+      "impl": "1bf939b634238b76",
+      "kind": "direct",
+      "size": 11532
+    },
+    "0xa9dad98ce5606a62ad3e675efc25405e1e18af92": {
+      "chain": "base",
+      "symbol": "T5558",
+      "in_scope": true,
+      "impl": "1bf939b634238b76",
+      "kind": "direct",
+      "size": 11532
+    },
+    "0xc0147dc93b3177fa3581389ff86b74346e4b78cf": {
+      "chain": "base",
+      "symbol": "T5559",
+      "in_scope": true,
+      "impl": "1bf939b634238b76",
+      "kind": "direct",
+      "size": 11532
+    },
+    "0x3603a2ca7ad28c0bbdd32e9a58b0af5f605acbe8": {
+      "chain": "base",
+      "symbol": "TEST99",
+      "in_scope": true,
+      "impl": "1bf939b634238b76",
+      "kind": "direct",
+      "size": 11532
+    },
+    "0x36cc44bd03d4a38dc90c2f8c546862d29375c634": {
+      "chain": "base",
+      "symbol": "GRNT6",
+      "in_scope": true,
+      "impl": "056abacda33c28e1",
+      "kind": "direct",
+      "size": 11532
+    },
+    "0xbaae9c75b0f05080af6f25ab180e8b491511ff35": {
+      "chain": "base",
+      "symbol": "GEF6",
+      "in_scope": true,
+      "impl": "056abacda33c28e1",
+      "kind": "direct",
+      "size": 11532
+    },
+    "0xbf7ec5f1f41f819a86df086cfce862f93d6e6760": {
+      "chain": "base",
+      "symbol": "FHCS",
+      "in_scope": true,
+      "impl": "056abacda33c28e1",
+      "kind": "direct",
+      "size": 11532
+    },
+    "0x264fb9bd0955ab33a6b8e5678c5064f5d6f92bac": {
+      "chain": "base",
+      "symbol": "GEFD",
+      "in_scope": true,
+      "impl": "056abacda33c28e1",
+      "kind": "direct",
+      "size": 11532
+    },
+    "0xb3e20bb458d04248336ce590c758f3ccf3cd3acf": {
+      "chain": "base",
+      "symbol": "GEFD6",
+      "in_scope": true,
+      "impl": "056abacda33c28e1",
+      "kind": "direct",
+      "size": 11532
+    },
+    "0xe23d9ce9c5084d07b162cdece69112ac751992d5": {
+      "chain": "base",
+      "symbol": "SEAS",
+      "in_scope": true,
+      "impl": "3339876b968c920d",
+      "kind": "direct",
+      "size": 11532
+    },
+    "0x5027d5460ebf25ae10b6ffef32746607a70e4e0e": {
+      "chain": "base",
+      "symbol": "AB26",
+      "in_scope": true,
+      "impl": "3339876b968c920d",
+      "kind": "direct",
+      "size": 11532
+    },
+    "0x59933d87370b818a44686a2b56701d994c8d7a8d": {
+      "chain": "base",
+      "symbol": "5000000",
+      "in_scope": true,
+      "impl": "1bf939b634238b76",
+      "kind": "direct",
+      "size": 11532
+    },
+    "0x9e178626ee1a97bad8ef9f74e2d9bc4cfc8b58af": {
+      "chain": "base",
+      "symbol": "SPT260726B",
+      "in_scope": true,
+      "impl": "5f623aa3e9743fab",
+      "kind": "erc1967-proxy",
+      "size": 122
+    },
+    "0x9e6dacd70dcd24fb4f20ad49981f920b99781a18": {
+      "chain": "base",
+      "symbol": "CADRE1001",
+      "in_scope": true,
+      "impl": "5f623aa3e9743fab",
+      "kind": "erc1967-proxy",
+      "size": 122
+    },
+    "0x04345cefdd9aaaafbd7d04c240c761bbb1884553": {
+      "chain": "base",
+      "symbol": "TRT001",
+      "in_scope": true,
+      "impl": "5f623aa3e9743fab",
+      "kind": "erc1967-proxy",
+      "size": 122
+    },
+    "0x17c810b0db076b44028bd03c9f27ebc8c89b748a": {
+      "chain": "base",
+      "symbol": "CADRE0100",
+      "in_scope": true,
+      "impl": "5f623aa3e9743fab",
+      "kind": "erc1967-proxy",
+      "size": 122
+    },
+    "0x89a21faee4faf7e8d3d95e7d1236b81db1ffa48b": {
+      "chain": "base",
+      "symbol": "TRT002",
+      "in_scope": true,
+      "impl": "5f623aa3e9743fab",
+      "kind": "erc1967-proxy",
+      "size": 122
+    },
+    "0x5ae6c43438a63e9fb6c2e7c97eb02316bcc45a14": {
+      "chain": "base",
+      "symbol": "T0727",
+      "in_scope": true,
+      "impl": "9d7d2c0c6712e1b0",
+      "kind": "direct",
+      "size": 5228
+    },
+    "0xe67d519b60c21778a01f2db5c9d96235e0303ebf": {
+      "chain": "base",
+      "symbol": "T0728AA",
+      "in_scope": true,
+      "impl": "7d3a813eeb3d36e1",
+      "kind": "direct",
+      "size": 11532
+    },
+    "0xcbf21e83314dbf20cd5c043d6390fe979b98d1fc": {
+      "chain": "base",
+      "symbol": "CADRE0090",
+      "in_scope": true,
+      "impl": "5f623aa3e9743fab",
+      "kind": "erc1967-proxy",
+      "size": 122
+    },
+    "0x201b78518457ecd5827f12d4704282065deab805": {
+      "chain": "base",
+      "symbol": "TEST",
+      "in_scope": true,
+      "impl": "5f623aa3e9743fab",
+      "kind": "erc1967-proxy",
+      "size": 122
+    },
+    "0xd8e7ecb4ca770756446e267a536c6fd582b5290f": {
+      "chain": "base",
+      "symbol": "PT253647",
+      "in_scope": true,
+      "impl": "5f623aa3e9743fab",
+      "kind": "erc1967-proxy",
+      "size": 122
+    },
+    "0x7f4e52cb2897f4ed040a11f3acae8c46c6fa9b13": {
+      "chain": "base",
+      "symbol": "PX254067",
+      "in_scope": true,
+      "impl": "5f623aa3e9743fab",
+      "kind": "erc1967-proxy",
+      "size": 122
+    },
+    "0xf0b1e14b141b2d51e699ce6f25afe6a900b715b8": {
+      "chain": "base",
+      "symbol": "SMFD",
+      "in_scope": true,
+      "impl": "3339876b968c920d",
+      "kind": "direct",
+      "size": 11532
+    },
+    "0x0f609265c92f688aff59f0730d041c0814552f01": {
+      "chain": "base",
+      "symbol": "CRAIL536450",
+      "in_scope": true,
+      "impl": "5f623aa3e9743fab",
+      "kind": "erc1967-proxy",
+      "size": 122
+    },
+    "0x7e9a1a0d5761cffe3e1ad7e0dfa7740f69889114": {
+      "chain": "base",
+      "symbol": "TESTRW3652",
+      "in_scope": true,
+      "impl": "5f623aa3e9743fab",
+      "kind": "erc1967-proxy",
+      "size": 122
+    },
+    "0xe0da6390f19fd79b125b5b19eee162033ba65d56": {
+      "chain": "base",
+      "symbol": "RUSDC625474",
+      "in_scope": false,
+      "impl": "8b124a24dfc2f2e2",
+      "kind": "direct",
+      "size": 6077
+    },
+    "0x410f96b402e6f07522dc70c3e76c972a7373006e": {
+      "chain": "base",
+      "symbol": "RUSDCW4316",
+      "in_scope": true,
+      "impl": "5f623aa3e9743fab",
+      "kind": "erc1967-proxy",
+      "size": 122
+    },
+    "0x01878c31ee73a7c1fe9b8db948c1d4f2022100aa": {
+      "chain": "base",
+      "symbol": "RUSDC628332",
+      "in_scope": false,
+      "impl": "8b124a24dfc2f2e2",
+      "kind": "direct",
+      "size": 6077
+    },
+    "0x036bcfeb3cfe93dfc47f5a935d7f663b99acab1e": {
+      "chain": "base",
+      "symbol": "KUSDC",
+      "in_scope": true,
+      "impl": "5f623aa3e9743fab",
+      "kind": "erc1967-proxy",
+      "size": 122
+    },
+    "0x86de59798ba08b418c7bbc6c39386ea7ef84e77d": {
+      "chain": "base",
+      "symbol": "VTB001",
+      "in_scope": true,
+      "impl": "5f623aa3e9743fab",
+      "kind": "erc1967-proxy",
+      "size": 122
+    },
+    "0xc83687452e08f6c0f52516eb7df2e880cb1a20fe": {
+      "chain": "base",
+      "symbol": "VYL",
+      "in_scope": true,
+      "impl": "5f623aa3e9743fab",
+      "kind": "erc1967-proxy",
+      "size": 122
+    },
+    "0x54e7955b80a8eedb2f65a8ed32d4a0b3e390d4bf": {
+      "chain": "base",
+      "symbol": "CLB03",
+      "in_scope": true,
+      "impl": "5f623aa3e9743fab",
+      "kind": "erc1967-proxy",
+      "size": 122
+    },
+    "0xe6858574f60a1208b08839e4fa1c8da5c4f2052f": {
+      "chain": "base",
+      "symbol": "NOTE",
+      "in_scope": true,
+      "impl": "c3bff86b7533a259",
+      "kind": "direct",
+      "size": 4787
+    },
+    "0x249be8abf7f9a9d196e3816601124c2b95d450d0": {
+      "chain": "base",
+      "symbol": "KPRU26055",
+      "in_scope": true,
+      "impl": "5f623aa3e9743fab",
+      "kind": "erc1967-proxy",
+      "size": 122
+    },
+    "0x3c3979bdb613fd3b65cfd59bdfd7f9d9530240d7": {
+      "chain": "base",
+      "symbol": "NOTEAIQI",
+      "in_scope": true,
+      "impl": "eac6f5166cdf1f3f",
+      "kind": "direct",
+      "size": 5162
+    },
+    "0x979b2c1c228098e33f5427c9c567046da3309087": {
+      "chain": "base",
+      "symbol": "NOTEICPW",
+      "in_scope": true,
+      "impl": "752064ec2bf74619",
+      "kind": "direct",
+      "size": 5162
+    },
+    "0x76da25dd3f6a60784d961b916eaf91dacfac5022": {
+      "chain": "base",
+      "symbol": "NOTEG506",
+      "in_scope": true,
+      "impl": "8b212773fc603d4d",
+      "kind": "direct",
+      "size": 5162
+    },
+    "0xb152641dac03909e0cbf4739c4a88d47872f2f73": {
+      "chain": "base",
+      "symbol": "NOTEU2II",
+      "in_scope": true,
+      "impl": "461dedbd972e15f7",
+      "kind": "direct",
+      "size": 5162
+    },
+    "0x203adbbfd058fee2cb0814346f716dc559de0d77": {
+      "chain": "base",
+      "symbol": "NOTE24IZ",
+      "in_scope": true,
+      "impl": "4d213226b65a94bc",
+      "kind": "direct",
+      "size": 5162
+    },
+    "0xe91425e3c244aee3cd940eca7548cff010b20828": {
+      "chain": "base",
+      "symbol": "aJPYC",
+      "in_scope": true,
+      "impl": "5f623aa3e9743fab",
+      "kind": "erc1967-proxy",
+      "size": 122
+    },
+    "0xc4d91b769f0bd8af2bf7f02862cd233e62c139d4": {
+      "chain": "base",
+      "symbol": "JPYC",
+      "in_scope": false,
+      "impl": "a4f6f30a7b5a8e22",
+      "kind": "direct",
+      "size": 2112
+    },
+    "0xeab76387be6da08e44e045bdd0b360597331ab4d": {
+      "chain": "base",
+      "symbol": "aFLR",
+      "in_scope": true,
+      "impl": "5f623aa3e9743fab",
+      "kind": "erc1967-proxy",
+      "size": 122
+    },
+    "0x1400ddf864a0a9162c4bd1a2337ea2b43ccbf801": {
+      "chain": "base",
+      "symbol": "VBMCP01",
+      "in_scope": true,
+      "impl": "5f623aa3e9743fab",
+      "kind": "erc1967-proxy",
+      "size": 122
+    },
+    "0x55738fb2a5fadea159d9ae2f66a35dd65370fd68": {
+      "chain": "base",
+      "symbol": "VBMCP02",
+      "in_scope": true,
+      "impl": "5f623aa3e9743fab",
+      "kind": "erc1967-proxy",
+      "size": 122
+    },
+    "0x1749ab3ff495462139ae72b639ff7ff8fea5144e": {
+      "chain": "base",
+      "symbol": "VBAPX02",
+      "in_scope": true,
+      "impl": "5f623aa3e9743fab",
+      "kind": "erc1967-proxy",
+      "size": 122
+    },
+    "0xfa8c79b6491c9b5a56c2464d84dc0a90daa54006": {
+      "chain": "base",
+      "symbol": "VBCAM02",
+      "in_scope": true,
+      "impl": "5f623aa3e9743fab",
+      "kind": "erc1967-proxy",
+      "size": 122
+    },
+    "0xdb8a28d56f2c09bc0e191e3338cd6c362ec801aa": {
+      "chain": "base",
+      "symbol": "VBNMA01",
+      "in_scope": true,
+      "impl": "5f623aa3e9743fab",
+      "kind": "erc1967-proxy",
+      "size": 122
+    },
+    "0xa972f84c11bd1e15af3b417bf6018e853096e990": {
+      "chain": "base",
+      "symbol": "VBNMA02",
+      "in_scope": true,
+      "impl": "5f623aa3e9743fab",
+      "kind": "erc1967-proxy",
+      "size": 122
+    },
+    "0x83a691eeda1b7f89ebe54403bbf18a5500f77c8b": {
+      "chain": "base",
+      "symbol": "VBCWT01",
+      "in_scope": true,
+      "impl": "5f623aa3e9743fab",
+      "kind": "erc1967-proxy",
+      "size": 122
+    },
+    "0xaef6b2899447d0c151a56b6f0e006503b51e3798": {
+      "chain": "base",
+      "symbol": "VBCWT02",
+      "in_scope": true,
+      "impl": "5f623aa3e9743fab",
+      "kind": "erc1967-proxy",
+      "size": 122
+    },
+    "0x647b6f324b4cda38f5998e3bdbddc5b21d2952cc": {
+      "chain": "base",
+      "symbol": "VBHMH01",
+      "in_scope": true,
+      "impl": "5f623aa3e9743fab",
+      "kind": "erc1967-proxy",
+      "size": 122
+    },
+    "0x78894085571f6f2918e35083925963639f4dd529": {
+      "chain": "base",
+      "symbol": "VBSAT01",
+      "in_scope": true,
+      "impl": "5f623aa3e9743fab",
+      "kind": "erc1967-proxy",
+      "size": 122
+    },
+    "0xaa59ada22f55dd7488e74738fccf0d0262501ba4": {
+      "chain": "base",
+      "symbol": "VBAPP01",
+      "in_scope": true,
+      "impl": "5f623aa3e9743fab",
+      "kind": "erc1967-proxy",
+      "size": 122
+    },
+    "0xd97a8c0c2e9a264a62783f4722cac448096d977a": {
+      "chain": "base",
+      "symbol": "VBAPP02",
+      "in_scope": true,
+      "impl": "5f623aa3e9743fab",
+      "kind": "erc1967-proxy",
+      "size": 122
+    },
+    "0xf4d34a9979cdd9afbdbd631a259f4ba298022ce4": {
+      "chain": "base",
+      "symbol": "VBKET01",
+      "in_scope": true,
+      "impl": "5f623aa3e9743fab",
+      "kind": "erc1967-proxy",
+      "size": 122
+    },
+    "0xd2b7955ab0dbe12b4c0a8cb7618f8b8725c05243": {
+      "chain": "base",
+      "symbol": "VBKET02",
+      "in_scope": true,
+      "impl": "5f623aa3e9743fab",
+      "kind": "erc1967-proxy",
+      "size": 122
+    },
+    "0x7d7a5b2240c30a4031dc7eb3cb35b72600508572": {
+      "chain": "base",
+      "symbol": "TIER995534",
+      "in_scope": true,
+      "impl": "5f623aa3e9743fab",
+      "kind": "erc1967-proxy",
+      "size": 122
+    },
+    "0xdac831897cf9cbac774459f34453391e3e50eb16": {
+      "chain": "base",
+      "symbol": "VBTIER9318",
+      "in_scope": true,
+      "impl": "5f623aa3e9743fab",
+      "kind": "erc1967-proxy",
+      "size": 122
+    },
+    "0x25564b7f02abf39e4eb7f39b97beff3dc96f7bc8": {
+      "chain": "base",
+      "symbol": "VBT501364",
+      "in_scope": true,
+      "impl": "5f623aa3e9743fab",
+      "kind": "erc1967-proxy",
+      "size": 122
+    },
+    "0x4fff16b2135e67a49901e399670e329826a12e6d": {
+      "chain": "base",
+      "symbol": "VBT991364",
+      "in_scope": true,
+      "impl": "5f623aa3e9743fab",
+      "kind": "erc1967-proxy",
+      "size": 122
+    },
+    "0x77dd0b4637aaf5073f068c7fca253d21bbb170d6": {
+      "chain": "base",
+      "symbol": "VBCC19731",
+      "in_scope": true,
+      "impl": "5f623aa3e9743fab",
+      "kind": "erc1967-proxy",
+      "size": 122
+    },
+    "0x62f791e4fa11094c97bf18f8fd8b749900a420e4": {
+      "chain": "base",
+      "symbol": "VBMCP01B",
+      "in_scope": true,
+      "impl": "5f623aa3e9743fab",
+      "kind": "erc1967-proxy",
+      "size": 122
+    },
+    "0x6f39801425b783fb07fad02603e17df3fc429d02": {
+      "chain": "base",
+      "symbol": "VBMCP02B",
+      "in_scope": true,
+      "impl": "5f623aa3e9743fab",
+      "kind": "erc1967-proxy",
+      "size": 122
+    },
+    "0x8282b83b36bb29653dd90f79833ba33042ccd269": {
+      "chain": "base",
+      "symbol": "VBAPX01B",
+      "in_scope": true,
+      "impl": "5f623aa3e9743fab",
+      "kind": "erc1967-proxy",
+      "size": 122
+    },
+    "0x40dfd083306fcebd93cfb6d23fca7b324b97bbbe": {
+      "chain": "base",
+      "symbol": "VBAPX02B",
+      "in_scope": true,
+      "impl": "5f623aa3e9743fab",
+      "kind": "erc1967-proxy",
+      "size": 122
+    },
+    "0xf1254cf560fc1f32a8885139da7a302accae32c4": {
+      "chain": "base",
+      "symbol": "VBCAM01B",
+      "in_scope": true,
+      "impl": "5f623aa3e9743fab",
+      "kind": "erc1967-proxy",
+      "size": 122
+    },
+    "0xa303d336aced93258db2e7b2b8f4f04cb718eeb8": {
+      "chain": "base",
+      "symbol": "VBCAM02B",
+      "in_scope": true,
+      "impl": "5f623aa3e9743fab",
+      "kind": "erc1967-proxy",
+      "size": 122
+    },
+    "0x065d7b15389dbb0af4b94e429d56164a2b057795": {
+      "chain": "base",
+      "symbol": "VBNMA01B",
+      "in_scope": true,
+      "impl": "5f623aa3e9743fab",
+      "kind": "erc1967-proxy",
+      "size": 122
+    },
+    "0x49c4728ef3b479bfc75cb152429d1d0433cff0e8": {
+      "chain": "base",
+      "symbol": "VBNMA02B",
+      "in_scope": true,
+      "impl": "5f623aa3e9743fab",
+      "kind": "erc1967-proxy",
+      "size": 122
+    },
+    "0x162a3caf4ec7a04db58b126f935d18ad3d0d01ba": {
+      "chain": "base",
+      "symbol": "VBNMA03B",
+      "in_scope": true,
+      "impl": "5f623aa3e9743fab",
+      "kind": "erc1967-proxy",
+      "size": 122
+    },
+    "0xfea6524587f93a2c2d15781628418ae40beddf73": {
+      "chain": "base",
+      "symbol": "VBCWT01B",
+      "in_scope": true,
+      "impl": "5f623aa3e9743fab",
+      "kind": "erc1967-proxy",
+      "size": 122
+    },
+    "0xebe3e6a5c8d3b6aaab2b457685a8f68a75dc8967": {
+      "chain": "base",
+      "symbol": "VBCWT02B",
+      "in_scope": true,
+      "impl": "5f623aa3e9743fab",
+      "kind": "erc1967-proxy",
+      "size": 122
+    },
+    "0xbbadcc82a0f9cd004b7cf3b3b76eec96b970575c": {
+      "chain": "base",
+      "symbol": "VBHMH01B",
+      "in_scope": true,
+      "impl": "5f623aa3e9743fab",
+      "kind": "erc1967-proxy",
+      "size": 122
+    },
+    "0xeb4669405cfb1efae01db7877bd6f5a8129343b1": {
+      "chain": "base",
+      "symbol": "VBAPP01B",
+      "in_scope": true,
+      "impl": "5f623aa3e9743fab",
+      "kind": "erc1967-proxy",
+      "size": 122
+    },
+    "0x2b9155c858748a91a5792357340323b4999ef49c": {
+      "chain": "base",
+      "symbol": "VBAPP02B",
+      "in_scope": true,
+      "impl": "5f623aa3e9743fab",
+      "kind": "erc1967-proxy",
+      "size": 122
+    },
+    "0x9863e351596e9a5242d0bec8794b11d6d3876322": {
+      "chain": "base",
+      "symbol": "VBKET01B",
+      "in_scope": true,
+      "impl": "5f623aa3e9743fab",
+      "kind": "erc1967-proxy",
+      "size": 122
+    },
+    "0x74854e993c2fc2b97d239c25f9516af3b0627d8f": {
+      "chain": "base",
+      "symbol": "VBKET02B",
+      "in_scope": true,
+      "impl": "5f623aa3e9743fab",
+      "kind": "erc1967-proxy",
+      "size": 122
+    },
+    "0xa765f4c0d37e8e135368e0053ebc65cbd1e61284": {
+      "chain": "base",
+      "symbol": "VBOSA01B",
+      "in_scope": true,
+      "impl": "5f623aa3e9743fab",
+      "kind": "erc1967-proxy",
+      "size": 122
+    },
+    "0x66a0bc45a960d7759a782ddbad43c51b16c5e27b": {
+      "chain": "base",
+      "symbol": "VBSAT01BX",
+      "in_scope": true,
+      "impl": "5f623aa3e9743fab",
+      "kind": "erc1967-proxy",
+      "size": 122
+    },
+    "0xd1ac407fe35aae353271c97e2bc0c46a77027711": {
+      "chain": "base",
+      "symbol": "NOTEALNE",
+      "in_scope": true,
+      "impl": "5990ea14f1ff96b8",
+      "kind": "direct",
+      "size": 5162
+    },
+    "0x660abb9ddd3a22c94c053d91c0bd9defc519476b": {
+      "chain": "base",
+      "symbol": "UNL001B",
+      "in_scope": true,
+      "impl": "5f623aa3e9743fab",
+      "kind": "erc1967-proxy",
+      "size": 122
+    },
+    "0x47a0fd31a568f7a340f309c5a1f2b18a3492a83e": {
+      "chain": "base",
+      "symbol": "KREST",
+      "in_scope": true,
+      "impl": "2ad629807afd20f9",
+      "kind": "direct",
+      "size": 4587
+    },
+    "0x4f868be335664e475323263f7fc9322823c14579": {
+      "chain": "base",
+      "symbol": "ULB5543B",
+      "in_scope": true,
+      "impl": "5f623aa3e9743fab",
+      "kind": "erc1967-proxy",
+      "size": 122
+    },
+    "0x3c4c86a467db3cdef83a61e5538ace1a86ff0b88": {
+      "chain": "base",
+      "symbol": "ULB5889B",
+      "in_scope": true,
+      "impl": "5f623aa3e9743fab",
+      "kind": "erc1967-proxy",
+      "size": 122
+    },
+    "0x6b70a81e010d8cefe7c44701e490337661785644": {
+      "chain": "base",
+      "symbol": "cBOND",
+      "in_scope": true,
+      "impl": "beaaf945f3151a7c",
+      "kind": "direct",
+      "size": 7323
+    },
+    "0x32768723ddf97d1ef3fcc35ac35d1d661be885a4": {
+      "chain": "base",
+      "symbol": "UNLBUNIVB",
+      "in_scope": true,
+      "impl": "5f623aa3e9743fab",
+      "kind": "erc1967-proxy",
+      "size": 122
+    },
+    "0x6f4a0efe923fd35434fbc564654550467613ee5f": {
+      "chain": "bsc",
+      "symbol": "usdc",
+      "in_scope": false,
+      "impl": "66b3d011b240f925",
+      "kind": "direct",
+      "size": 16328
+    },
+    "0xe98ddfade9e07c60aa667b20426f00df7cd6dfc1": {
+      "chain": "bsc",
+      "symbol": "usdt",
+      "in_scope": false,
+      "impl": "24d0ee5ae6456e9e",
+      "kind": "direct",
+      "size": 11369
+    },
+    "0x8e74d3e3ab086152ba58276f6376f7b9fba54d27": {
+      "chain": "bsc",
+      "symbol": "ausdc",
+      "in_scope": true,
+      "impl": "78bdd43dfea44d28",
+      "kind": "erc1967-proxy",
+      "size": 122
+    },
+    "0x52cef369b14e65fc230c3f60da4c2328cb1f233d": {
+      "chain": "bsc",
+      "symbol": "ausdt",
+      "in_scope": true,
+      "impl": "78bdd43dfea44d28",
+      "kind": "erc1967-proxy",
+      "size": 122
+    },
+    "0x5086d5557df24631b64c13c5af7966134a5cc432": {
+      "chain": "bsc",
+      "symbol": "bUSDC",
+      "in_scope": true,
+      "impl": "78bdd43dfea44d28",
+      "kind": "erc1967-proxy",
+      "size": 122
+    },
+    "0xd7a43ff981c685299e8e4334f80ca8c6a036874e": {
+      "chain": "bsc",
+      "symbol": "TT10",
+      "in_scope": true,
+      "impl": "7b7b68b79670d213",
+      "kind": "direct",
+      "size": 8004
+    },
+    "0xcc5a9228a99520a95d8910d78fff31c3d0a483fb": {
+      "chain": "bsc",
+      "symbol": "FEFE",
+      "in_scope": true,
+      "impl": "0e39e3cdb1e600cb",
+      "kind": "direct",
+      "size": 8957
+    },
+    "0xf3b9fa48aa249a4032d0b2a4899048ccb92d1a96": {
+      "chain": "ethereum",
+      "symbol": "usdc",
+      "in_scope": false,
+      "impl": "49b9e3d0d85a6236",
+      "kind": "direct",
+      "size": 2241
+    },
+    "0xdae5fbcec935ac14195cd377bbc0672c72af93d6": {
+      "chain": "ethereum",
+      "symbol": "usdt",
+      "in_scope": false,
+      "impl": "49b9e3d0d85a6236",
+      "kind": "direct",
+      "size": 2241
+    },
+    "0xb5f430ea34d743694a4bf12f8d5917d7668232b7": {
+      "chain": "polygon",
+      "symbol": "ausdt",
+      "in_scope": true,
+      "impl": "78bdd43dfea44d28",
+      "kind": "erc1967-proxy",
+      "size": 122
+    },
+    "0x443f74373f3c69f5f6fcd3057d6f9dc315c866f5": {
+      "chain": "ethereum",
+      "symbol": "oUSD",
+      "in_scope": true,
+      "impl": "cc2c31270a228c66",
+      "kind": "direct",
+      "size": 6362
+    },
+    "0xa678e08a9e6155a11d1df3f82a22a66276b2a9ef": {
+      "chain": "ethereum",
+      "symbol": "NGB2026",
+      "in_scope": true,
+      "impl": "61e45e26d371005a",
+      "kind": "erc1967-proxy",
+      "size": 122
+    },
+    "0x52d0f0dcde5a0590faf9a5fc6183b6ff9a55946e": {
+      "chain": "ethereum",
+      "symbol": "LIC4CD4D43EE",
+      "in_scope": true,
+      "impl": "61e45e26d371005a",
+      "kind": "erc1967-proxy",
+      "size": 122
+    },
+    "0xc71a80d0ea6621c80ce27afaee291b12917f4237": {
+      "chain": "ethereum",
+      "symbol": "LIC5AB0FF3AB",
+      "in_scope": true,
+      "impl": "61e45e26d371005a",
+      "kind": "erc1967-proxy",
+      "size": 122
+    },
+    "0x972c94e22b07f475b86b0574785cce40795e7ad3": {
+      "chain": "ethereum",
+      "symbol": "LIC5AB0F265B",
+      "in_scope": true,
+      "impl": "61e45e26d371005a",
+      "kind": "erc1967-proxy",
+      "size": 122
+    },
+    "0xc7ce7f96b92ec7fdf13d16e5448c092a8f0743ad": {
+      "chain": "ethereum",
+      "symbol": "BND525123",
+      "in_scope": true,
+      "impl": "61e45e26d371005a",
+      "kind": "erc1967-proxy",
+      "size": 122
+    },
+    "0x6512f8c28172944c7e646f1596d7507b0b21f727": {
+      "chain": "hashkey",
+      "symbol": "usdc",
+      "in_scope": false,
+      "impl": "035281a6b829992d",
+      "kind": "direct",
+      "size": 2200
+    },
+    "0xa8924cc7f8eb8ee4e08926867027de3ee4cdcf07": {
+      "chain": "polygon",
+      "symbol": "usdt",
+      "in_scope": false,
+      "impl": "035281a6b829992d",
+      "kind": "direct",
+      "size": 2200
+    },
+    "0x1aca6cf37b26948cbc86ddd5fda43fb610533ba0": {
+      "chain": "hashkey",
+      "symbol": "eqwewqewq",
+      "in_scope": false,
+      "impl": "78bdd43dfea44d28",
+      "kind": "erc1967-proxy",
+      "size": 122
+    },
+    "0xa340265ee6bb2058cbb3505666c651f7583196e5": {
+      "chain": "hashkey",
+      "symbol": "ZOE",
+      "in_scope": true,
+      "impl": "78bdd43dfea44d28",
+      "kind": "erc1967-proxy",
+      "size": 122
+    },
+    "0x534b2f3a21130d7a60830c2df862319e593943a3": {
+      "chain": "monad",
+      "symbol": "usdc",
+      "in_scope": false,
+      "impl": "59ee2c4eafa17258",
+      "kind": "direct",
+      "size": 1798
+    },
+    "0x6cba1135f61ba24867ef125efca46fc7f9fda835": {
+      "chain": "monad",
+      "symbol": "SPT0001",
+      "in_scope": true,
+      "impl": "5f74a8dcb60e352f",
+      "kind": "erc1967-proxy",
+      "size": 122
+    },
+    "0x9e699bdaf6cedeb7ca2417574a9f64cdea4f3d1a": {
+      "chain": "monad",
+      "symbol": "mXAUt0",
+      "in_scope": true,
+      "impl": "5f74a8dcb60e352f",
+      "kind": "erc1967-proxy",
+      "size": 122
+    },
+    "0x267c086e387a0fc9835a6a372f27795ff3af5b83": {
+      "chain": "monad",
+      "symbol": "mCETES",
+      "in_scope": true,
+      "impl": "5f74a8dcb60e352f",
+      "kind": "erc1967-proxy",
+      "size": 122
+    },
+    "0xf20b0fb563a94d095dbc8d1ed084dac3f3253a92": {
+      "chain": "monad",
+      "symbol": "mSYRUP",
+      "in_scope": true,
+      "impl": "5f74a8dcb60e352f",
+      "kind": "erc1967-proxy",
+      "size": 122
+    },
+    "0x1021e5ffac9a9e6e01d34eef9198fe68d597c998": {
+      "chain": "monad",
+      "symbol": "mEURW",
+      "in_scope": true,
+      "impl": "5f74a8dcb60e352f",
+      "kind": "erc1967-proxy",
+      "size": 122
+    },
+    "0xe7d2777603d82cf002278c8ada2498743e5e2ec1": {
+      "chain": "monad",
+      "symbol": "CCUSD2",
+      "in_scope": true,
+      "impl": "5f74a8dcb60e352f",
+      "kind": "erc1967-proxy",
+      "size": 122
+    },
+    "0x33115981004ae5ae1cc0fe068a4f1a171cbe78e8": {
+      "chain": "monad",
+      "symbol": "CAD",
+      "in_scope": true,
+      "impl": "5f74a8dcb60e352f",
+      "kind": "erc1967-proxy",
+      "size": 122
+    },
+    "0x0e0d08c6d00b7e83084b577f9a6874be439e6d00": {
+      "chain": "monad",
+      "symbol": "SPTFIX0728",
+      "in_scope": true,
+      "impl": "5f74a8dcb60e352f",
+      "kind": "erc1967-proxy",
+      "size": 122
+    },
+    "0x5fd11c324f6441570c8ad3a809f88b6f73dd8a57": {
+      "chain": "monad",
+      "symbol": "CA",
+      "in_scope": true,
+      "impl": "5f74a8dcb60e352f",
+      "kind": "erc1967-proxy",
+      "size": 122
+    },
+    "0xc59023e18ef95bab4d1f056176513c121dc42c94": {
+      "chain": "monad",
+      "symbol": "test",
+      "in_scope": true,
+      "impl": "5f74a8dcb60e352f",
+      "kind": "erc1967-proxy",
+      "size": 122
+    },
+    "0x1a3225eb4d5eb81fcffd9cf5b554cfa3d02bad40": {
+      "chain": "monad",
+      "symbol": "CWUSD",
+      "in_scope": true,
+      "impl": "5f74a8dcb60e352f",
+      "kind": "erc1967-proxy",
+      "size": 122
+    },
+    "0x56bc7d32d09e52e8091ede433dbaab554401ace6": {
+      "chain": "monad",
+      "symbol": "CWRS01",
+      "in_scope": true,
+      "impl": "5f74a8dcb60e352f",
+      "kind": "erc1967-proxy",
+      "size": 122
+    },
+    "0x66f706d1dc820cf09eba5359ce9acd0d290bc17b": {
+      "chain": "monad",
+      "symbol": "MINV01",
+      "in_scope": true,
+      "impl": "5f74a8dcb60e352f",
+      "kind": "erc1967-proxy",
+      "size": 122
+    },
+    "0x45ffb672188008ca942e08c85d93d460948ebdec": {
+      "chain": "monad",
+      "symbol": "CWRS02",
+      "in_scope": true,
+      "impl": "5f74a8dcb60e352f",
+      "kind": "erc1967-proxy",
+      "size": 122
+    },
+    "0x0edd0c78ec0538ffc5486fd51364ea69c4d82f36": {
+      "chain": "monad",
+      "symbol": "CWRS03",
+      "in_scope": true,
+      "impl": "5f74a8dcb60e352f",
+      "kind": "erc1967-proxy",
+      "size": 122
+    },
+    "0x68d4b25b38f2549fd678a05f71821027f0592bf2": {
+      "chain": "monad",
+      "symbol": "CVN",
+      "in_scope": true,
+      "impl": "5f74a8dcb60e352f",
+      "kind": "erc1967-proxy",
+      "size": 122
+    },
+    "0xd4590e69be30f8c5e25e5bceba0a1802ead103d4": {
+      "chain": "monad",
+      "symbol": "CSB1409",
+      "in_scope": true,
+      "impl": "5f74a8dcb60e352f",
+      "kind": "erc1967-proxy",
+      "size": 122
+    },
+    "0xd3964be7ec1bce73d2d32bea336f618cbf80cbe2": {
+      "chain": "monad",
+      "symbol": "CSB145559",
+      "in_scope": true,
+      "impl": "5f74a8dcb60e352f",
+      "kind": "erc1967-proxy",
+      "size": 122
+    },
+    "0xbae642890988c3ef56e77fb041afd847a6131d64": {
+      "chain": "monad",
+      "symbol": "TLNB",
+      "in_scope": true,
+      "impl": "5f74a8dcb60e352f",
+      "kind": "erc1967-proxy",
+      "size": 122
+    },
+    "0x5813d568ebfc92f2610aa676896d05a6d68436cb": {
+      "chain": "monad",
+      "symbol": "CRAIL4791",
+      "in_scope": true,
+      "impl": "5f74a8dcb60e352f",
+      "kind": "erc1967-proxy",
+      "size": 122
+    },
+    "0x27e2f8eccc535b25c8366e6862b6fd3d9e83ef4e": {
+      "chain": "monad",
+      "symbol": "TLNCASH",
+      "in_scope": true,
+      "impl": "5f74a8dcb60e352f",
+      "kind": "erc1967-proxy",
+      "size": 122
+    },
+    "0x9262c5fda15665d02dac9d8b6df02903be77375f": {
+      "chain": "monad",
+      "symbol": "ASSAYUSD",
+      "in_scope": true,
+      "impl": "5f74a8dcb60e352f",
+      "kind": "erc1967-proxy",
+      "size": 122
+    },
+    "0x8602d979accfa6c089fec00519891b475c4a4412": {
+      "chain": "monad",
+      "symbol": "mUSDCA2M282",
+      "in_scope": true,
+      "impl": "5f74a8dcb60e352f",
+      "kind": "erc1967-proxy",
+      "size": 122
+    },
+    "0x4727a40d36cda8505c42cafaad262bcf22abaeeb": {
+      "chain": "monad",
+      "symbol": "CLDT01",
+      "in_scope": true,
+      "impl": "5f74a8dcb60e352f",
+      "kind": "erc1967-proxy",
+      "size": 122
+    },
+    "0x16e5480790e4cb9fcb42a023766e67723ea97de5": {
+      "chain": "monad",
+      "symbol": "RUSDC623663",
+      "in_scope": true,
+      "impl": "8b124a24dfc2f2e2",
+      "kind": "direct",
+      "size": 6077
+    },
+    "0x42fb845de7bbed181819af1747bb36f5850cfcb3": {
+      "chain": "monad",
+      "symbol": "LGCPROP1",
+      "in_scope": true,
+      "impl": "5f74a8dcb60e352f",
+      "kind": "erc1967-proxy",
+      "size": 122
+    },
+    "0x43ad32d181b0b673cb782d8e379b3dfff4dacfdc": {
+      "chain": "monad",
+      "symbol": "RCP342535",
+      "in_scope": true,
+      "impl": "5f74a8dcb60e352f",
+      "kind": "erc1967-proxy",
+      "size": 122
+    },
+    "0xf0973ba19952236feafbdc5291fe08f751354254": {
+      "chain": "monad",
+      "symbol": "MUBOND",
+      "in_scope": true,
+      "impl": "5f74a8dcb60e352f",
+      "kind": "erc1967-proxy",
+      "size": 122
+    },
+    "0x8edce92b31494b3ea5de8cae376b22900c19f44e": {
+      "chain": "monad",
+      "symbol": "AAFAL",
+      "in_scope": true,
+      "impl": "5f74a8dcb60e352f",
+      "kind": "erc1967-proxy",
+      "size": 122
+    },
+    "0x7a33e03b10268ffdb50e562721b092bc0cb793f9": {
+      "chain": "monad",
+      "symbol": "RWRN01",
+      "in_scope": true,
+      "impl": "5f74a8dcb60e352f",
+      "kind": "erc1967-proxy",
+      "size": 122
+    },
+    "0xdaa42e5c1a8b9724f499729609f166b0d140ec18": {
+      "chain": "monad",
+      "symbol": "CLNOTE02",
+      "in_scope": true,
+      "impl": "5f74a8dcb60e352f",
+      "kind": "erc1967-proxy",
+      "size": 122
+    },
+    "0x2784aabf69387481103dd80aad32357049dd51dd": {
+      "chain": "monad",
+      "symbol": "CLNOTE03",
+      "in_scope": true,
+      "impl": "5f74a8dcb60e352f",
+      "kind": "erc1967-proxy",
+      "size": 122
+    },
+    "0x13adf50039db284b380f06fd4be0061c30a92c96": {
+      "chain": "monad",
+      "symbol": "CLLAT01",
+      "in_scope": true,
+      "impl": "5f74a8dcb60e352f",
+      "kind": "erc1967-proxy",
+      "size": 122
+    },
+    "0x23b054ba1ef9caaadc195fef416ca12853d0c02a": {
+      "chain": "monad",
+      "symbol": "CLBATCH01",
+      "in_scope": true,
+      "impl": "5f74a8dcb60e352f",
+      "kind": "erc1967-proxy",
+      "size": 122
+    },
+    "0x32b22ba013c3ba0c721a5b184898afe2ffb11839": {
+      "chain": "monad",
+      "symbol": "CLBATCH03",
+      "in_scope": true,
+      "impl": "5f74a8dcb60e352f",
+      "kind": "erc1967-proxy",
+      "size": 122
+    },
+    "0xe468bace878b5b9159ffe248dff3be155b84da08": {
+      "chain": "monad",
+      "symbol": "KLYG",
+      "in_scope": true,
+      "impl": "5f74a8dcb60e352f",
+      "kind": "erc1967-proxy",
+      "size": 122
+    },
+    "0xdff72480344d28ca7d9242ce80b9c61fd8af8b7e": {
+      "chain": "monad",
+      "symbol": "CVN233A1BE01",
+      "in_scope": true,
+      "impl": "5f74a8dcb60e352f",
+      "kind": "erc1967-proxy",
+      "size": 122
+    },
+    "0xe821f58b1f393a46cc3cd9ba420a19c2ef62a2ec": {
+      "chain": "monad",
+      "symbol": "CVN173AA2B7D",
+      "in_scope": true,
+      "impl": "5f74a8dcb60e352f",
+      "kind": "erc1967-proxy",
+      "size": 122
+    },
+    "0x48b84eb8e24663a3b9c68a94d60a4569cfbe83b8": {
+      "chain": "monad",
+      "symbol": "PNGB01",
+      "in_scope": true,
+      "impl": "5f74a8dcb60e352f",
+      "kind": "erc1967-proxy",
+      "size": 122
+    },
+    "0x71b7a9a904c83e25e2ace9792155ce443beab5df": {
+      "chain": "monad",
+      "symbol": "HTT3810",
+      "in_scope": true,
+      "impl": "5f74a8dcb60e352f",
+      "kind": "erc1967-proxy",
+      "size": 122
+    },
+    "0xa5c7a8b9faa4f3df00f10cec8746699d7a900e49": {
+      "chain": "monad",
+      "symbol": "HUSDE2",
+      "in_scope": true,
+      "impl": "5f74a8dcb60e352f",
+      "kind": "erc1967-proxy",
+      "size": 122
+    },
+    "0xf33b6587f30ed1be5346dce041c01c6fb7310d58": {
+      "chain": "monad",
+      "symbol": "EN472118",
+      "in_scope": true,
+      "impl": "5f74a8dcb60e352f",
+      "kind": "erc1967-proxy",
+      "size": 122
+    },
+    "0x73bc94ceed0fd7f1052d79bf181f685b2d4b246b": {
+      "chain": "monad",
+      "symbol": "VMON42027",
+      "in_scope": true,
+      "impl": "5f74a8dcb60e352f",
+      "kind": "erc1967-proxy",
+      "size": 122
+    },
+    "0x3db7f8e2672ff348bbd5ab27d873d012968c2bf7": {
+      "chain": "monad",
+      "symbol": "hUSD",
+      "in_scope": true,
+      "impl": "5f74a8dcb60e352f",
+      "kind": "erc1967-proxy",
+      "size": 122
+    },
+    "0x8b446f35763a56ca84168e31603cb46f08540821": {
+      "chain": "monad",
+      "symbol": "hNVDA",
+      "in_scope": true,
+      "impl": "5f74a8dcb60e352f",
+      "kind": "erc1967-proxy",
+      "size": 122
+    },
+    "0xbe2a4b87a9386c6c550533a3cb25360857215c51": {
+      "chain": "monad",
+      "symbol": "hAAPL",
+      "in_scope": true,
+      "impl": "5f74a8dcb60e352f",
+      "kind": "erc1967-proxy",
+      "size": 122
+    },
+    "0x2bc85652d9b904b1e1daaba50df5cdf75bb51af7": {
+      "chain": "monad",
+      "symbol": "hMSFT",
+      "in_scope": true,
+      "impl": "5f74a8dcb60e352f",
+      "kind": "erc1967-proxy",
+      "size": 122
+    },
+    "0x7d1b4bfff14a7f6f46eedb928028bcc0b21f3122": {
+      "chain": "monad",
+      "symbol": "hAMZN",
+      "in_scope": true,
+      "impl": "5f74a8dcb60e352f",
+      "kind": "erc1967-proxy",
+      "size": 122
+    },
+    "0x7c5a9590ac5221cdb1a3957bb2e4fdbf6b4d2aa8": {
+      "chain": "monad",
+      "symbol": "hGOOGL",
+      "in_scope": true,
+      "impl": "5f74a8dcb60e352f",
+      "kind": "erc1967-proxy",
+      "size": 122
+    },
+    "0xd9d0564cc2f9fd4db3e11b21d48686ef59f8fe04": {
+      "chain": "monad",
+      "symbol": "hMETA",
+      "in_scope": true,
+      "impl": "5f74a8dcb60e352f",
+      "kind": "erc1967-proxy",
+      "size": 122
+    },
+    "0x88ce2b275e76209ff6c891faab03b766fdd1e19b": {
+      "chain": "monad",
+      "symbol": "hAMD",
+      "in_scope": true,
+      "impl": "5f74a8dcb60e352f",
+      "kind": "erc1967-proxy",
+      "size": 122
+    },
+    "0x9e81720cc80dc0d91f7a284f9cf49579d39609f1": {
+      "chain": "monad",
+      "symbol": "hNFLX",
+      "in_scope": true,
+      "impl": "5f74a8dcb60e352f",
+      "kind": "erc1967-proxy",
+      "size": 122
+    },
+    "0x2899695d8ad3bc2f4578601d2b2bc6c52738a117": {
+      "chain": "monad",
+      "symbol": "hTSLA",
+      "in_scope": true,
+      "impl": "5f74a8dcb60e352f",
+      "kind": "erc1967-proxy",
+      "size": 122
+    },
+    "0x2c41334e612cb655e72e1146a7727d5661404f6c": {
+      "chain": "monad",
+      "symbol": "hCOIN",
+      "in_scope": true,
+      "impl": "5f74a8dcb60e352f",
+      "kind": "erc1967-proxy",
+      "size": 122
+    },
+    "0x89d4513154277359343b959043a4886f646521d7": {
+      "chain": "monad",
+      "symbol": "TRT003",
+      "in_scope": true,
+      "impl": "5f74a8dcb60e352f",
+      "kind": "erc1967-proxy",
+      "size": 122
+    },
+    "0xe9218150f178790472ca067dbd8b23bd97ce9ec2": {
+      "chain": "monad",
+      "symbol": "RCOL85747",
+      "in_scope": true,
+      "impl": "5f74a8dcb60e352f",
+      "kind": "erc1967-proxy",
+      "size": 122
+    },
+    "0x6a7942b254f84822f7237c6c14ad78a00a22bc4e": {
+      "chain": "monad",
+      "symbol": "OPRACVA3275",
+      "in_scope": true,
+      "impl": "5f74a8dcb60e352f",
+      "kind": "erc1967-proxy",
+      "size": 122
+    },
+    "0x82afac2bd56605006709efc5620d24b8470dddcc": {
+      "chain": "monad",
+      "symbol": "SYMPROBE10882",
+      "in_scope": true,
+      "impl": "5f74a8dcb60e352f",
+      "kind": "erc1967-proxy",
+      "size": 122
+    },
+    "0xeae6ef4f62b735789bd0d899f5f6f2993488fe69": {
+      "chain": "monad",
+      "symbol": "CLINV01",
+      "in_scope": true,
+      "impl": "5f74a8dcb60e352f",
+      "kind": "erc1967-proxy",
+      "size": 122
+    },
+    "0x22bdccab11dd5e1f82a6268153448632b8e560c7": {
+      "chain": "monad",
+      "symbol": "VBMCP01M",
+      "in_scope": true,
+      "impl": "5f74a8dcb60e352f",
+      "kind": "erc1967-proxy",
+      "size": 122
+    },
+    "0x99905c5f00cead6d2598024e0322a6d1f7b04d06": {
+      "chain": "monad",
+      "symbol": "VBMCP02M",
+      "in_scope": true,
+      "impl": "5f74a8dcb60e352f",
+      "kind": "erc1967-proxy",
+      "size": 122
+    },
+    "0xcfb002dc8ec44f6c25a18f6556bc7c8e3b8f7944": {
+      "chain": "monad",
+      "symbol": "VBAPX01M",
+      "in_scope": true,
+      "impl": "5f74a8dcb60e352f",
+      "kind": "erc1967-proxy",
+      "size": 122
+    },
+    "0x44d2cb2a5c17951daa3883996181d2276abd60db": {
+      "chain": "monad",
+      "symbol": "VBAPX02M",
+      "in_scope": true,
+      "impl": "5f74a8dcb60e352f",
+      "kind": "erc1967-proxy",
+      "size": 122
+    },
+    "0x83656b1cbb73a14741a7544e2bed2da902b95bef": {
+      "chain": "monad",
+      "symbol": "VBCAM01M",
+      "in_scope": true,
+      "impl": "5f74a8dcb60e352f",
+      "kind": "erc1967-proxy",
+      "size": 122
+    },
+    "0xbae209b46b7c7500e8f2e259207c6b6ff585dbe4": {
+      "chain": "monad",
+      "symbol": "VBCAM02M",
+      "in_scope": true,
+      "impl": "5f74a8dcb60e352f",
+      "kind": "erc1967-proxy",
+      "size": 122
+    },
+    "0x56b5e824d3ea1e96107bb26938ff8e37007ddf28": {
+      "chain": "monad",
+      "symbol": "VBNMA01M",
+      "in_scope": true,
+      "impl": "5f74a8dcb60e352f",
+      "kind": "erc1967-proxy",
+      "size": 122
+    },
+    "0x7a36b8ded5196eadaf34de091c34dff71c740b80": {
+      "chain": "monad",
+      "symbol": "VBNMA02M",
+      "in_scope": true,
+      "impl": "5f74a8dcb60e352f",
+      "kind": "erc1967-proxy",
+      "size": 122
+    },
+    "0xc53c64ed2a1031deae01155de440fcc6bad60536": {
+      "chain": "monad",
+      "symbol": "VBNMA03M",
+      "in_scope": true,
+      "impl": "5f74a8dcb60e352f",
+      "kind": "erc1967-proxy",
+      "size": 122
+    },
+    "0x3e89d9fb474649e342e80a66a21956d145ef309e": {
+      "chain": "monad",
+      "symbol": "VBCWT01M",
+      "in_scope": true,
+      "impl": "5f74a8dcb60e352f",
+      "kind": "erc1967-proxy",
+      "size": 122
+    },
+    "0x93021066c1681d97a762fae3578999cae024283c": {
+      "chain": "monad",
+      "symbol": "VBCWT02M",
+      "in_scope": true,
+      "impl": "5f74a8dcb60e352f",
+      "kind": "erc1967-proxy",
+      "size": 122
+    },
+    "0xe7aad5860ca4c543c6123d03e17bffd73dbce797": {
+      "chain": "monad",
+      "symbol": "VBHMH01M",
+      "in_scope": true,
+      "impl": "5f74a8dcb60e352f",
+      "kind": "erc1967-proxy",
+      "size": 122
+    },
+    "0x229698235610698aea0f3f1e7315c86632382854": {
+      "chain": "monad",
+      "symbol": "VBSAT01M",
+      "in_scope": true,
+      "impl": "5f74a8dcb60e352f",
+      "kind": "erc1967-proxy",
+      "size": 122
+    },
+    "0xc475b83dba6fb7013deb18ad8e112d49d6bf610a": {
+      "chain": "monad",
+      "symbol": "VBAPP01M",
+      "in_scope": true,
+      "impl": "5f74a8dcb60e352f",
+      "kind": "erc1967-proxy",
+      "size": 122
+    },
+    "0x91c1064e2ca4074b9bdd9a76b8298ae968240377": {
+      "chain": "monad",
+      "symbol": "VBAPP02M",
+      "in_scope": true,
+      "impl": "5f74a8dcb60e352f",
+      "kind": "erc1967-proxy",
+      "size": 122
+    },
+    "0x35f2da48d1c045ecd69c6f8bc02eda8321383b1e": {
+      "chain": "monad",
+      "symbol": "VBKET01M",
+      "in_scope": true,
+      "impl": "5f74a8dcb60e352f",
+      "kind": "erc1967-proxy",
+      "size": 122
+    },
+    "0x7fe3ee041d5b3e9f11834b45c5ad881523f5c4fe": {
+      "chain": "monad",
+      "symbol": "VBKET02M",
+      "in_scope": true,
+      "impl": "5f74a8dcb60e352f",
+      "kind": "erc1967-proxy",
+      "size": 122
+    },
+    "0x531b6c419821a7d4811f896c876d52d9dca51f25": {
+      "chain": "monad",
+      "symbol": "VBOSA01M",
+      "in_scope": true,
+      "impl": "5f74a8dcb60e352f",
+      "kind": "erc1967-proxy",
+      "size": 122
+    },
+    "0x3f7266af2a873f8b68323c70ffe331a358d99420": {
+      "chain": "monad",
+      "symbol": "ULB5543M",
+      "in_scope": true,
+      "impl": "5f74a8dcb60e352f",
+      "kind": "erc1967-proxy",
+      "size": 122
+    },
+    "0x60790fe6cad5015b4589c0d35eed7cf21f03e3cf": {
+      "chain": "monad",
+      "symbol": "ULB5889M",
+      "in_scope": true,
+      "impl": "5f74a8dcb60e352f",
+      "kind": "erc1967-proxy",
+      "size": 122
+    },
+    "0x3b79f4e95c49500f4401ac3dc9f46f6b70221191": {
+      "chain": "monad",
+      "symbol": "TNR77235",
+      "in_scope": true,
+      "impl": "5f74a8dcb60e352f",
+      "kind": "erc1967-proxy",
+      "size": 122
+    },
+    "0x09a050eb813ddb0b1eeae7bca83bc1becd04fa31": {
+      "chain": "monad",
+      "symbol": "CLUSD",
+      "in_scope": true,
+      "impl": "5f74a8dcb60e352f",
+      "kind": "erc1967-proxy",
+      "size": 122
+    },
+    "0xe32825bb4bf312688233f68abde3eb6dcbc89caf": {
+      "chain": "monad",
+      "symbol": "cSETTLE",
+      "in_scope": true,
+      "impl": "beaaf945f3151a7c",
+      "kind": "direct",
+      "size": 7323
+    },
+    "0xad07162f5f814d9ed2941106026e4e19c8cbe468": {
+      "chain": "monad",
+      "symbol": "UNLBUNIVM",
+      "in_scope": true,
+      "impl": "5f74a8dcb60e352f",
+      "kind": "erc1967-proxy",
+      "size": 122
+    },
+    "0x41e94eb019c0762f9bfcf9fb1e58725bfb0e7582": {
+      "chain": "polygon",
+      "symbol": "usdc",
+      "in_scope": false,
+      "impl": "cd287a8493ddb028",
+      "kind": "direct",
+      "size": 1798
+    }
+  },
+  "groups": [
+    {
+      "chain": "monad",
+      "impl": "5f74a8dcb60e352f",
+      "kind": "erc1967-proxy",
+      "members": [
+        {
+          "token": "0x6cba1135f61ba24867ef125efca46fc7f9fda835",
+          "symbol": "SPT0001"
+        },
+        {
+          "token": "0x9e699bdaf6cedeb7ca2417574a9f64cdea4f3d1a",
+          "symbol": "mXAUt0"
+        },
+        {
+          "token": "0x267c086e387a0fc9835a6a372f27795ff3af5b83",
+          "symbol": "mCETES"
+        },
+        {
+          "token": "0xf20b0fb563a94d095dbc8d1ed084dac3f3253a92",
+          "symbol": "mSYRUP"
+        },
+        {
+          "token": "0x1021e5ffac9a9e6e01d34eef9198fe68d597c998",
+          "symbol": "mEURW"
+        },
+        {
+          "token": "0xe7d2777603d82cf002278c8ada2498743e5e2ec1",
+          "symbol": "CCUSD2"
+        },
+        {
+          "token": "0x33115981004ae5ae1cc0fe068a4f1a171cbe78e8",
+          "symbol": "CAD"
+        },
+        {
+          "token": "0x0e0d08c6d00b7e83084b577f9a6874be439e6d00",
+          "symbol": "SPTFIX0728"
+        },
+        {
+          "token": "0x5fd11c324f6441570c8ad3a809f88b6f73dd8a57",
+          "symbol": "CA"
+        },
+        {
+          "token": "0xc59023e18ef95bab4d1f056176513c121dc42c94",
+          "symbol": "test"
+        },
+        {
+          "token": "0x1a3225eb4d5eb81fcffd9cf5b554cfa3d02bad40",
+          "symbol": "CWUSD"
+        },
+        {
+          "token": "0x56bc7d32d09e52e8091ede433dbaab554401ace6",
+          "symbol": "CWRS01"
+        },
+        {
+          "token": "0x66f706d1dc820cf09eba5359ce9acd0d290bc17b",
+          "symbol": "MINV01"
+        },
+        {
+          "token": "0x45ffb672188008ca942e08c85d93d460948ebdec",
+          "symbol": "CWRS02"
+        },
+        {
+          "token": "0x0edd0c78ec0538ffc5486fd51364ea69c4d82f36",
+          "symbol": "CWRS03"
+        },
+        {
+          "token": "0x68d4b25b38f2549fd678a05f71821027f0592bf2",
+          "symbol": "CVN"
+        },
+        {
+          "token": "0xd4590e69be30f8c5e25e5bceba0a1802ead103d4",
+          "symbol": "CSB1409"
+        },
+        {
+          "token": "0xd3964be7ec1bce73d2d32bea336f618cbf80cbe2",
+          "symbol": "CSB145559"
+        },
+        {
+          "token": "0xbae642890988c3ef56e77fb041afd847a6131d64",
+          "symbol": "TLNB"
+        },
+        {
+          "token": "0x5813d568ebfc92f2610aa676896d05a6d68436cb",
+          "symbol": "CRAIL4791"
+        },
+        {
+          "token": "0x27e2f8eccc535b25c8366e6862b6fd3d9e83ef4e",
+          "symbol": "TLNCASH"
+        },
+        {
+          "token": "0x9262c5fda15665d02dac9d8b6df02903be77375f",
+          "symbol": "ASSAYUSD"
+        },
+        {
+          "token": "0x8602d979accfa6c089fec00519891b475c4a4412",
+          "symbol": "mUSDCA2M282"
+        },
+        {
+          "token": "0x4727a40d36cda8505c42cafaad262bcf22abaeeb",
+          "symbol": "CLDT01"
+        },
+        {
+          "token": "0x42fb845de7bbed181819af1747bb36f5850cfcb3",
+          "symbol": "LGCPROP1"
+        },
+        {
+          "token": "0x43ad32d181b0b673cb782d8e379b3dfff4dacfdc",
+          "symbol": "RCP342535"
+        },
+        {
+          "token": "0xf0973ba19952236feafbdc5291fe08f751354254",
+          "symbol": "MUBOND"
+        },
+        {
+          "token": "0x8edce92b31494b3ea5de8cae376b22900c19f44e",
+          "symbol": "AAFAL"
+        },
+        {
+          "token": "0x7a33e03b10268ffdb50e562721b092bc0cb793f9",
+          "symbol": "RWRN01"
+        },
+        {
+          "token": "0xdaa42e5c1a8b9724f499729609f166b0d140ec18",
+          "symbol": "CLNOTE02"
+        },
+        {
+          "token": "0x2784aabf69387481103dd80aad32357049dd51dd",
+          "symbol": "CLNOTE03"
+        },
+        {
+          "token": "0x13adf50039db284b380f06fd4be0061c30a92c96",
+          "symbol": "CLLAT01"
+        },
+        {
+          "token": "0x23b054ba1ef9caaadc195fef416ca12853d0c02a",
+          "symbol": "CLBATCH01"
+        },
+        {
+          "token": "0x32b22ba013c3ba0c721a5b184898afe2ffb11839",
+          "symbol": "CLBATCH03"
+        },
+        {
+          "token": "0xe468bace878b5b9159ffe248dff3be155b84da08",
+          "symbol": "KLYG"
+        },
+        {
+          "token": "0xdff72480344d28ca7d9242ce80b9c61fd8af8b7e",
+          "symbol": "CVN233A1BE01"
+        },
+        {
+          "token": "0xe821f58b1f393a46cc3cd9ba420a19c2ef62a2ec",
+          "symbol": "CVN173AA2B7D"
+        },
+        {
+          "token": "0x48b84eb8e24663a3b9c68a94d60a4569cfbe83b8",
+          "symbol": "PNGB01"
+        },
+        {
+          "token": "0x71b7a9a904c83e25e2ace9792155ce443beab5df",
+          "symbol": "HTT3810"
+        },
+        {
+          "token": "0xa5c7a8b9faa4f3df00f10cec8746699d7a900e49",
+          "symbol": "HUSDE2"
+        },
+        {
+          "token": "0xf33b6587f30ed1be5346dce041c01c6fb7310d58",
+          "symbol": "EN472118"
+        },
+        {
+          "token": "0x73bc94ceed0fd7f1052d79bf181f685b2d4b246b",
+          "symbol": "VMON42027"
+        },
+        {
+          "token": "0x3db7f8e2672ff348bbd5ab27d873d012968c2bf7",
+          "symbol": "hUSD"
+        },
+        {
+          "token": "0x8b446f35763a56ca84168e31603cb46f08540821",
+          "symbol": "hNVDA"
+        },
+        {
+          "token": "0xbe2a4b87a9386c6c550533a3cb25360857215c51",
+          "symbol": "hAAPL"
+        },
+        {
+          "token": "0x2bc85652d9b904b1e1daaba50df5cdf75bb51af7",
+          "symbol": "hMSFT"
+        },
+        {
+          "token": "0x7d1b4bfff14a7f6f46eedb928028bcc0b21f3122",
+          "symbol": "hAMZN"
+        },
+        {
+          "token": "0x7c5a9590ac5221cdb1a3957bb2e4fdbf6b4d2aa8",
+          "symbol": "hGOOGL"
+        },
+        {
+          "token": "0xd9d0564cc2f9fd4db3e11b21d48686ef59f8fe04",
+          "symbol": "hMETA"
+        },
+        {
+          "token": "0x88ce2b275e76209ff6c891faab03b766fdd1e19b",
+          "symbol": "hAMD"
+        },
+        {
+          "token": "0x9e81720cc80dc0d91f7a284f9cf49579d39609f1",
+          "symbol": "hNFLX"
+        },
+        {
+          "token": "0x2899695d8ad3bc2f4578601d2b2bc6c52738a117",
+          "symbol": "hTSLA"
+        },
+        {
+          "token": "0x2c41334e612cb655e72e1146a7727d5661404f6c",
+          "symbol": "hCOIN"
+        },
+        {
+          "token": "0x89d4513154277359343b959043a4886f646521d7",
+          "symbol": "TRT003"
+        },
+        {
+          "token": "0xe9218150f178790472ca067dbd8b23bd97ce9ec2",
+          "symbol": "RCOL85747"
+        },
+        {
+          "token": "0x6a7942b254f84822f7237c6c14ad78a00a22bc4e",
+          "symbol": "OPRACVA3275"
+        },
+        {
+          "token": "0x82afac2bd56605006709efc5620d24b8470dddcc",
+          "symbol": "SYMPROBE10882"
+        },
+        {
+          "token": "0xeae6ef4f62b735789bd0d899f5f6f2993488fe69",
+          "symbol": "CLINV01"
+        },
+        {
+          "token": "0x22bdccab11dd5e1f82a6268153448632b8e560c7",
+          "symbol": "VBMCP01M"
+        },
+        {
+          "token": "0x99905c5f00cead6d2598024e0322a6d1f7b04d06",
+          "symbol": "VBMCP02M"
+        },
+        {
+          "token": "0xcfb002dc8ec44f6c25a18f6556bc7c8e3b8f7944",
+          "symbol": "VBAPX01M"
+        },
+        {
+          "token": "0x44d2cb2a5c17951daa3883996181d2276abd60db",
+          "symbol": "VBAPX02M"
+        },
+        {
+          "token": "0x83656b1cbb73a14741a7544e2bed2da902b95bef",
+          "symbol": "VBCAM01M"
+        },
+        {
+          "token": "0xbae209b46b7c7500e8f2e259207c6b6ff585dbe4",
+          "symbol": "VBCAM02M"
+        },
+        {
+          "token": "0x56b5e824d3ea1e96107bb26938ff8e37007ddf28",
+          "symbol": "VBNMA01M"
+        },
+        {
+          "token": "0x7a36b8ded5196eadaf34de091c34dff71c740b80",
+          "symbol": "VBNMA02M"
+        },
+        {
+          "token": "0xc53c64ed2a1031deae01155de440fcc6bad60536",
+          "symbol": "VBNMA03M"
+        },
+        {
+          "token": "0x3e89d9fb474649e342e80a66a21956d145ef309e",
+          "symbol": "VBCWT01M"
+        },
+        {
+          "token": "0x93021066c1681d97a762fae3578999cae024283c",
+          "symbol": "VBCWT02M"
+        },
+        {
+          "token": "0xe7aad5860ca4c543c6123d03e17bffd73dbce797",
+          "symbol": "VBHMH01M"
+        },
+        {
+          "token": "0x229698235610698aea0f3f1e7315c86632382854",
+          "symbol": "VBSAT01M"
+        },
+        {
+          "token": "0xc475b83dba6fb7013deb18ad8e112d49d6bf610a",
+          "symbol": "VBAPP01M"
+        },
+        {
+          "token": "0x91c1064e2ca4074b9bdd9a76b8298ae968240377",
+          "symbol": "VBAPP02M"
+        },
+        {
+          "token": "0x35f2da48d1c045ecd69c6f8bc02eda8321383b1e",
+          "symbol": "VBKET01M"
+        },
+        {
+          "token": "0x7fe3ee041d5b3e9f11834b45c5ad881523f5c4fe",
+          "symbol": "VBKET02M"
+        },
+        {
+          "token": "0x531b6c419821a7d4811f896c876d52d9dca51f25",
+          "symbol": "VBOSA01M"
+        },
+        {
+          "token": "0x3f7266af2a873f8b68323c70ffe331a358d99420",
+          "symbol": "ULB5543M"
+        },
+        {
+          "token": "0x60790fe6cad5015b4589c0d35eed7cf21f03e3cf",
+          "symbol": "ULB5889M"
+        },
+        {
+          "token": "0x3b79f4e95c49500f4401ac3dc9f46f6b70221191",
+          "symbol": "TNR77235"
+        },
+        {
+          "token": "0x09a050eb813ddb0b1eeae7bca83bc1becd04fa31",
+          "symbol": "CLUSD"
+        },
+        {
+          "token": "0xad07162f5f814d9ed2941106026e4e19c8cbe468",
+          "symbol": "UNLBUNIVM"
+        }
+      ],
+      "in_scope": 81
+    },
+    {
+      "chain": "base",
+      "impl": "5f623aa3e9743fab",
+      "kind": "erc1967-proxy",
+      "members": [
+        {
+          "token": "0x9e178626ee1a97bad8ef9f74e2d9bc4cfc8b58af",
+          "symbol": "SPT260726B"
+        },
+        {
+          "token": "0x9e6dacd70dcd24fb4f20ad49981f920b99781a18",
+          "symbol": "CADRE1001"
+        },
+        {
+          "token": "0x04345cefdd9aaaafbd7d04c240c761bbb1884553",
+          "symbol": "TRT001"
+        },
+        {
+          "token": "0x17c810b0db076b44028bd03c9f27ebc8c89b748a",
+          "symbol": "CADRE0100"
+        },
+        {
+          "token": "0x89a21faee4faf7e8d3d95e7d1236b81db1ffa48b",
+          "symbol": "TRT002"
+        },
+        {
+          "token": "0xcbf21e83314dbf20cd5c043d6390fe979b98d1fc",
+          "symbol": "CADRE0090"
+        },
+        {
+          "token": "0x201b78518457ecd5827f12d4704282065deab805",
+          "symbol": "TEST"
+        },
+        {
+          "token": "0xd8e7ecb4ca770756446e267a536c6fd582b5290f",
+          "symbol": "PT253647"
+        },
+        {
+          "token": "0x7f4e52cb2897f4ed040a11f3acae8c46c6fa9b13",
+          "symbol": "PX254067"
+        },
+        {
+          "token": "0x0f609265c92f688aff59f0730d041c0814552f01",
+          "symbol": "CRAIL536450"
+        },
+        {
+          "token": "0x7e9a1a0d5761cffe3e1ad7e0dfa7740f69889114",
+          "symbol": "TESTRW3652"
+        },
+        {
+          "token": "0x410f96b402e6f07522dc70c3e76c972a7373006e",
+          "symbol": "RUSDCW4316"
+        },
+        {
+          "token": "0x036bcfeb3cfe93dfc47f5a935d7f663b99acab1e",
+          "symbol": "KUSDC"
+        },
+        {
+          "token": "0x86de59798ba08b418c7bbc6c39386ea7ef84e77d",
+          "symbol": "VTB001"
+        },
+        {
+          "token": "0xc83687452e08f6c0f52516eb7df2e880cb1a20fe",
+          "symbol": "VYL"
+        },
+        {
+          "token": "0x54e7955b80a8eedb2f65a8ed32d4a0b3e390d4bf",
+          "symbol": "CLB03"
+        },
+        {
+          "token": "0x249be8abf7f9a9d196e3816601124c2b95d450d0",
+          "symbol": "KPRU26055"
+        },
+        {
+          "token": "0xe91425e3c244aee3cd940eca7548cff010b20828",
+          "symbol": "aJPYC"
+        },
+        {
+          "token": "0xeab76387be6da08e44e045bdd0b360597331ab4d",
+          "symbol": "aFLR"
+        },
+        {
+          "token": "0x1400ddf864a0a9162c4bd1a2337ea2b43ccbf801",
+          "symbol": "VBMCP01"
+        },
+        {
+          "token": "0x55738fb2a5fadea159d9ae2f66a35dd65370fd68",
+          "symbol": "VBMCP02"
+        },
+        {
+          "token": "0x1749ab3ff495462139ae72b639ff7ff8fea5144e",
+          "symbol": "VBAPX02"
+        },
+        {
+          "token": "0xfa8c79b6491c9b5a56c2464d84dc0a90daa54006",
+          "symbol": "VBCAM02"
+        },
+        {
+          "token": "0xdb8a28d56f2c09bc0e191e3338cd6c362ec801aa",
+          "symbol": "VBNMA01"
+        },
+        {
+          "token": "0xa972f84c11bd1e15af3b417bf6018e853096e990",
+          "symbol": "VBNMA02"
+        },
+        {
+          "token": "0x83a691eeda1b7f89ebe54403bbf18a5500f77c8b",
+          "symbol": "VBCWT01"
+        },
+        {
+          "token": "0xaef6b2899447d0c151a56b6f0e006503b51e3798",
+          "symbol": "VBCWT02"
+        },
+        {
+          "token": "0x647b6f324b4cda38f5998e3bdbddc5b21d2952cc",
+          "symbol": "VBHMH01"
+        },
+        {
+          "token": "0x78894085571f6f2918e35083925963639f4dd529",
+          "symbol": "VBSAT01"
+        },
+        {
+          "token": "0xaa59ada22f55dd7488e74738fccf0d0262501ba4",
+          "symbol": "VBAPP01"
+        },
+        {
+          "token": "0xd97a8c0c2e9a264a62783f4722cac448096d977a",
+          "symbol": "VBAPP02"
+        },
+        {
+          "token": "0xf4d34a9979cdd9afbdbd631a259f4ba298022ce4",
+          "symbol": "VBKET01"
+        },
+        {
+          "token": "0xd2b7955ab0dbe12b4c0a8cb7618f8b8725c05243",
+          "symbol": "VBKET02"
+        },
+        {
+          "token": "0x7d7a5b2240c30a4031dc7eb3cb35b72600508572",
+          "symbol": "TIER995534"
+        },
+        {
+          "token": "0xdac831897cf9cbac774459f34453391e3e50eb16",
+          "symbol": "VBTIER9318"
+        },
+        {
+          "token": "0x25564b7f02abf39e4eb7f39b97beff3dc96f7bc8",
+          "symbol": "VBT501364"
+        },
+        {
+          "token": "0x4fff16b2135e67a49901e399670e329826a12e6d",
+          "symbol": "VBT991364"
+        },
+        {
+          "token": "0x77dd0b4637aaf5073f068c7fca253d21bbb170d6",
+          "symbol": "VBCC19731"
+        },
+        {
+          "token": "0x62f791e4fa11094c97bf18f8fd8b749900a420e4",
+          "symbol": "VBMCP01B"
+        },
+        {
+          "token": "0x6f39801425b783fb07fad02603e17df3fc429d02",
+          "symbol": "VBMCP02B"
+        },
+        {
+          "token": "0x8282b83b36bb29653dd90f79833ba33042ccd269",
+          "symbol": "VBAPX01B"
+        },
+        {
+          "token": "0x40dfd083306fcebd93cfb6d23fca7b324b97bbbe",
+          "symbol": "VBAPX02B"
+        },
+        {
+          "token": "0xf1254cf560fc1f32a8885139da7a302accae32c4",
+          "symbol": "VBCAM01B"
+        },
+        {
+          "token": "0xa303d336aced93258db2e7b2b8f4f04cb718eeb8",
+          "symbol": "VBCAM02B"
+        },
+        {
+          "token": "0x065d7b15389dbb0af4b94e429d56164a2b057795",
+          "symbol": "VBNMA01B"
+        },
+        {
+          "token": "0x49c4728ef3b479bfc75cb152429d1d0433cff0e8",
+          "symbol": "VBNMA02B"
+        },
+        {
+          "token": "0x162a3caf4ec7a04db58b126f935d18ad3d0d01ba",
+          "symbol": "VBNMA03B"
+        },
+        {
+          "token": "0xfea6524587f93a2c2d15781628418ae40beddf73",
+          "symbol": "VBCWT01B"
+        },
+        {
+          "token": "0xebe3e6a5c8d3b6aaab2b457685a8f68a75dc8967",
+          "symbol": "VBCWT02B"
+        },
+        {
+          "token": "0xbbadcc82a0f9cd004b7cf3b3b76eec96b970575c",
+          "symbol": "VBHMH01B"
+        },
+        {
+          "token": "0xeb4669405cfb1efae01db7877bd6f5a8129343b1",
+          "symbol": "VBAPP01B"
+        },
+        {
+          "token": "0x2b9155c858748a91a5792357340323b4999ef49c",
+          "symbol": "VBAPP02B"
+        },
+        {
+          "token": "0x9863e351596e9a5242d0bec8794b11d6d3876322",
+          "symbol": "VBKET01B"
+        },
+        {
+          "token": "0x74854e993c2fc2b97d239c25f9516af3b0627d8f",
+          "symbol": "VBKET02B"
+        },
+        {
+          "token": "0xa765f4c0d37e8e135368e0053ebc65cbd1e61284",
+          "symbol": "VBOSA01B"
+        },
+        {
+          "token": "0x66a0bc45a960d7759a782ddbad43c51b16c5e27b",
+          "symbol": "VBSAT01BX"
+        },
+        {
+          "token": "0x660abb9ddd3a22c94c053d91c0bd9defc519476b",
+          "symbol": "UNL001B"
+        },
+        {
+          "token": "0x4f868be335664e475323263f7fc9322823c14579",
+          "symbol": "ULB5543B"
+        },
+        {
+          "token": "0x3c4c86a467db3cdef83a61e5538ace1a86ff0b88",
+          "symbol": "ULB5889B"
+        },
+        {
+          "token": "0x32768723ddf97d1ef3fcc35ac35d1d661be885a4",
+          "symbol": "UNLBUNIVB"
+        }
+      ],
+      "in_scope": 60
+    },
+    {
+      "chain": "base",
+      "impl": "78bdd43dfea44d28",
+      "kind": "erc1967-proxy",
+      "members": [
+        {
+          "token": "0xe8885e9363b54b54267240f62b3ddda7b24e3011",
+          "symbol": "WAPTEST"
+        },
+        {
+          "token": "0xb074c1df4ea123183ac8c6bac8ab74d38a61eb2d",
+          "symbol": "lUSDC"
+        },
+        {
+          "token": "0x752f2dc4d759b53b5784eb78b6bbead41c3c02b0",
+          "symbol": "lUSDC"
+        },
+        {
+          "token": "0x9b05228f298825b59e548967bff2c149c656f594",
+          "symbol": "G"
+        },
+        {
+          "token": "0x1b6c328a69b1dc412f4228b182d0dfd813b1f2db",
+          "symbol": "aG"
+        },
+        {
+          "token": "0xe45766a97108f9a7bfb73a5747a0ae19b9d6580f",
+          "symbol": "WAP84460"
+        },
+        {
+          "token": "0x27f2a1d1bcaa435bc1a7e9d8915a84ea17d6265d",
+          "symbol": "ccc"
+        },
+        {
+          "token": "0xbbba0b5ab85ab8971f45fe1df779dab597655baf",
+          "symbol": "warpcc"
+        },
+        {
+          "token": "0x889b373d29412fa51853d3eeae0892878bd36401",
+          "symbol": "ATT59380"
+        },
+        {
+          "token": "0xdf691c7cae99d0d3c3dce391f45bb13072bd29b2",
+          "symbol": "WAP8837"
+        },
+        {
+          "token": "0xecd7f594f4ecfdb0a978e293f68f2c8c470d3ad6",
+          "symbol": "TAT_1774509373"
+        },
+        {
+          "token": "0x60d3b7a32067ade4adf2f6b47d9262483e41ac69",
+          "symbol": "tUSDC"
+        },
+        {
+          "token": "0xddb8d3bd492e23e0969f7320b5c99461171f3b44",
+          "symbol": "HS001"
+        },
+        {
+          "token": "0xb366fd782896164abb649eecbf617624a16970d5",
+          "symbol": "HSTT1"
+        },
+        {
+          "token": "0x7728ac88829f7a3b1947e64ffee56eb6f7de0cf3",
+          "symbol": "HSTT2"
+        },
+        {
+          "token": "0x80f7cd04a234fc341792d220fb3856d542cc1080",
+          "symbol": "TTK"
+        },
+        {
+          "token": "0x8c1d2f6f4036c37f1ea7a99c62b122059d4a5486",
+          "symbol": "WTUSD"
+        },
+        {
+          "token": "0xd651dbfbb5a06447154194307ff0777bb9de0c82",
+          "symbol": "NTK"
+        },
+        {
+          "token": "0xdbbe59c6eabcc3460be50ae25e511da3a2d4791d",
+          "symbol": "TSGD"
+        },
+        {
+          "token": "0xafe6091e88d0b18b5c8a08972ba984d7964395b9",
+          "symbol": "WSEC"
+        },
+        {
+          "token": "0x144443651fdd29cd8ddcc311bc9eaa6bfc944cb7",
+          "symbol": "TTC"
+        },
+        {
+          "token": "0xa273bb761f44b5545f8805669bc1eea6fa502ab0",
+          "symbol": "NTT"
+        },
+        {
+          "token": "0x33c49b179506c4e87c9b17bf68d6d78bb2388e69",
+          "symbol": "TTK"
+        },
+        {
+          "token": "0xb6ab08fc7d759e95c95b69c1fccc39ab8ce01348",
+          "symbol": "ATK"
+        },
+        {
+          "token": "0x948306d99c5adb23455080f59ac1732bdafbe578",
+          "symbol": "CB01617150"
+        },
+        {
+          "token": "0xa6c72cef5a72253603b30392c316de20b6447cbe",
+          "symbol": "ATT34824"
+        },
+        {
+          "token": "0xb154ff616ec1e31a169fe27650e87f766fda9f8f",
+          "symbol": "WAP77223"
+        },
+        {
+          "token": "0x556eca20924980a0a27e762a325573db31c938b2",
+          "symbol": "CB14430683"
+        },
+        {
+          "token": "0x958450b4896788ae0ac9d3766471b100653798fd",
+          "symbol": "AL14615115"
+        },
+        {
+          "token": "0x504a34499d967169bb1f16d52d3cd8cae9ab3f80",
+          "symbol": "LW14685623"
+        }
+      ],
+      "in_scope": 27
+    },
+    {
+      "chain": "base",
+      "impl": "329ca71675ff86eb",
+      "kind": "direct",
+      "members": [
+        {
+          "token": "0x7118d75fa5c7b0f9acb1726160f7077b7f351e4e",
+          "symbol": "TT76727"
+        },
+        {
+          "token": "0x88bf2a32a33ae8fb56d728a11f50e431ca234f38",
+          "symbol": "TT79795"
+        },
+        {
+          "token": "0xefcaca36279728c4d776683c23c6c34967ac2e1a",
+          "symbol": "TT92078"
+        },
+        {
+          "token": "0x259311092c888cac7d83080c92679061fa9890b4",
+          "symbol": "TT44621"
+        },
+        {
+          "token": "0x2fc28afa54a949450a49c48515c794f2503a381d",
+          "symbol": "TT55641"
+        },
+        {
+          "token": "0x7625b38339d657536d5a9e5217ad5a8f77d237aa",
+          "symbol": "TT42932"
+        },
+        {
+          "token": "0xe8a1c1c02a09c86410ba073f7ee0ebc7b64a54cb",
+          "symbol": "TT42922"
+        },
+        {
+          "token": "0xda894cc3c53362a7126200125bd5309ca0fad531",
+          "symbol": "TT54964"
+        },
+        {
+          "token": "0xafbbd2c62b377907815371cce8ef8242a103ba52",
+          "symbol": "TT20873"
+        },
+        {
+          "token": "0x524cdb068476de9185eff23898aa7b5cb963ab53",
+          "symbol": "TT51847"
+        },
+        {
+          "token": "0xd22f6bd2937ca8d2e27e4e2b9150cb1089cb1f55",
+          "symbol": "TT82052"
+        },
+        {
+          "token": "0xb31d990e05b74bc9096636d34583e54db5b3b25e",
+          "symbol": "TT72963"
+        },
+        {
+          "token": "0xd508cb5e92ea8befc2aa5f51079476cb3cfb7a76",
+          "symbol": "RT623753"
+        },
+        {
+          "token": "0xf8cefc601f171cc76fd6ecf42078138ee0df8a4c",
+          "symbol": "RT809094"
+        }
+      ],
+      "in_scope": 14
+    },
+    {
+      "chain": "base",
+      "impl": "1dca316569dd175e",
+      "kind": "direct",
+      "members": [
+        {
+          "token": "0x090e7c1dccaa7a9eb624b374ce0113d1dcf83412",
+          "symbol": "ORG68095"
+        },
+        {
+          "token": "0xbb0066cfb65c1a507aba9ffea6bc4991102a2797",
+          "symbol": "ORG78568"
+        },
+        {
+          "token": "0x57d437ef286a8f3d1c2c5de675aa96c1501d710c",
+          "symbol": "ORG76174"
+        },
+        {
+          "token": "0x25713107e0bc95f06dd8747bbaf3331cff216f51",
+          "symbol": "ORG42339"
+        },
+        {
+          "token": "0x8996eb45404ee713bd60c5156b150e65d80d41a4",
+          "symbol": "ORG26768"
+        },
+        {
+          "token": "0x90a9ba2b902f753e38effbf269fa61b783d0dbac",
+          "symbol": "ORG10438"
+        },
+        {
+          "token": "0xd6d3c3e3f27ee8eabea6123050f862b5d4bd269c",
+          "symbol": "ORG53045"
+        },
+        {
+          "token": "0x444ab5f90c79e5d5c3b9c52c6de79cbf760fae86",
+          "symbol": "ORG48973"
+        },
+        {
+          "token": "0x2740fdfd7eb26085424b2b79ac28992691645c82",
+          "symbol": "OR644448"
+        },
+        {
+          "token": "0x5580ed660551da375cba248f02a6106897b3df92",
+          "symbol": "OR794975"
+        }
+      ],
+      "in_scope": 0
+    },
+    {
+      "chain": "base",
+      "impl": "1bf939b634238b76",
+      "kind": "direct",
+      "members": [
+        {
+          "token": "0x5b9bbafb8a8a2c363d78941ba94559ca2f8c9646",
+          "symbol": "GEF"
+        },
+        {
+          "token": "0xdb6ac9f4e7cc66e59f9aebe0a04912a6bca16c0d",
+          "symbol": "TCS"
+        },
+        {
+          "token": "0x74a17575c56d309db288d2d332bda523f29e0d5b",
+          "symbol": "T205"
+        },
+        {
+          "token": "0xa07665cd8eb8b16b4d3b0b369768bbea13fc3a64",
+          "symbol": "T5555"
+        },
+        {
+          "token": "0x0617ccbbfe3a203a190eb0296588b9d02c9f7825",
+          "symbol": "T5556"
+        },
+        {
+          "token": "0xc18abd98776ba6202ce5cfa2f9a027a5d7e98880",
+          "symbol": "T5557"
+        },
+        {
+          "token": "0xa9dad98ce5606a62ad3e675efc25405e1e18af92",
+          "symbol": "T5558"
+        },
+        {
+          "token": "0xc0147dc93b3177fa3581389ff86b74346e4b78cf",
+          "symbol": "T5559"
+        },
+        {
+          "token": "0x3603a2ca7ad28c0bbdd32e9a58b0af5f605acbe8",
+          "symbol": "TEST99"
+        },
+        {
+          "token": "0x59933d87370b818a44686a2b56701d994c8d7a8d",
+          "symbol": "5000000"
+        }
+      ],
+      "in_scope": 10
+    },
+    {
+      "chain": "base",
+      "impl": "056abacda33c28e1",
+      "kind": "direct",
+      "members": [
+        {
+          "token": "0x212c3f980d3392fd0170779ffda405a9d52f3766",
+          "symbol": "DNS2"
+        },
+        {
+          "token": "0x36cc44bd03d4a38dc90c2f8c546862d29375c634",
+          "symbol": "GRNT6"
+        },
+        {
+          "token": "0xbaae9c75b0f05080af6f25ab180e8b491511ff35",
+          "symbol": "GEF6"
+        },
+        {
+          "token": "0xbf7ec5f1f41f819a86df086cfce862f93d6e6760",
+          "symbol": "FHCS"
+        },
+        {
+          "token": "0x264fb9bd0955ab33a6b8e5678c5064f5d6f92bac",
+          "symbol": "GEFD"
+        },
+        {
+          "token": "0xb3e20bb458d04248336ce590c758f3ccf3cd3acf",
+          "symbol": "GEFD6"
+        }
+      ],
+      "in_scope": 6
+    },
+    {
+      "chain": "ethereum",
+      "impl": "61e45e26d371005a",
+      "kind": "erc1967-proxy",
+      "members": [
+        {
+          "token": "0xa678e08a9e6155a11d1df3f82a22a66276b2a9ef",
+          "symbol": "NGB2026"
+        },
+        {
+          "token": "0x52d0f0dcde5a0590faf9a5fc6183b6ff9a55946e",
+          "symbol": "LIC4CD4D43EE"
+        },
+        {
+          "token": "0xc71a80d0ea6621c80ce27afaee291b12917f4237",
+          "symbol": "LIC5AB0FF3AB"
+        },
+        {
+          "token": "0x972c94e22b07f475b86b0574785cce40795e7ad3",
+          "symbol": "LIC5AB0F265B"
+        },
+        {
+          "token": "0xc7ce7f96b92ec7fdf13d16e5448c092a8f0743ad",
+          "symbol": "BND525123"
+        }
+      ],
+      "in_scope": 5
+    },
+    {
+      "chain": "base",
+      "impl": "a57031f64c123167",
+      "kind": "direct",
+      "members": [
+        {
+          "token": "0xd8adeecc027854000a06f1b961a3a33fd83e9119",
+          "symbol": "HSUUUDT"
+        },
+        {
+          "token": "0xa9fc452040977ea5b19b46239aa6400cb2fceff5",
+          "symbol": "HSRGT"
+        },
+        {
+          "token": "0x29bcefe7e4b9e7aa40d2d1afa35190affd286589",
+          "symbol": "HSWRAP01"
+        },
+        {
+          "token": "0xc81898b9a72d0483aaf881c5923ddbfac53f00a8",
+          "symbol": "CES"
+        }
+      ],
+      "in_scope": 0
+    },
+    {
+      "chain": "base",
+      "impl": "27e34ba3ece9ad38",
+      "kind": "direct",
+      "members": [
+        {
+          "token": "0xad938e31aaf6dce815c4126c1e65a0372ab7af16",
+          "symbol": "GT26716"
+        },
+        {
+          "token": "0x8b8354d6d31b84ace6a2ce33430561267a8e3eb8",
+          "symbol": "SOIF"
+        },
+        {
+          "token": "0x0234427b9eab9bf4dd45130e54d2209643ec9e52",
+          "symbol": "DST1"
+        },
+        {
+          "token": "0x1430615fbad0163b4d301086784f0eabf2414fac",
+          "symbol": "DSE1"
+        }
+      ],
+      "in_scope": 4
+    },
+    {
+      "chain": "base",
+      "impl": "3d6a238d74bbfd7f",
+      "kind": "direct",
+      "members": [
+        {
+          "token": "0x28ea8e1f1e2c31281b40d2f5ed02b0403b1b5490",
+          "symbol": "NT"
+        },
+        {
+          "token": "0x08ffd44645d96161c53ed903cc84c9f0546477e8",
+          "symbol": "TTT"
+        },
+        {
+          "token": "0x559e696bbd69a305aa44cea5220d91d82313de20",
+          "symbol": "ATTT"
+        }
+      ],
+      "in_scope": 3
+    },
+    {
+      "chain": "base",
+      "impl": "3339876b968c920d",
+      "kind": "direct",
+      "members": [
+        {
+          "token": "0xe23d9ce9c5084d07b162cdece69112ac751992d5",
+          "symbol": "SEAS"
+        },
+        {
+          "token": "0x5027d5460ebf25ae10b6ffef32746607a70e4e0e",
+          "symbol": "AB26"
+        },
+        {
+          "token": "0xf0b1e14b141b2d51e699ce6f25afe6a900b715b8",
+          "symbol": "SMFD"
+        }
+      ],
+      "in_scope": 3
+    },
+    {
+      "chain": "bsc",
+      "impl": "78bdd43dfea44d28",
+      "kind": "erc1967-proxy",
+      "members": [
+        {
+          "token": "0x8e74d3e3ab086152ba58276f6376f7b9fba54d27",
+          "symbol": "ausdc"
+        },
+        {
+          "token": "0x52cef369b14e65fc230c3f60da4c2328cb1f233d",
+          "symbol": "ausdt"
+        },
+        {
+          "token": "0x5086d5557df24631b64c13c5af7966134a5cc432",
+          "symbol": "bUSDC"
+        }
+      ],
+      "in_scope": 3
+    },
+    {
+      "chain": "base",
+      "impl": "2da7720fcc075c5d",
+      "kind": "direct",
+      "members": [
+        {
+          "token": "0xd0d3fb863a7e819b9c2e5a4a1924705210f9da26",
+          "symbol": "ESGT"
+        },
+        {
+          "token": "0xc889431c6cacd9107c2fcd66635113b6b4d69ca9",
+          "symbol": "GRNT"
+        }
+      ],
+      "in_scope": 2
+    },
+    {
+      "chain": "base",
+      "impl": "8b124a24dfc2f2e2",
+      "kind": "direct",
+      "members": [
+        {
+          "token": "0xe0da6390f19fd79b125b5b19eee162033ba65d56",
+          "symbol": "RUSDC625474"
+        },
+        {
+          "token": "0x01878c31ee73a7c1fe9b8db948c1d4f2022100aa",
+          "symbol": "RUSDC628332"
+        }
+      ],
+      "in_scope": 0
+    },
+    {
+      "chain": "ethereum",
+      "impl": "49b9e3d0d85a6236",
+      "kind": "direct",
+      "members": [
+        {
+          "token": "0xf3b9fa48aa249a4032d0b2a4899048ccb92d1a96",
+          "symbol": "usdc"
+        },
+        {
+          "token": "0xdae5fbcec935ac14195cd377bbc0672c72af93d6",
+          "symbol": "usdt"
+        }
+      ],
+      "in_scope": 0
+    },
+    {
+      "chain": "hashkey",
+      "impl": "78bdd43dfea44d28",
+      "kind": "erc1967-proxy",
+      "members": [
+        {
+          "token": "0x1aca6cf37b26948cbc86ddd5fda43fb610533ba0",
+          "symbol": "eqwewqewq"
+        },
+        {
+          "token": "0xa340265ee6bb2058cbb3505666c651f7583196e5",
+          "symbol": "ZOE"
+        }
+      ],
+      "in_scope": 1
+    },
+    {
+      "chain": "polygon",
+      "impl": "78bdd43dfea44d28",
+      "kind": "erc1967-proxy",
+      "members": [
+        {
+          "token": "0xac0893567d43c3e7e6e35a72803df05416c1f20d",
+          "symbol": "ausdc"
+        },
+        {
+          "token": "0xb5f430ea34d743694a4bf12f8d5917d7668232b7",
+          "symbol": "ausdt"
+        }
+      ],
+      "in_scope": 2
+    },
+    {
+      "chain": "base",
+      "impl": "4c38cacf24b58f6f",
+      "kind": "direct",
+      "members": [
+        {
+          "token": "0x543b96420d072bf587b63c41c0b0922762e986ce",
+          "symbol": "usdc"
+        }
+      ],
+      "in_scope": 0
+    },
+    {
+      "chain": "base",
+      "impl": "32895df53496ac85",
+      "kind": "direct",
+      "members": [
+        {
+          "token": "0x3265841087f07f6149d8fe098fb31ee82bb39724",
+          "symbol": "Org36760"
+        }
+      ],
+      "in_scope": 0
+    },
+    {
+      "chain": "base",
+      "impl": "9d647f4129e99e2e",
+      "kind": "direct",
+      "members": [
+        {
+          "token": "0xa0b041a23bdf3f379dd928853b5b95fe795fae24",
+          "symbol": "TT63634"
+        }
+      ],
+      "in_scope": 1
+    },
+    {
+      "chain": "base",
+      "impl": "f3a031fc7cfe8caa",
+      "kind": "direct",
+      "members": [
+        {
+          "token": "0x18ae362a86908c3d82ff52500d329eabbced797e",
+          "symbol": "TUSD"
+        }
+      ],
+      "in_scope": 0
+    },
+    {
+      "chain": "base",
+      "impl": "0b9b21157fbaed52",
+      "kind": "direct",
+      "members": [
+        {
+          "token": "0x8b47b654ffa60d970aa722a32f6cde0e11b299c8",
+          "symbol": "TUSDA"
+        }
+      ],
+      "in_scope": 1
+    },
+    {
+      "chain": "base",
+      "impl": "cea27d58aa021540",
+      "kind": "direct",
+      "members": [
+        {
+          "token": "0x70034c05520f3ff5ae078620ccf6fd05b4293c02",
+          "symbol": "TESG"
+        }
+      ],
+      "in_scope": 1
+    },
+    {
+      "chain": "base",
+      "impl": "a7582a5a94889593",
+      "kind": "direct",
+      "members": [
+        {
+          "token": "0x7e420b58191515c2f1e18a5f3efabff67f6f99a1",
+          "symbol": "TTESG"
+        }
+      ],
+      "in_scope": 1
+    },
+    {
+      "chain": "base",
+      "impl": "79fdc0233f10d8fa",
+      "kind": "direct",
+      "members": [
+        {
+          "token": "0x038dd8a970bd2535a3de954bc27dc851c7e70b1b",
+          "symbol": "TTTT"
+        }
+      ],
+      "in_scope": 1
+    },
+    {
+      "chain": "base",
+      "impl": "a4ebe9575eb328df",
+      "kind": "direct",
+      "members": [
+        {
+          "token": "0x10b3edea50c3d041e0a892bdc41b8d85cc364991",
+          "symbol": "RWTE"
+        }
+      ],
+      "in_scope": 1
+    },
+    {
+      "chain": "base",
+      "impl": "cb94afe50c3bce59",
+      "kind": "direct",
+      "members": [
+        {
+          "token": "0x3afe71376d0b9e5a388e74ea1236090374379c48",
+          "symbol": "FEES"
+        }
+      ],
+      "in_scope": 1
+    },
+    {
+      "chain": "base",
+      "impl": "0b95a434b1e28874",
+      "kind": "direct",
+      "members": [
+        {
+          "token": "0xe93a86a1931cb8e6bd9518d67455173396d23ce5",
+          "symbol": "GRT"
+        }
+      ],
+      "in_scope": 1
+    },
+    {
+      "chain": "base",
+      "impl": "c181a5b70568c316",
+      "kind": "direct",
+      "members": [
+        {
+          "token": "0xb0a004ea013d90c4f4eba4f2b851fa4c5050ec78",
+          "symbol": "GRTT"
+        }
+      ],
+      "in_scope": 1
+    },
+    {
+      "chain": "base",
+      "impl": "71cc0d249a8c914c",
+      "kind": "direct",
+      "members": [
+        {
+          "token": "0x3818021cc5a3b1bcdf5d4ba4a4001a72aca66a36",
+          "symbol": "TT20"
+        }
+      ],
+      "in_scope": 1
+    },
+    {
+      "chain": "base",
+      "impl": "9e5b1f7f62214481",
+      "kind": "direct",
+      "members": [
+        {
+          "token": "0x858851175039a3a0ce2a252207199ce090a6996d",
+          "symbol": "TT30"
+        }
+      ],
+      "in_scope": 1
+    },
+    {
+      "chain": "base",
+      "impl": "ed8d7a9d3c6df9b1",
+      "kind": "direct",
+      "members": [
+        {
+          "token": "0x8a0cb16fa7e711e55da2ccacf3cb2ad1e9be17e4",
+          "symbol": "GRENT6"
+        }
+      ],
+      "in_scope": 1
+    },
+    {
+      "chain": "base",
+      "impl": "bde534e7d0b27efa",
+      "kind": "direct",
+      "members": [
+        {
+          "token": "0xe2634878b1f1caa94fd57d8a0de743d0128ce3b3",
+          "symbol": "T30"
+        }
+      ],
+      "in_scope": 1
+    },
+    {
+      "chain": "base",
+      "impl": "f9017c159dadad04",
+      "kind": "direct",
+      "members": [
+        {
+          "token": "0x034e7c3203e1afb7f06fff4e29ea8fab6858f2a5",
+          "symbol": "GREN202602"
+        }
+      ],
+      "in_scope": 1
+    },
+    {
+      "chain": "base",
+      "impl": "d6ee22ebf40f5e51",
+      "kind": "direct",
+      "members": [
+        {
+          "token": "0x3838fc062cd76eea06a509a60e84a799a8eeb0a1",
+          "symbol": "SOIF1"
+        }
+      ],
+      "in_scope": 1
+    },
+    {
+      "chain": "base",
+      "impl": "c81b90cd8bdd3296",
+      "kind": "direct",
+      "members": [
+        {
+          "token": "0xac1c233efeaa93f6e4770f4f9326fe1d48250469",
+          "symbol": "GRT26"
+        }
+      ],
+      "in_scope": 1
+    },
+    {
+      "chain": "base",
+      "impl": "9d7d2c0c6712e1b0",
+      "kind": "direct",
+      "members": [
+        {
+          "token": "0x5ae6c43438a63e9fb6c2e7c97eb02316bcc45a14",
+          "symbol": "T0727"
+        }
+      ],
+      "in_scope": 1
+    },
+    {
+      "chain": "base",
+      "impl": "7d3a813eeb3d36e1",
+      "kind": "direct",
+      "members": [
+        {
+          "token": "0xe67d519b60c21778a01f2db5c9d96235e0303ebf",
+          "symbol": "T0728AA"
+        }
+      ],
+      "in_scope": 1
+    },
+    {
+      "chain": "base",
+      "impl": "c3bff86b7533a259",
+      "kind": "direct",
+      "members": [
+        {
+          "token": "0xe6858574f60a1208b08839e4fa1c8da5c4f2052f",
+          "symbol": "NOTE"
+        }
+      ],
+      "in_scope": 1
+    },
+    {
+      "chain": "base",
+      "impl": "eac6f5166cdf1f3f",
+      "kind": "direct",
+      "members": [
+        {
+          "token": "0x3c3979bdb613fd3b65cfd59bdfd7f9d9530240d7",
+          "symbol": "NOTEAIQI"
+        }
+      ],
+      "in_scope": 1
+    },
+    {
+      "chain": "base",
+      "impl": "752064ec2bf74619",
+      "kind": "direct",
+      "members": [
+        {
+          "token": "0x979b2c1c228098e33f5427c9c567046da3309087",
+          "symbol": "NOTEICPW"
+        }
+      ],
+      "in_scope": 1
+    },
+    {
+      "chain": "base",
+      "impl": "8b212773fc603d4d",
+      "kind": "direct",
+      "members": [
+        {
+          "token": "0x76da25dd3f6a60784d961b916eaf91dacfac5022",
+          "symbol": "NOTEG506"
+        }
+      ],
+      "in_scope": 1
+    },
+    {
+      "chain": "base",
+      "impl": "461dedbd972e15f7",
+      "kind": "direct",
+      "members": [
+        {
+          "token": "0xb152641dac03909e0cbf4739c4a88d47872f2f73",
+          "symbol": "NOTEU2II"
+        }
+      ],
+      "in_scope": 1
+    },
+    {
+      "chain": "base",
+      "impl": "4d213226b65a94bc",
+      "kind": "direct",
+      "members": [
+        {
+          "token": "0x203adbbfd058fee2cb0814346f716dc559de0d77",
+          "symbol": "NOTE24IZ"
+        }
+      ],
+      "in_scope": 1
+    },
+    {
+      "chain": "base",
+      "impl": "a4f6f30a7b5a8e22",
+      "kind": "direct",
+      "members": [
+        {
+          "token": "0xc4d91b769f0bd8af2bf7f02862cd233e62c139d4",
+          "symbol": "JPYC"
+        }
+      ],
+      "in_scope": 0
+    },
+    {
+      "chain": "base",
+      "impl": "5990ea14f1ff96b8",
+      "kind": "direct",
+      "members": [
+        {
+          "token": "0xd1ac407fe35aae353271c97e2bc0c46a77027711",
+          "symbol": "NOTEALNE"
+        }
+      ],
+      "in_scope": 1
+    },
+    {
+      "chain": "base",
+      "impl": "2ad629807afd20f9",
+      "kind": "direct",
+      "members": [
+        {
+          "token": "0x47a0fd31a568f7a340f309c5a1f2b18a3492a83e",
+          "symbol": "KREST"
+        }
+      ],
+      "in_scope": 1
+    },
+    {
+      "chain": "base",
+      "impl": "beaaf945f3151a7c",
+      "kind": "direct",
+      "members": [
+        {
+          "token": "0x6b70a81e010d8cefe7c44701e490337661785644",
+          "symbol": "cBOND"
+        }
+      ],
+      "in_scope": 1
+    },
+    {
+      "chain": "bsc",
+      "impl": "66b3d011b240f925",
+      "kind": "direct",
+      "members": [
+        {
+          "token": "0x6f4a0efe923fd35434fbc564654550467613ee5f",
+          "symbol": "usdc"
+        }
+      ],
+      "in_scope": 0
+    },
+    {
+      "chain": "bsc",
+      "impl": "24d0ee5ae6456e9e",
+      "kind": "direct",
+      "members": [
+        {
+          "token": "0xe98ddfade9e07c60aa667b20426f00df7cd6dfc1",
+          "symbol": "usdt"
+        }
+      ],
+      "in_scope": 0
+    },
+    {
+      "chain": "bsc",
+      "impl": "7b7b68b79670d213",
+      "kind": "direct",
+      "members": [
+        {
+          "token": "0xd7a43ff981c685299e8e4334f80ca8c6a036874e",
+          "symbol": "TT10"
+        }
+      ],
+      "in_scope": 1
+    },
+    {
+      "chain": "bsc",
+      "impl": "0e39e3cdb1e600cb",
+      "kind": "direct",
+      "members": [
+        {
+          "token": "0xcc5a9228a99520a95d8910d78fff31c3d0a483fb",
+          "symbol": "FEFE"
+        }
+      ],
+      "in_scope": 1
+    },
+    {
+      "chain": "ethereum",
+      "impl": "cc2c31270a228c66",
+      "kind": "direct",
+      "members": [
+        {
+          "token": "0x443f74373f3c69f5f6fcd3057d6f9dc315c866f5",
+          "symbol": "oUSD"
+        }
+      ],
+      "in_scope": 1
+    },
+    {
+      "chain": "hashkey",
+      "impl": "035281a6b829992d",
+      "kind": "direct",
+      "members": [
+        {
+          "token": "0x6512f8c28172944c7e646f1596d7507b0b21f727",
+          "symbol": "usdc"
+        }
+      ],
+      "in_scope": 0
+    },
+    {
+      "chain": "monad",
+      "impl": "59ee2c4eafa17258",
+      "kind": "direct",
+      "members": [
+        {
+          "token": "0x534b2f3a21130d7a60830c2df862319e593943a3",
+          "symbol": "usdc"
+        }
+      ],
+      "in_scope": 0
+    },
+    {
+      "chain": "monad",
+      "impl": "8b124a24dfc2f2e2",
+      "kind": "direct",
+      "members": [
+        {
+          "token": "0x16e5480790e4cb9fcb42a023766e67723ea97de5",
+          "symbol": "RUSDC623663"
+        }
+      ],
+      "in_scope": 1
+    },
+    {
+      "chain": "monad",
+      "impl": "beaaf945f3151a7c",
+      "kind": "direct",
+      "members": [
+        {
+          "token": "0xe32825bb4bf312688233f68abde3eb6dcbc89caf",
+          "symbol": "cSETTLE"
+        }
+      ],
+      "in_scope": 1
+    },
+    {
+      "chain": "polygon",
+      "impl": "035281a6b829992d",
+      "kind": "direct",
+      "members": [
+        {
+          "token": "0xa8924cc7f8eb8ee4e08926867027de3ee4cdcf07",
+          "symbol": "usdt"
+        }
+      ],
+      "in_scope": 0
+    },
+    {
+      "chain": "polygon",
+      "impl": "cd287a8493ddb028",
+      "kind": "direct",
+      "members": [
+        {
+          "token": "0x41e94eb019c0762f9bfcf9fb1e58725bfb0e7582",
+          "symbol": "usdc"
+        }
+      ],
+      "in_scope": 0
+    }
+  ],
+  "unknown": [],
+  "summary": {
+    "tokens": 285,
+    "in_scope_tokens": 253,
+    "in_scope_implementations": 46,
+    "largest_group": 81,
+    "unreadable": 0
+  },
+  "honesty": {
+    "rows_are_not_coverage": "Rows count deployments; implementations count distinct code. When one implementation carries thirty rows, thirty passing rows are one passing implementation observed thirty times.",
+    "proxies_are_resolved": "Minimal-proxy clones and ERC-1967 proxies are grouped by the code they delegate to, not by the shell, so N identical shells pointing at different logic are never merged.",
+    "unreadable_is_not_grouped": "A token whose code we could not fetch joins no group. Merging it into one would assert a sameness we never checked."
+  }
+}
