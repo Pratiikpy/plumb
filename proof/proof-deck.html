@@ -158,7 +158,7 @@ footer .mono{color:var(--fog)}
   <div class="chips">
     <span class="chip live">● deployed on Monad</span>
     <span class="chip">570 checks passing</span>
-    <span class="chip">292 tokens measured</span>
+    <span class="chip">317 tokens measured</span>
     <span class="chip">12.36M blocks scanned</span>
     <span class="chip">reads live Cleanverse CVI</span>
   </div>
@@ -183,7 +183,7 @@ answer is on Monad right now.</p>
     <p>A refusal that survives its own transaction, with the rule that caused it,
     queryable on-chain.</p></div>
   <div class="card"><span class="lab">Measured</span>
-    <p>292 tokens against the ERC-3643 standard. 12.36M blocks of refusal
+    <p>317 tokens against the ERC-3643 standard. 12.36M blocks of refusal
     history. Every figure re-derivable.</p></div>
   <div class="card warn"><span class="lab">Not claimed</span>
     <p>Not an audit, not a rating, not investment advice. It measures the code layer
@@ -419,7 +419,7 @@ CONCLUSION: CVA is closed to third parties on this chain. Not skipped - unreacha
     
 <table class="tbl feat">
 <tr><th>Tool</th><th>Question</th><th>Result, this snapshot</th></tr>
-<tr><td class="mono strong">probe</td><td>Does the gate actually fire, or is it decorative?</td><td>31 Monad A-Tokens: 12 ENFORCING · 13 NO_SUPPLY · 6 GATE_NOT_OBSERVABLE · <strong>0 decorative</strong></td></tr><tr><td class="mono strong">conformance</td><td>Does this token implement ERC-3643?</td><td><strong>0 of 259</strong> permissioned tokens conform. 259/259 miss <code>identityRegistry()</code> and <code>compliance()</code>.</td></tr><tr><td class="mono strong">exit</td><td>Who may this holder legally sell to?</td><td>3 of 3 enumerable counterparties reachable. Bid depth <strong>NOT_MEASURED</strong> — reach is not liquidity.</td></tr><tr><td class="mono strong">sentinel</td><td>At what position size does each right switch on?</td><td>transfer/approve: no ceiling to 10¹². <strong>redeem and burn: FUNCTION_ABSENT.</strong></td></tr><tr><td class="mono strong">leakage</td><td>Is there a route around the gate?</td><td>36 candidates, 3 holders, <strong>no structural route</strong>. Found the 7702 account holding 9.93%.</td></tr><tr><td class="mono strong">circularity</td><td>Is the backstop denominated in what it backstops?</td><td>992/992 pairs readable, 0 holding edges, <strong>no cycle in a complete graph</strong>.</td></tr><tr><td class="mono strong">heartbeat</td><td>What has gone quiet?</td><td>32 assets observed. All <strong>NO_BASELINE</strong> — refuses to alarm on one observation.</td></tr>
+<tr><td class="mono strong">probe</td><td>Does the gate actually fire, or is it decorative?</td><td>31 Monad A-Tokens: 12 ENFORCING · 13 NO_SUPPLY · 6 GATE_NOT_OBSERVABLE · <strong>0 decorative</strong></td></tr><tr><td class="mono strong">conformance</td><td>Does this token implement ERC-3643?</td><td><strong>0 of 283</strong> permissioned tokens conform. 283/283 miss <code>identityRegistry()</code> and <code>compliance()</code>.</td></tr><tr><td class="mono strong">exit</td><td>Who may this holder legally sell to?</td><td>3 of 3 enumerable counterparties reachable. Bid depth <strong>NOT_MEASURED</strong> — reach is not liquidity.</td></tr><tr><td class="mono strong">sentinel</td><td>At what position size does each right switch on?</td><td>transfer/approve: no ceiling to 10¹². <strong>redeem and burn: FUNCTION_ABSENT.</strong></td></tr><tr><td class="mono strong">leakage</td><td>Is there a route around the gate?</td><td>36 candidates, 3 holders, <strong>no structural route</strong>. Found the 7702 account holding 9.93%.</td></tr><tr><td class="mono strong">circularity</td><td>Is the backstop denominated in what it backstops?</td><td>992/992 pairs readable, 0 holding edges, <strong>no cycle in a complete graph</strong>.</td></tr><tr><td class="mono strong">heartbeat</td><td>What has gone quiet?</td><td>32 assets observed. All <strong>NO_BASELINE</strong> — refuses to alarm on one observation.</td></tr>
 <tr><td class="mono strong">archaeology</td><td>Has a compliance control ever been used?</td>
 <td><strong>0 times</strong> across 12,356,415 blocks of complete history. 43,088 such events found on 4,961 other contracts — the built-in positive control.</td></tr>
 <tr><td class="mono strong">depth</td><td>How many parties stand between you and the asset?</td>

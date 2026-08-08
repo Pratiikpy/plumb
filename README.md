@@ -82,8 +82,11 @@ never grades.
 
 ## What it measured
 
-**292 tokens across 6 EVM chains. 259 permissioned. 48 distinct
+**317 tokens across 6 EVM chains. 283 permissioned. 68 distinct
 implementations behind them. 24 reached Stage 0. None reached Stage 1.**
+
+Our own newly issued A-Token is one of them, graded by the same vectors — it is in
+the table because the universe is derived from Cleanverse's API, not curated by us.
 
 Chains: Monad Testnet (10143) · Base Sepolia (84532) · Ethereum Sepolia
 (11155111) · Polygon Amoy (80002) · BNB Smart Chain Testnet (97) · HashKey Chain

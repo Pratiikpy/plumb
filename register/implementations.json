@@ -1466,6 +1466,206 @@
       "kind": "erc1967-proxy",
       "size": 122
     },
+    "0xe59ff361a2b183938964f03c0d3a9225a1bb69e2": {
+      "chain": "base",
+      "symbol": "NOTE2E1C",
+      "in_scope": true,
+      "impl": "f9231f7d51e77cfb",
+      "kind": "direct",
+      "size": 5683
+    },
+    "0xf217639314e862a998ed94cb90b4253f2311be7e": {
+      "chain": "base",
+      "symbol": "NOTE8OK3",
+      "in_scope": true,
+      "impl": "58ce341480146eda",
+      "kind": "direct",
+      "size": 5683
+    },
+    "0xe9b25a390100f04a585eec03a1c987ad29a978c0": {
+      "chain": "base",
+      "symbol": "NOTEVQHD",
+      "in_scope": true,
+      "impl": "6ba475d9df601672",
+      "kind": "direct",
+      "size": 5162
+    },
+    "0xbbac4fa64cc317de99e1fe88eea5f5d8cb5923fd": {
+      "chain": "base",
+      "symbol": "NOTEH45I",
+      "in_scope": true,
+      "impl": "a28d9dfcdf046f48",
+      "kind": "direct",
+      "size": 5683
+    },
+    "0xb7bd4e82d16cd753365a0005807c418e66006c08": {
+      "chain": "base",
+      "symbol": "NOTEKJLE",
+      "in_scope": true,
+      "impl": "7329354408e8e997",
+      "kind": "direct",
+      "size": 5683
+    },
+    "0x96b54560610b0651ac865bd8f9f46b789311d733": {
+      "chain": "base",
+      "symbol": "NOTER6T2",
+      "in_scope": true,
+      "impl": "3003b66fd6f0157c",
+      "kind": "direct",
+      "size": 5683
+    },
+    "0x7a78912533b43c483621200b4919806c0b855e5b": {
+      "chain": "base",
+      "symbol": "cBOND2",
+      "in_scope": true,
+      "impl": "e3848831ed4bd3c9",
+      "kind": "direct",
+      "size": 7653
+    },
+    "0x6d825c75f1c3f85cfca34cee4eac854a08ac6c5d": {
+      "chain": "base",
+      "symbol": "NOTEA5CD",
+      "in_scope": true,
+      "impl": "d263f3347ab94bb1",
+      "kind": "direct",
+      "size": 5103
+    },
+    "0x6b9de0cd3148d542c7b6d2df759725fe503ac3c9": {
+      "chain": "base",
+      "symbol": "aCFNRLJN",
+      "in_scope": true,
+      "impl": "5f623aa3e9743fab",
+      "kind": "erc1967-proxy",
+      "size": 122
+    },
+    "0x4972c179e20ecda206c2cde45feb6cdabfc996e4": {
+      "chain": "base",
+      "symbol": "CFUSD",
+      "in_scope": false,
+      "impl": "66b921341ab7f3f3",
+      "kind": "direct",
+      "size": 1895
+    },
+    "0xd1aa22408be86ce7d19a2af75cc775421c50ebf8": {
+      "chain": "base",
+      "symbol": "WUSD78126",
+      "in_scope": true,
+      "impl": "5f623aa3e9743fab",
+      "kind": "erc1967-proxy",
+      "size": 122
+    },
+    "0xd2060eecd6a7d666f7b9f883006462b4e81a7e8e": {
+      "chain": "base",
+      "symbol": "NOTEFR4S",
+      "in_scope": true,
+      "impl": "33068f4b8f103a0b",
+      "kind": "direct",
+      "size": 5103
+    },
+    "0xb33d4820031002c00d14daf865cb6988e554efa5": {
+      "chain": "base",
+      "symbol": "NOTEOPZF",
+      "in_scope": true,
+      "impl": "12e79fecf242e8c4",
+      "kind": "direct",
+      "size": 5103
+    },
+    "0x23275c06b1fdba456b2f7217976cb2d6aa842c62": {
+      "chain": "base",
+      "symbol": "NOTED2QW",
+      "in_scope": true,
+      "impl": "d3fef20073e712b8",
+      "kind": "direct",
+      "size": 5103
+    },
+    "0x007032c1e1cd983179a1c47e18b8ffdb88fd39da": {
+      "chain": "base",
+      "symbol": "NOTELQH7",
+      "in_scope": true,
+      "impl": "d0e5b3826931dbc9",
+      "kind": "direct",
+      "size": 5103
+    },
+    "0xb40b2509e35e3eb8aaf03fd8f2eac331e2e6c2c1": {
+      "chain": "base",
+      "symbol": "NOTEO9MP",
+      "in_scope": true,
+      "impl": "20a12a6f5ca2aa3f",
+      "kind": "direct",
+      "size": 5103
+    },
+    "0x40ae7a3778434b0ace66a717015f5d66b01d0789": {
+      "chain": "base",
+      "symbol": "NOTE8XTJ",
+      "in_scope": true,
+      "impl": "9c9091dd89cb1a7a",
+      "kind": "direct",
+      "size": 5103
+    },
+    "0xd4650431e08caa4cb4313b3096b97a2b84e28237": {
+      "chain": "base",
+      "symbol": "NOTEAXEY",
+      "in_scope": true,
+      "impl": "d971a9a6c86f899a",
+      "kind": "direct",
+      "size": 5103
+    },
+    "0x4ec7efc97468ffebe1596c8858a8771da234353c": {
+      "chain": "base",
+      "symbol": "NOTEITBP",
+      "in_scope": true,
+      "impl": "87a65044263faabc",
+      "kind": "direct",
+      "size": 5103
+    },
+    "0x30c191694736d3d04d3cbfe32311183f640ba7ec": {
+      "chain": "base",
+      "symbol": "NOTE5605",
+      "in_scope": true,
+      "impl": "24b3ddf411480724",
+      "kind": "direct",
+      "size": 5103
+    },
+    "0x19258b136d148bdac6685cd8a6e4e7a5e1d6c16a": {
+      "chain": "base",
+      "symbol": "NOTEJ9U5",
+      "in_scope": true,
+      "impl": "53ed98a5c37a0763",
+      "kind": "direct",
+      "size": 5103
+    },
+    "0xeed8d876ced8354ddfbbb970e7e14584f7f5de5e": {
+      "chain": "base",
+      "symbol": "NOTERTHA",
+      "in_scope": true,
+      "impl": "37df98ba882453df",
+      "kind": "direct",
+      "size": 5103
+    },
+    "0xe482db1c83bb1a22c93642ad2494845dd367a369": {
+      "chain": "base",
+      "symbol": "csETH",
+      "in_scope": true,
+      "impl": "556fe6c26ffd3425",
+      "kind": "erc1967-proxy",
+      "size": 130
+    },
+    "0xf8afe7f0c815fe336f10f14a21448e036e7a82b2": {
+      "chain": "base",
+      "symbol": "csETH2",
+      "in_scope": true,
+      "impl": "556fe6c26ffd3425",
+      "kind": "erc1967-proxy",
+      "size": 130
+    },
+    "0xf885f753175d1f9c6e7a7e1c39336a80d4dbe29b": {
+      "chain": "base",
+      "symbol": "PVRWB",
+      "in_scope": true,
+      "impl": "5f623aa3e9743fab",
+      "kind": "erc1967-proxy",
+      "size": 122
+    },
     "0x6f4a0efe923fd35434fbc564654550467613ee5f": {
       "chain": "bsc",
       "symbol": "usdc",
@@ -2884,9 +3084,21 @@
         {
           "token": "0x32768723ddf97d1ef3fcc35ac35d1d661be885a4",
           "symbol": "UNLBUNIVB"
+        },
+        {
+          "token": "0x6b9de0cd3148d542c7b6d2df759725fe503ac3c9",
+          "symbol": "aCFNRLJN"
+        },
+        {
+          "token": "0xd1aa22408be86ce7d19a2af75cc775421c50ebf8",
+          "symbol": "WUSD78126"
+        },
+        {
+          "token": "0xf885f753175d1f9c6e7a7e1c39336a80d4dbe29b",
+          "symbol": "PVRWB"
         }
       ],
-      "in_scope": 60
+      "in_scope": 63
     },
     {
       "chain": "base",
@@ -3377,6 +3589,22 @@
       "in_scope": 0
     },
     {
+      "chain": "base",
+      "impl": "556fe6c26ffd3425",
+      "kind": "erc1967-proxy",
+      "members": [
+        {
+          "token": "0xe482db1c83bb1a22c93642ad2494845dd367a369",
+          "symbol": "csETH"
+        },
+        {
+          "token": "0xf8afe7f0c815fe336f10f14a21448e036e7a82b2",
+          "symbol": "csETH2"
+        }
+      ],
+      "in_scope": 2
+    },
+    {
       "chain": "ethereum",
       "impl": "49b9e3d0d85a6236",
       "kind": "direct",
@@ -3797,6 +4025,246 @@
       "in_scope": 1
     },
     {
+      "chain": "base",
+      "impl": "f9231f7d51e77cfb",
+      "kind": "direct",
+      "members": [
+        {
+          "token": "0xe59ff361a2b183938964f03c0d3a9225a1bb69e2",
+          "symbol": "NOTE2E1C"
+        }
+      ],
+      "in_scope": 1
+    },
+    {
+      "chain": "base",
+      "impl": "58ce341480146eda",
+      "kind": "direct",
+      "members": [
+        {
+          "token": "0xf217639314e862a998ed94cb90b4253f2311be7e",
+          "symbol": "NOTE8OK3"
+        }
+      ],
+      "in_scope": 1
+    },
+    {
+      "chain": "base",
+      "impl": "6ba475d9df601672",
+      "kind": "direct",
+      "members": [
+        {
+          "token": "0xe9b25a390100f04a585eec03a1c987ad29a978c0",
+          "symbol": "NOTEVQHD"
+        }
+      ],
+      "in_scope": 1
+    },
+    {
+      "chain": "base",
+      "impl": "a28d9dfcdf046f48",
+      "kind": "direct",
+      "members": [
+        {
+          "token": "0xbbac4fa64cc317de99e1fe88eea5f5d8cb5923fd",
+          "symbol": "NOTEH45I"
+        }
+      ],
+      "in_scope": 1
+    },
+    {
+      "chain": "base",
+      "impl": "7329354408e8e997",
+      "kind": "direct",
+      "members": [
+        {
+          "token": "0xb7bd4e82d16cd753365a0005807c418e66006c08",
+          "symbol": "NOTEKJLE"
+        }
+      ],
+      "in_scope": 1
+    },
+    {
+      "chain": "base",
+      "impl": "3003b66fd6f0157c",
+      "kind": "direct",
+      "members": [
+        {
+          "token": "0x96b54560610b0651ac865bd8f9f46b789311d733",
+          "symbol": "NOTER6T2"
+        }
+      ],
+      "in_scope": 1
+    },
+    {
+      "chain": "base",
+      "impl": "e3848831ed4bd3c9",
+      "kind": "direct",
+      "members": [
+        {
+          "token": "0x7a78912533b43c483621200b4919806c0b855e5b",
+          "symbol": "cBOND2"
+        }
+      ],
+      "in_scope": 1
+    },
+    {
+      "chain": "base",
+      "impl": "d263f3347ab94bb1",
+      "kind": "direct",
+      "members": [
+        {
+          "token": "0x6d825c75f1c3f85cfca34cee4eac854a08ac6c5d",
+          "symbol": "NOTEA5CD"
+        }
+      ],
+      "in_scope": 1
+    },
+    {
+      "chain": "base",
+      "impl": "66b921341ab7f3f3",
+      "kind": "direct",
+      "members": [
+        {
+          "token": "0x4972c179e20ecda206c2cde45feb6cdabfc996e4",
+          "symbol": "CFUSD"
+        }
+      ],
+      "in_scope": 0
+    },
+    {
+      "chain": "base",
+      "impl": "33068f4b8f103a0b",
+      "kind": "direct",
+      "members": [
+        {
+          "token": "0xd2060eecd6a7d666f7b9f883006462b4e81a7e8e",
+          "symbol": "NOTEFR4S"
+        }
+      ],
+      "in_scope": 1
+    },
+    {
+      "chain": "base",
+      "impl": "12e79fecf242e8c4",
+      "kind": "direct",
+      "members": [
+        {
+          "token": "0xb33d4820031002c00d14daf865cb6988e554efa5",
+          "symbol": "NOTEOPZF"
+        }
+      ],
+      "in_scope": 1
+    },
+    {
+      "chain": "base",
+      "impl": "d3fef20073e712b8",
+      "kind": "direct",
+      "members": [
+        {
+          "token": "0x23275c06b1fdba456b2f7217976cb2d6aa842c62",
+          "symbol": "NOTED2QW"
+        }
+      ],
+      "in_scope": 1
+    },
+    {
+      "chain": "base",
+      "impl": "d0e5b3826931dbc9",
+      "kind": "direct",
+      "members": [
+        {
+          "token": "0x007032c1e1cd983179a1c47e18b8ffdb88fd39da",
+          "symbol": "NOTELQH7"
+        }
+      ],
+      "in_scope": 1
+    },
+    {
+      "chain": "base",
+      "impl": "20a12a6f5ca2aa3f",
+      "kind": "direct",
+      "members": [
+        {
+          "token": "0xb40b2509e35e3eb8aaf03fd8f2eac331e2e6c2c1",
+          "symbol": "NOTEO9MP"
+        }
+      ],
+      "in_scope": 1
+    },
+    {
+      "chain": "base",
+      "impl": "9c9091dd89cb1a7a",
+      "kind": "direct",
+      "members": [
+        {
+          "token": "0x40ae7a3778434b0ace66a717015f5d66b01d0789",
+          "symbol": "NOTE8XTJ"
+        }
+      ],
+      "in_scope": 1
+    },
+    {
+      "chain": "base",
+      "impl": "d971a9a6c86f899a",
+      "kind": "direct",
+      "members": [
+        {
+          "token": "0xd4650431e08caa4cb4313b3096b97a2b84e28237",
+          "symbol": "NOTEAXEY"
+        }
+      ],
+      "in_scope": 1
+    },
+    {
+      "chain": "base",
+      "impl": "87a65044263faabc",
+      "kind": "direct",
+      "members": [
+        {
+          "token": "0x4ec7efc97468ffebe1596c8858a8771da234353c",
+          "symbol": "NOTEITBP"
+        }
+      ],
+      "in_scope": 1
+    },
+    {
+      "chain": "base",
+      "impl": "24b3ddf411480724",
+      "kind": "direct",
+      "members": [
+        {
+          "token": "0x30c191694736d3d04d3cbfe32311183f640ba7ec",
+          "symbol": "NOTE5605"
+        }
+      ],
+      "in_scope": 1
+    },
+    {
+      "chain": "base",
+      "impl": "53ed98a5c37a0763",
+      "kind": "direct",
+      "members": [
+        {
+          "token": "0x19258b136d148bdac6685cd8a6e4e7a5e1d6c16a",
+          "symbol": "NOTEJ9U5"
+        }
+      ],
+      "in_scope": 1
+    },
+    {
+      "chain": "base",
+      "impl": "37df98ba882453df",
+      "kind": "direct",
+      "members": [
+        {
+          "token": "0xeed8d876ced8354ddfbbb970e7e14584f7f5de5e",
+          "symbol": "NOTERTHA"
+        }
+      ],
+      "in_scope": 1
+    },
+    {
       "chain": "bsc",
       "impl": "66b3d011b240f925",
       "kind": "direct",
@@ -3931,9 +4399,9 @@
   ],
   "unknown": [],
   "summary": {
-    "tokens": 285,
-    "in_scope_tokens": 253,
-    "in_scope_implementations": 46,
+    "tokens": 310,
+    "in_scope_tokens": 277,
+    "in_scope_implementations": 66,
     "largest_group": 81,
     "unreadable": 0
   },

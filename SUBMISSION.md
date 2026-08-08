@@ -91,7 +91,7 @@ the rows that used it.
   tokens and four entire chains missing, including every tokenized equity on Monad
   (hNVDA, hAAPL, hTSLA, hMSFT, hAMZN, hGOOGL, hMETA, hAMD, hNFLX, hCOIN). The universe
   is now derived from Cleanverse every run. A curated list cannot report what it omits.
-- **The ecosystem grew 74 tokens in 20 hours** — 222 → 296 between our first and
+- **The ecosystem grew 74 tokens in 20 hours** — 222 → {{universe_tokens}} between our first and
   latest snapshot, as other teams deployed. The archive caught it because it was
   already watching.
 - **A live credential was edited underneath us, and nothing recorded it.** The A-Pass
@@ -214,7 +214,7 @@ credentialed address and **2 (no A-Pass)** for an uncredentialed one.
 
 The `min_tier: 10` floor is the point. It is the substance requirement Cleanverse's
 deployed gate does not itself make, and the one the Register records as unmeasured
-across all 259 permissioned tokens. Our asset enforces it.
+across all {{graded}} permissioned tokens. Our asset enforces it.
 
 The admin wallet was generated fresh for this. The deployer key used elsewhere in this
 repo was exposed in a working transcript, and an exposed key must never hold a

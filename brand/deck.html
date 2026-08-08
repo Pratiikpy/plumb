@@ -218,17 +218,17 @@ recordId = _write(asset, from, to, amount, allowed, reason);
   its own API, not a list we curated — against one versioned ERC-3643 vector set, at
   one block, reproducibly.</p>
   <div class="stats">
-    <div class="stat"><div class="n">292</div><div class="l">tokens measured</div>
+    <div class="stat"><div class="n">317</div><div class="l">tokens measured</div>
       <div class="h">six chains Cleanverse operates on</div></div>
-    <div class="stat"><div class="n">259</div><div class="l">permissioned</div>
+    <div class="stat"><div class="n">283</div><div class="l">permissioned</div>
       <div class="h">plain ERC-20s excluded, and said so</div></div>
-    <div class="stat"><div class="n g">48</div><div class="l">implementations</div>
-      <div class="h">behind those 259 tokens</div></div>
+    <div class="stat"><div class="n g">68</div><div class="l">implementations</div>
+      <div class="h">behind those 283 tokens</div></div>
     <div class="stat"><div class="n">24</div><div class="l">reached stage 0</div>
       <div class="h">gate observable at all</div></div>
   </div>
   <p style="margin-top:22px"><strong>Rows are not coverage.</strong> One factory
-  carries 81 of these tokens byte-for-byte. Twenty-four passing rows are not
+  carries 80 of these tokens byte-for-byte. Twenty-four passing rows are not
   twenty-four findings. Every row names its implementation, and proxies resolve to the logic they
   delegate to. <strong>We also found our own gap this way:</strong> we had been
   measuring 157 tokens on 2 chains until the authenticated API returned 222 on 7 —
@@ -311,7 +311,7 @@ recordId = _write(asset, from, to, amount, allowed, reason);
       <p>No fault could make them fail. Labelled, never hidden.</p></div>
     <div class="card"><div class="k">On live data</div>
       <div class="v">10 one-sided</div>
-      <p>Only ever returned one answer across 259 tokens.</p></div>
+      <p>Only ever returned one answer across 283 tokens.</p></div>
     <div class="card"><div class="k">Never exercised</div>
       <div class="v">11</div>
       <p>No live token reached them. Reported, not quietly counted as passes.</p></div>
@@ -426,7 +426,7 @@ recordId = _write(asset, from, to, amount, allowed, reason);
         <td><span class="good">Live · plumb.vercel.app/register</span></td>
         <td class="mono">byte-verified against the build</td></tr>
       <tr><td><span class="t1">Conformance suite</span><span class="t2">27 vectors, versioned</span></td>
-        <td><span class="good">Run on 292 tokens, 6 chains</span></td>
+        <td><span class="good">Run on 317 tokens, 6 chains</span></td>
         <td class="mono">22 proven under fault injection</td></tr>
       <tr><td><span class="t1">Archive</span><span class="t2">append-only, chain-anchored</span></td>
         <td><span class="good">Capturing</span></td>
