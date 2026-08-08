@@ -254,7 +254,11 @@ class Cleanverse:
         # ciphertexts — a small JSON object encrypts to 24 — sitting in the
         # payload as base64 for the caller to misread as a value. Length is not
         # evidence of anything; being on the encrypted list is.
-        if isinstance(payload, dict) and isinstance(payload.get("data"), str):
+        # An error reply carries data:"" — attempting to decrypt an empty string
+        # produced a spurious "_decrypt_error: empty plaintext" that buried the
+        # real message ("Duplicate issue request..."). An empty field is not
+        # ciphertext.
+        if isinstance(payload, dict) and isinstance(payload.get("data"), str)                 and payload["data"].strip():
             try:
                 payload = {**payload, "data": crypto.decrypt(payload["data"],
                                                              self.api_key)}

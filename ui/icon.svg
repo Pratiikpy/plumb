@@ -1,0 +1,21 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512" width="512" height="512"
+     role="img" aria-label="Plumb">
+  <!-- A plumb bob: the oldest instrument for checking that something is actually
+       true, rather than taking its word for it. The line is the measurement; the
+       green is the only colour on the mark, reserved for proof, exactly as it is
+       on the site. -->
+  <rect width="512" height="512" rx="112" fill="#0A0A0A"/>
+
+  <!-- the line -->
+  <path d="M256 84 V300" stroke="#FAFAF7" stroke-width="10" stroke-linecap="round"/>
+
+  <!-- the fixing point -->
+  <circle cx="256" cy="84" r="17" fill="#FAFAF7"/>
+
+  <!-- the bob -->
+  <path d="M256 292 L312 350 L256 462 L200 350 Z" fill="#059669"/>
+
+  <!-- the tip, left open so the point reads as a point and not a blob -->
+  <path d="M256 292 L312 350 L256 462 L200 350 Z" fill="none"
+        stroke="#059669" stroke-width="9" stroke-linejoin="miter" stroke-miterlimit="8"/>
+</svg>

@@ -1,0 +1,39 @@
+{
+  "submitted_at": "2026-08-08T14:34:56Z",
+  "request": {
+    "chain": "base",
+    "token_name": "Plumb Verified Receivable",
+    "token_symbol": "PVRWB",
+    "decimals": 6,
+    "admin_address": "0x0FBDC3209F52bcc999039d67F03F5c888400cFb2",
+    "rule": {
+      "allowed_group": "",
+      "allowed_sub_group": "",
+      "min_tier": 10,
+      "min_sub_tier": 0
+    },
+    "icon": "https://plumb.vercel.app/icon-512.png"
+  },
+  "response": {
+    "code": "0000",
+    "message": "success",
+    "data": {
+      "todo": true,
+      "requestId": "IA20260808223456233580",
+      "issueAssetId": 338
+    }
+  },
+  "requestId": "IA20260808223456233580",
+  "terminal": {
+    "flowType": "LAUNCH",
+    "requestId": "IA20260808223456233580",
+    "applyStatus": "ISSUED",
+    "chain": "base",
+    "atokenAddress": "0xf885f753175D1f9C6e7A7e1C39336A80D4dbE29B",
+    "tokenSymbol": "PVRWB",
+    "tokenName": "Plumb Verified Receivable",
+    "txHash": "0xc2b45fa947122af11c2626979a061f2e511cdaf6ecda2218dc3781eac5cc21bd",
+    "issuedAt": "2026-08-08 22:34:57",
+    "createTime": "2026-08-08 22:34:57"
+  }
+}
