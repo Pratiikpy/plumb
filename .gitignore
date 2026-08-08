@@ -57,3 +57,10 @@ contracts/cache/
 # contracts/ as a gitlink and silently drop all 15 Solidity files. Kept aside
 # rather than deleted, and never committed.
 contracts/.git.disabled-empty-forge-init/
+
+# Personal working files and scratch. Not project-relevant; a public repo should
+# carry the work, not the notes-to-self that produced it.
+goal.txt
+EMAIL-invitation-request.md
+conformance/_fork-*.json
+probe/results/*.bak
