@@ -1,0 +1,356 @@
+{
+  "token": "0xaC0893567D43C3E7e6e35a72803df05416C1f20D",
+  "holder": "0x03681955065AF6EA51660dd63e7634fd0dE4d0a8",
+  "receiver": "0xBe58C5eE13bE6a4aD8C9735c10a2967ED528CfBB",
+  "chain_id": 10143,
+  "rpc": "http://127.0.0.1:8546",
+  "ladder": [
+    1,
+    10,
+    100,
+    1000,
+    10000,
+    100000,
+    1000000,
+    10000000,
+    100000000,
+    1000000000,
+    10000000000,
+    100000000000,
+    1000000000000
+  ],
+  "contract_reachable": true,
+  "fabricated_balance": true,
+  "fabrication_note": "Balances were fabricated on a fork, so sizes above the holder's real position were probed.",
+  "rights": [
+    {
+      "right": "transfer",
+      "means": "move your position to another eligible party",
+      "contract_reachable": true,
+      "samples": [
+        {
+          "amount": 1,
+          "outcome": "ALLOWED"
+        },
+        {
+          "amount": 10,
+          "outcome": "ALLOWED"
+        },
+        {
+          "amount": 100,
+          "outcome": "ALLOWED"
+        },
+        {
+          "amount": 1000,
+          "outcome": "ALLOWED"
+        },
+        {
+          "amount": 10000,
+          "outcome": "ALLOWED"
+        },
+        {
+          "amount": 100000,
+          "outcome": "ALLOWED"
+        },
+        {
+          "amount": 1000000,
+          "outcome": "ALLOWED"
+        },
+        {
+          "amount": 10000000,
+          "outcome": "ALLOWED"
+        },
+        {
+          "amount": 100000000,
+          "outcome": "ALLOWED"
+        },
+        {
+          "amount": 1000000000,
+          "outcome": "ALLOWED"
+        },
+        {
+          "amount": 10000000000,
+          "outcome": "ALLOWED"
+        },
+        {
+          "amount": 100000000000,
+          "outcome": "ALLOWED"
+        },
+        {
+          "amount": 1000000000000,
+          "outcome": "ALLOWED"
+        }
+      ],
+      "state": "NO_CEILING_FOUND",
+      "detail": "Allowed at every probed size up to 1000000000000. No compliance ceiling exists below that, which is a bound on our ladder, not proof of none.",
+      "max_allowed": 1000000000000
+    },
+    {
+      "right": "approve",
+      "means": "authorise a venue or agent to move your position",
+      "contract_reachable": true,
+      "samples": [
+        {
+          "amount": 1,
+          "outcome": "ALLOWED"
+        },
+        {
+          "amount": 10,
+          "outcome": "ALLOWED"
+        },
+        {
+          "amount": 100,
+          "outcome": "ALLOWED"
+        },
+        {
+          "amount": 1000,
+          "outcome": "ALLOWED"
+        },
+        {
+          "amount": 10000,
+          "outcome": "ALLOWED"
+        },
+        {
+          "amount": 100000,
+          "outcome": "ALLOWED"
+        },
+        {
+          "amount": 1000000,
+          "outcome": "ALLOWED"
+        },
+        {
+          "amount": 10000000,
+          "outcome": "ALLOWED"
+        },
+        {
+          "amount": 100000000,
+          "outcome": "ALLOWED"
+        },
+        {
+          "amount": 1000000000,
+          "outcome": "ALLOWED"
+        },
+        {
+          "amount": 10000000000,
+          "outcome": "ALLOWED"
+        },
+        {
+          "amount": 100000000000,
+          "outcome": "ALLOWED"
+        },
+        {
+          "amount": 1000000000000,
+          "outcome": "ALLOWED"
+        }
+      ],
+      "state": "NO_CEILING_FOUND",
+      "detail": "Allowed at every probed size up to 1000000000000. No compliance ceiling exists below that, which is a bound on our ladder, not proof of none.",
+      "max_allowed": 1000000000000
+    },
+    {
+      "right": "redeem",
+      "means": "exit to the issuer",
+      "contract_reachable": true,
+      "samples": [
+        {
+          "amount": 1,
+          "outcome": "REFUSED",
+          "selector": "",
+          "refusal": "reverted without returndata",
+          "mechanical": false
+        },
+        {
+          "amount": 10,
+          "outcome": "REFUSED",
+          "selector": "",
+          "refusal": "reverted without returndata",
+          "mechanical": false
+        },
+        {
+          "amount": 100,
+          "outcome": "REFUSED",
+          "selector": "",
+          "refusal": "reverted without returndata",
+          "mechanical": false
+        },
+        {
+          "amount": 1000,
+          "outcome": "REFUSED",
+          "selector": "",
+          "refusal": "reverted without returndata",
+          "mechanical": false
+        },
+        {
+          "amount": 10000,
+          "outcome": "REFUSED",
+          "selector": "",
+          "refusal": "reverted without returndata",
+          "mechanical": false
+        },
+        {
+          "amount": 100000,
+          "outcome": "REFUSED",
+          "selector": "",
+          "refusal": "reverted without returndata",
+          "mechanical": false
+        },
+        {
+          "amount": 1000000,
+          "outcome": "REFUSED",
+          "selector": "",
+          "refusal": "reverted without returndata",
+          "mechanical": false
+        },
+        {
+          "amount": 10000000,
+          "outcome": "REFUSED",
+          "selector": "",
+          "refusal": "reverted without returndata",
+          "mechanical": false
+        },
+        {
+          "amount": 100000000,
+          "outcome": "REFUSED",
+          "selector": "",
+          "refusal": "reverted without returndata",
+          "mechanical": false
+        },
+        {
+          "amount": 1000000000,
+          "outcome": "REFUSED",
+          "selector": "",
+          "refusal": "reverted without returndata",
+          "mechanical": false
+        },
+        {
+          "amount": 10000000000,
+          "outcome": "REFUSED",
+          "selector": "",
+          "refusal": "reverted without returndata",
+          "mechanical": false
+        },
+        {
+          "amount": 100000000000,
+          "outcome": "REFUSED",
+          "selector": "",
+          "refusal": "reverted without returndata",
+          "mechanical": false
+        },
+        {
+          "amount": 1000000000000,
+          "outcome": "REFUSED",
+          "selector": "",
+          "refusal": "reverted without returndata",
+          "mechanical": false
+        }
+      ],
+      "state": "FUNCTION_ABSENT",
+      "detail": "Every attempt reverted with empty returndata while the contract answered other calls, so this token does not implement the function. The right is not restricted \u2014 it does not exist here."
+    },
+    {
+      "right": "burn",
+      "means": "destroy your own units",
+      "contract_reachable": true,
+      "samples": [
+        {
+          "amount": 1,
+          "outcome": "REFUSED",
+          "selector": "",
+          "refusal": "reverted without returndata",
+          "mechanical": false
+        },
+        {
+          "amount": 10,
+          "outcome": "REFUSED",
+          "selector": "",
+          "refusal": "reverted without returndata",
+          "mechanical": false
+        },
+        {
+          "amount": 100,
+          "outcome": "REFUSED",
+          "selector": "",
+          "refusal": "reverted without returndata",
+          "mechanical": false
+        },
+        {
+          "amount": 1000,
+          "outcome": "REFUSED",
+          "selector": "",
+          "refusal": "reverted without returndata",
+          "mechanical": false
+        },
+        {
+          "amount": 10000,
+          "outcome": "REFUSED",
+          "selector": "",
+          "refusal": "reverted without returndata",
+          "mechanical": false
+        },
+        {
+          "amount": 100000,
+          "outcome": "REFUSED",
+          "selector": "",
+          "refusal": "reverted without returndata",
+          "mechanical": false
+        },
+        {
+          "amount": 1000000,
+          "outcome": "REFUSED",
+          "selector": "",
+          "refusal": "reverted without returndata",
+          "mechanical": false
+        },
+        {
+          "amount": 10000000,
+          "outcome": "REFUSED",
+          "selector": "",
+          "refusal": "reverted without returndata",
+          "mechanical": false
+        },
+        {
+          "amount": 100000000,
+          "outcome": "REFUSED",
+          "selector": "",
+          "refusal": "reverted without returndata",
+          "mechanical": false
+        },
+        {
+          "amount": 1000000000,
+          "outcome": "REFUSED",
+          "selector": "",
+          "refusal": "reverted without returndata",
+          "mechanical": false
+        },
+        {
+          "amount": 10000000000,
+          "outcome": "REFUSED",
+          "selector": "",
+          "refusal": "reverted without returndata",
+          "mechanical": false
+        },
+        {
+          "amount": 100000000000,
+          "outcome": "REFUSED",
+          "selector": "",
+          "refusal": "reverted without returndata",
+          "mechanical": false
+        },
+        {
+          "amount": 1000000000000,
+          "outcome": "REFUSED",
+          "selector": "",
+          "refusal": "reverted without returndata",
+          "mechanical": false
+        }
+      ],
+      "state": "FUNCTION_ABSENT",
+      "detail": "Every attempt reverted with empty returndata while the contract answered other calls, so this token does not implement the function. The right is not restricted \u2014 it does not exist here."
+    }
+  ],
+  "thresholds_found": 0,
+  "rights_absent": [
+    "redeem",
+    "burn"
+  ]
+}
