@@ -38,6 +38,21 @@ SECRET = re.compile(
 BINARY = {".png", ".jpg", ".jpeg", ".gif", ".svg", ".pdf", ".mp4", ".woff",
           ".woff2", ".ico", ".zip", ".gz", ".so", ".dll", ".exe", ".stackdump"}
 
+# A control character in published prose is never intentional, and it does not
+# look like damage — it renders as nothing. This project shipped `"\1"` written in
+# a non-raw Python string where a regex backreference was meant; instead of
+# inserting the captured text it inserted byte 0x01, silently deleting the words
+# "distinct implementations" from the README, the one-page summary and the live
+# site. Every check passed, because a check that reads exit codes cannot see a
+# word that is missing.
+#
+# Tab, newline and carriage return are legitimate. So is ESC when it opens an
+# ANSI colour sequence, which is why run.sh contains two of them on purpose;
+# those are stripped before the scan rather than whitelisted by file type, so a
+# stray ESC that is not colour is still caught inside a shell script.
+ANSI = re.compile(r"\x1b\[[0-9;]*[A-Za-z]")
+CONTROL = re.compile(r"[\x00-\x08\x0b\x0c\x0e-\x1f\x7f]")
+
 
 def live_secrets():
     """The actual credential values, read from .secrets at runtime.
@@ -116,7 +131,7 @@ def main(argv=None) -> int:
 
     globs = load_ignores(os.path.join(ROOT, ".gitignore"))
     known = set(live_secrets())
-    tracked, skipped, hits, sizes = [], 0, [], []
+    tracked, skipped, hits, sizes, mangled = [], 0, [], [], []
 
     for root, dirs, files in os.walk(ROOT):
         dirs[:] = [d for d in dirs if d != ".git"
@@ -146,6 +161,11 @@ def main(argv=None) -> int:
             for k in known:
                 if k in txt:
                     hits.append((rel, k))
+            # Report the line number against the original text, not the
+            # colour-stripped copy, or the number sends a reader to the wrong line.
+            for m in CONTROL.finditer(ANSI.sub(lambda x: " " * len(x.group()), txt)):
+                mangled.append((rel, txt[:m.start()].count("\n") + 1,
+                                f"0x{ord(m.group()):02x}"))
 
     total = sum(s for s, _ in sizes)
     print(f"\n  REPO AUDIT — {os.path.basename(ROOT)}")
@@ -169,6 +189,12 @@ def main(argv=None) -> int:
         print(f"    {rel:<58} {m}")
     if not hits:
         print("    none")
+
+    print(f"\n  MANGLED TEXT — control characters: {len(mangled)}")
+    for rel, line, code in mangled[:40]:
+        print(f"    {rel}:{line}  {code}")
+    if not mangled:
+        print("    none")
     print()
     # An EOA address is public by construction — it is on chain, in every
     # explorer, and in our own deploy receipts. It appears in .secrets only
@@ -188,6 +214,10 @@ def main(argv=None) -> int:
              or (h[1] in known and not is_public_address(h[1]))]
     if fatal:
         print(f"  {len(fatal)} match(es) are known credentials. Do not commit.\n")
+        return 1
+    if mangled:
+        print(f"  {len(mangled)} control character(s) in tracked text. These render"
+              "\n  as nothing, so they delete words without looking like damage.\n")
         return 1
     return 0
 
