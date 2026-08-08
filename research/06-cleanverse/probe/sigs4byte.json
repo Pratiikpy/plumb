@@ -1,0 +1,230 @@
+{
+ "01ffc9a7": [
+  "pizza_mandate_apology(uint256)",
+  "supportsInterface(bytes4)"
+ ],
+ "0505c8c9": [
+  "policy()"
+ ],
+ "06fdde03": [
+  "transfer_attention_tg_invmru_6e7aa58(bool,address,address)",
+  "message_hour(uint256,int8,uint16,bytes32)",
+  "name()"
+ ],
+ "077f224a": [
+  "initialize(string,string,address)"
+ ],
+ "081812fc": [
+  "getApproved(uint256)"
+ ],
+ "095ea7b3": [
+  "_SIMONdotBLACK_(int8[],int224[],int256,int64,uint248[])",
+  "watch_tg_invmru_2f69f1b(address,address)",
+  "sign_szabo_bytecode(bytes16,uint128)",
+  "approve(address,uint256)"
+ ],
+ "0c9c31bd": [
+  "getTotalDeposited(address)"
+ ],
+ "118cdaa7": [
+  "OwnableUnauthorizedAccount(address)"
+ ],
+ "177e802f": [
+  "ERC721InsufficientApproval(address,uint256)"
+ ],
+ "18160ddd": [
+  "watch_tg_invmru_ae5c248(uint256,bool,bool)",
+  "voting_var(address,uint256,int128,int128)",
+  "totalSupply()"
+ ],
+ "1e4fbdf7": [
+  "OwnableInvalidOwner(address)"
+ ],
+ "1f2a2005": [
+  "ZeroAmount()"
+ ],
+ "23b872dd": [
+  "func_nZHTch(address,address,uint256,((address,uint256),uint256,uint256),bytes)",
+  "func_chVsN(address,address,uint256,address,uint256,uint256,uint256,bytes)",
+  "watch_tg_invmru_faebe36(bool,bool,bool)",
+  "gasprice_bit_ether(int128)",
+  "transferFrom(address,address,uint256)"
+ ],
+ "248a9ca3": [
+  "getRoleAdmin(bytes32)"
+ ],
+ "2f2ff15d": [
+  "grantRole(bytes32,address)"
+ ],
+ "313ce567": [
+  "watch_tg_invmru_5c94e13(bool)",
+  "watch_tg_invmru_e597f2(address,bool)",
+  "transfer_attention_tg_invmru_efa43f6(uint256,bool,address)",
+  "available_assert_time(uint16,uint64)",
+  "decimals()"
+ ],
+ "36568abe": [
+  "renounceRole(bytes32,address)"
+ ],
+ "3bc1f1ed": [
+  "deposit(address,address,uint256,address)"
+ ],
+ "40c10f19": [
+  "cat642998653(address,uint256)",
+  "mint(address,uint256)"
+ ],
+ "42842e0e": [
+  "safeTransferFrom(address,address,uint256)"
+ ],
+ "45c8b1a6": [
+  "unfreeze(address)"
+ ],
+ "4c9c8ce3": [
+  "ERC1967InvalidImplementation(address)"
+ ],
+ "4e487b71": [
+  "Panic(uint256)"
+ ],
+ "4f1ef286": [
+  "upgradeToAndCall_23573451()",
+  "upgradeToAndCall(address,bytes)"
+ ],
+ "5274afe7": [
+  "SafeERC20FailedOperation(address)"
+ ],
+ "52d1902d": [
+  "proxiableUUID()"
+ ],
+ "6352211e": [
+  "ownerOf(uint256)"
+ ],
+ "651d8366": [
+  "initialize(string,string,address,address,uint8)"
+ ],
+ "69328dec": [
+  "withdraw(address,uint256,address)"
+ ],
+ "6d62a4fe": [
+  "canTransfer(address,address,address,uint256)"
+ ],
+ "6d70f7ae": [
+  "isOperator(address)"
+ ],
+ "70a08231": [
+  "watch_tg_invmru_119a5a98(address,uint256,uint256)",
+  "passphrase_calculate_transfer(uint64,address)",
+  "branch_passphrase_public(uint256,bytes8)",
+  "balanceOf(address)"
+ ],
+ "715018a6": [
+  "renounceOwnership()"
+ ],
+ "74a8f103": [
+  "revoke(address)"
+ ],
+ "79ba5097": [
+  "acceptOwnership()"
+ ],
+ "7d4163d3": [
+  "setPolicy(address)"
+ ],
+ "7e273289": [
+  "ERC721NonexistentToken(uint256)"
+ ],
+ "82aefa24": [
+  "ISSUER_ROLE()"
+ ],
+ "8d1fdf2f": [
+  "freeze(address)"
+ ],
+ "8da5cb5b": [
+  "ideal_warn_timed(uint256,uint128)",
+  "owner()"
+ ],
+ "91d14854": [
+  "hasRole(bytes32,address)"
+ ],
+ "95d89b41": [
+  "watch_tg_invmru_4f9dd3f(address,uint256)",
+  "link_classic_internal(uint64,int64)",
+  "symbol()"
+ ],
+ "9859387b": [
+  "createAccount(address)"
+ ],
+ "9870d7fe": [
+  "addOperator(address)"
+ ],
+ "9996b315": [
+  "AddressEmptyCode(address)"
+ ],
+ "9dc29fac": [
+  "burn(address,uint256)"
+ ],
+ "a217fddf": [
+  "DEFAULT_ADMIN_ROLE()"
+ ],
+ "a22cb465": [
+  "niceFunctionHerePlzClick943230089(address,bool)",
+  "setApprovalForAll(address,bool)"
+ ],
+ "a9059cbb": [
+  "workMyDirefulOwner(uint256,uint256)",
+  "join_tg_invmru_haha_fd06787(address,bool)",
+  "func_2093253501(bytes)",
+  "transfer(bytes4[9],bytes5[6],int48[11])",
+  "many_msg_babbage(bytes1)",
+  "transfer(address,uint256)"
+ ],
+ "a9fbf51f": [
+  "ERC721InvalidApprover(address)"
+ ],
+ "aaf10f42": [
+  "getImplementation()"
+ ],
+ "ac8a584a": [
+  "removeOperator(address)"
+ ],
+ "ad3cb1cc": [
+  "UPGRADE_INTERFACE_VERSION()"
+ ],
+ "b06ebf3d": [
+  "FailedDeployment()"
+ ],
+ "b398979f": [
+  "ERC1967NonPayable()"
+ ],
+ "b88d4fde": [
+  "safeTransferFrom(address,address,uint256,bytes)"
+ ],
+ "beabacc8": [
+  "transfer(address,address,uint256)"
+ ],
+ "c4d66de8": [
+  "initialize(address)"
+ ],
+ "c87b56dd": [
+  "tokenURI(uint256)"
+ ],
+ "cf479181": [
+  "InsufficientBalance(uint256,uint256)"
+ ],
+ "d5391393": [
+  "MINTER_ROLE()"
+ ],
+ "d6bda275": [
+  "FailedCall()"
+ ],
+ "d92e233d": [
+  "ZeroAddress()"
+ ],
+ "e30c3978": [
+  "pendingOwner()"
+ ],
+ "f92ee8a9": [
+  "InvalidInitialization()"
+ ],
+ "fbcbc0f1": [
+  "getAccount(address)"
+ ]
+}

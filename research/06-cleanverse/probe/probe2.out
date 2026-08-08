@@ -1,0 +1,244 @@
+
+### query_apass lowercase addr (base)
+  POST https://uatapi.cleanverse.com/api/skills/query_apass
+  body: {"chain": "base", "address": "0x121c439ff356e806c3da108ee794c4dd485984d3"}
+  HTTP 200
+  -> {"code":"0000","message":"success","data":{"subTier":0,"tier":"5","expirationTime":0,"subGroup":"","cvRecordId":null,"countries":[],"currentKycHash":"0x954bd44a6d61d1db6c7cce4ff1bbb1f9718642d30b8a2d4ec536b44fb6e4da66","group":"","status":1}}
+
+### get_magiclink POST empty
+  POST https://uatapi.cleanverse.com/api/skills/get_magiclink
+  body: {}
+  HTTP 200
+  -> {"code":"0000","message":"success","data":{"register_url":"https://test-magiclink.cleanverse.com/"}}
+
+### get_magiclink POST no body
+  POST https://uatapi.cleanverse.com/api/skills/get_magiclink
+  raw: ''
+  HTTP 200
+  -> {"code":"0000","message":"success","data":{"register_url":"https://test-magiclink.cleanverse.com/"}}
+
+### get_magiclink GET
+  GET https://uatapi.cleanverse.com/api/skills/get_magiclink
+  HTTP 200
+  -> {"code":"0000","message":"success","data":{"register_url":"https://test-magiclink.cleanverse.com/"}}
+
+### get_magiclink with chain
+  POST https://uatapi.cleanverse.com/api/skills/get_magiclink
+  body: {"chain": "monad"}
+  HTTP 200
+  -> {"code":"0000","message":"success","data":{"register_url":"https://test-magiclink.cleanverse.com/"}}
+
+### query_chain_config POST
+  POST https://uatapi.cleanverse.com/api/skills/query_chain_config
+  body: {}
+  HTTP 200
+  -> {"code":"0000","message":"ok","data":{"chains":[{"chain":"base","chain_id":84532,"chain_name":"Base","chain_token":"ETH","explorer":"https://sepolia.basescan.org/","is_evm":true,"rpc_url":"https://base-sepolia.g.alchemy.com/v2/_ztkT79iUO-dFpkTNDBFB","operator_address":"0xBd8428761efB5384C4945d16de56...<TRUNCATED total 66820>
+
+### query_chain_config GET w/ chain filter
+  GET https://uatapi.cleanverse.com/api/skills/query_chain_config?chain=monad
+  HTTP 200
+  -> {"code":"0000","message":"ok","data":{"chains":[{"chain":"base","chain_id":84532,"chain_name":"Base","chain_token":"ETH","explorer":"https://sepolia.basescan.org/","is_evm":true,"rpc_url":"https://base-sepolia.g.alchemy.com/v2/_ztkT79iUO-dFpkTNDBFB","operator_address":"0xBd8428761efB5384C4945d16de56...<TRUNCATED total 66820>
+
+### query_chain_config POST chain filter
+  POST https://uatapi.cleanverse.com/api/skills/query_chain_config
+  body: {"chain": "monad"}
+  HTTP 200
+  -> {"code":"0000","message":"ok","data":{"chains":[{"chain":"base","chain_id":84532,"chain_name":"Base","chain_token":"ETH","explorer":"https://sepolia.basescan.org/","is_evm":true,"rpc_url":"https://base-sepolia.g.alchemy.com/v2/_ztkT79iUO-dFpkTNDBFB","operator_address":"0xBd8428761efB5384C4945d16de56...<TRUNCATED total 66820>
+
+### query_deposit_address base doc addr
+  POST https://uatapi.cleanverse.com/api/skills/query_deposit_address
+  body: {"chain": "base", "address": "0x121C439ff356e806C3da108eE794c4Dd485984d3"}
+  HTTP 200
+  -> {"code":"0000","message":"ok","data":{"address":"0x121C439ff356e806C3da108eE794c4Dd485984d3","chain":"base","txHash":"","aPassAddress":"","depositUSDCWallet":"0x0dEC6769c98cFA47BF94A668F8d1A27bBcD66f10","depositUSDTWallet":"0x0dEC6769c98cFA47BF94A668F8d1A27bBcD66f10"}}
+
+### query_deposit_address base ADDR2
+  POST https://uatapi.cleanverse.com/api/skills/query_deposit_address
+  body: {"chain": "base", "address": "0x543b96420d072BF587B63C41C0B0922762E986Ce"}
+  HTTP 200
+  -> {"code":"0000","message":"ok","data":{"address":"0x543b96420d072BF587B63C41C0B0922762E986Ce","chain":"base","txHash":"","aPassAddress":"","depositUSDCWallet":"0xd771AeB7942DA6226fb6cd75f26393C648361E3d","depositUSDTWallet":"0xd771AeB7942DA6226fb6cd75f26393C648361E3d"}}
+
+### query_deposit_address monad ADDR
+  POST https://uatapi.cleanverse.com/api/skills/query_deposit_address
+  body: {"chain": "monad", "address": "0x121C439ff356e806C3da108eE794c4Dd485984d3"}
+  HTTP 200
+  -> {"code":"0000","message":"ok","data":{"address":"0x121C439ff356e806C3da108eE794c4Dd485984d3","chain":"monad","txHash":"","aPassAddress":"","depositUSDCWallet":"0x0dEC6769c98cFA47BF94A668F8d1A27bBcD66f10","depositUSDTWallet":"0x0dEC6769c98cFA47BF94A668F8d1A27bBcD66f10"}}
+
+### query_deposit_address w/symbol usdc
+  POST https://uatapi.cleanverse.com/api/skills/query_deposit_address
+  body: {"chain": "base", "address": "0x121C439ff356e806C3da108eE794c4Dd485984d3", "symbol": "usdc"}
+  HTTP 200
+  -> {"code":"0000","message":"ok","data":{"address":"0x121C439ff356e806C3da108eE794c4Dd485984d3","chain":"base","txHash":"","aPassAddress":"","depositUSDCWallet":"0x0dEC6769c98cFA47BF94A668F8d1A27bBcD66f10","depositUSDTWallet":"0x0dEC6769c98cFA47BF94A668F8d1A27bBcD66f10"}}
+
+### query_deposit_address unknown
+  POST https://uatapi.cleanverse.com/api/skills/query_deposit_address
+  body: {"chain": "base", "address": "0x0000000000000000000000000000000000000001"}
+  HTTP 200
+  -> {"code":"0000","message":"ok","data":{"address":"0x0000000000000000000000000000000000000001","chain":"base","txHash":"","aPassAddress":"","depositUSDCWallet":"0xE71Dc283c114A12ea82975C569F4B76659eeFdc6","depositUSDTWallet":"0xE71Dc283c114A12ea82975C569F4B76659eeFdc6"}}
+
+### query_deposit_address missing chain
+  POST https://uatapi.cleanverse.com/api/skills/query_deposit_address
+  body: {"address": "0x121C439ff356e806C3da108eE794c4Dd485984d3"}
+  HTTP 500
+  -> {"timestamp":"2026-08-05T02:38:40.769+00:00","status":500,"error":"Internal Server Error","path":"/api/skills/query_deposit_address"}
+
+### query_deposit_address bad chain
+  POST https://uatapi.cleanverse.com/api/skills/query_deposit_address
+  body: {"chain": "zzz", "address": "0x121C439ff356e806C3da108eE794c4Dd485984d3"}
+  HTTP 200
+  -> {"code":"0002","message":"get deposit address err: invalid chain","data":""}
+
+### query_deposit_institutions base/usdc
+  POST https://uatapi.cleanverse.com/api/skills/query_deposit_institutions
+  body: {"chain": "base", "symbol": "usdc"}
+  HTTP 200
+  -> {"code":"0000","message":"ok","data":{"chain":"base","token_whitelist":[{"origin_symbol":"usdc","origin_token_address":"0x543b96420d072BF587B63C41C0B0922762E986Ce","atoken_symbol":"ausdc","atoken_address":"0xaC0893567D43C3E7e6e35a72803df05416C1f20D","whitelist":[{"service_name":"Anchorage Digital","entity_name":"ANCHORAGE DIGITAL SINGAPORE Pte. Ltd.","category":"Custody","icon":"https://images.cleanverse.com/member/ANCHORAGE DIGITAL SINGAPORE Pte. Ltd..png"},{"service_name":"Bitgo","entity_name":"BitGo New York Trust Company LLC","category":"Custody","icon":"https://images.cleanverse.com/member/Bitgo.png"},{"service_name":"Bitstamp Exchange","entity_name":"BITSTAMP ASIA PTE. LTD.","category":"Exchange / Broker","icon":"https://images.cleanverse.com/member/Bitstamp.png"},{"service_name":"Blockchain.com","entity_name":"BLOCKCHAIN.COM (SINGAPORE) PTE. LTD.","category":"Exchange / Broker","icon":"https://images.cleanverse.com/member/Blockchain.png"},{"service_name":"Circle","entity_name":"CIRCLE INTERNET SINGAPORE PTE. LTD.","category":"Stablecoin Issuer ","icon":"https://images.cleanverse.com/member/Circle icon.png"},{"service_name":"Coinbase Exchange","entity_name":"COINBASE SINGAPORE PTE. LTD.","category":"Exchange / Broker","icon":"https://images.cleanverse.com/member/Coinbase.png"},{"service_name":"DBS VICKERS SECURITIES","entity_name":"DBS VICKERS SECURITIES (SINGAPORE) PTE LTD","category":"Payments","icon":"https://images.cleanverse.com/member/DBS VICKERS SECURITIES.png"},{"service_name":"Crypto.com","entity_name":"FORIS DAX ASIA PTE. LTD.","category":"Exchange / Broker","icon":"https://images.cleanverse.com/member/Crypto.png"},{"service_name":"GSR Markets","entity_name":"GSR MARKETS PTE. LTD.","category":"Payments","icon":"https://images.cleanverse.com/member/GSR Markets.png"},{"service_name":"Coinhako","entity_name":"HAKO TECHNOLOGY PTE. LTD. ( HAKO TECHNOLOGY PTE. LTD. tdg as Coinhako )","category":"Payments","icon":"https://images.cleanverse.com/member/Coinhako.png"},{"service_name":"Hashkey Exchange","entity_name":"Hashkey Technology Services Pte. Ltd.","category":"Exchange / Broker","icon":""},{"service_name":"INDEPENDENT RESERVE","entity_name":"INDEPENDENT RESERVE SG PTE. LTD.","category":"Payments","icon":"https://images.cleanverse.com/member/INDEPENDENT RESERVE SG PTE. LTD..png"},{"service_name":"OKX Exchange","entity_name":"OKX SG PTE. LTD.","category":"Exchange / Broker","icon":"https://images.cleanverse.com/member/OKX.png"},{"service_name":"Paxos","entity_name":"PAXOS DIGITAL SINGAPORE PTE. LTD.","category":"Payments","icon":"https://images.cleanverse.com/member/Paxos.png"},{"service_name":"Revolut","entity_name":"REVOLUT TECHNOLOGIES SINGAPORE PTE. LTD.","category":"Payments","icon":"https://images.cleanverse.com/member/Revolut.png"},{"service_name":"Ripple","entity_name":"RIPPLE MARKETS APAC PTE. LTD.","category":"Payments","icon":"https://images.cleanverse.com/member/Ripple.png"},{"service_name":"Amber Premium Singapore","entity_name":"SPARROW TECH PRIVATE LIMITED ( SPARROW TECH PRIVATE LIMITED tdg as Amber Premium Singapore )","category":"Payments","icon":""},{"service_name":"StraitsX","entity_name":"STRAITSX PAYMENT SERVICES PTE. LTD.","category":"Payments","icon":"https://images.cleanverse.com/member/StraitsX.png"},{"service_name":"Upbit Exchange","entity_name":"UPBIT SINGAPORE PTE. LTD.","category":"Exchange / Broker","icon":"https://images.cleanverse.com/member/Upbit.png"},{"service_name":"Bullish","entity_name":"Bullish HK Markets Limited","category":"Exchange / Broker","icon":"https://images.cleanverse.com/member/Bullish.png"},{"service_name":"Korbit Exchange","entity_name":"Korbit","category":"Exchange / Broker","icon":"https://images.cleanverse.com/member/korbit.jpeg"},{"service_name":"Coinone Exchange","entity_name":"Coinone","category":"Exchange / Broker","icon":"https://images.cleanverse.com/member/Coinone.png"},{"service_name":"Bithumb Exchange","entity_name":"Bithumb Korea","category":"Exchange ...<TRUNCATED total 6188>
+
+### query_deposit_institutions monad/usdc
+  POST https://uatapi.cleanverse.com/api/skills/query_deposit_institutions
+  body: {"chain": "monad", "symbol": "usdc"}
+  HTTP 200
+  -> {"code":"0000","message":"ok","data":{"chain":"monad","token_whitelist":[{"origin_symbol":"usdc","origin_token_address":"0x534b2f3A21130d7a60830c2Df862319e593943A3","atoken_symbol":"ausdc","atoken_address":"0xaC0893567D43C3E7e6e35a72803df05416C1f20D","whitelist":[{"service_name":"test","entity_name":"test","category":"test","icon":""},{"service_name":"lulu","entity_name":"lulu","category":"lulu","icon":""},{"service_name":"usdc_faucet","entity_name":"usdc_faucet","category":"usdc_faucet","icon":""},{"service_name":"Anchorage Digital","entity_name":"Anchorage Digital NY, LLC","category":"Infrastructure","icon":"https://images.cleanverse.com/member/ANCHORAGE DIGITAL SINGAPORE Pte. Ltd..png"}]}]}}
+
+### query_deposit_institutions base/usdt
+  POST https://uatapi.cleanverse.com/api/skills/query_deposit_institutions
+  body: {"chain": "base", "symbol": "usdt"}
+  HTTP 200
+  -> {"code":"0000","message":"ok","data":{"chain":"base","token_whitelist":[]}}
+
+### query_deposit_institutions monad/mXAUt0
+  POST https://uatapi.cleanverse.com/api/skills/query_deposit_institutions
+  body: {"chain": "monad", "symbol": "mXAUt0"}
+  HTTP 200
+  -> {"code":"0000","message":"ok","data":{"chain":"monad","token_whitelist":[]}}
+
+### query_deposit_institutions monad/ausdc
+  POST https://uatapi.cleanverse.com/api/skills/query_deposit_institutions
+  body: {"chain": "monad", "symbol": "ausdc"}
+  HTTP 200
+  -> {"code":"0000","message":"ok","data":{"chain":"monad","token_whitelist":[]}}
+
+### query_deposit_institutions missing symbol
+  POST https://uatapi.cleanverse.com/api/skills/query_deposit_institutions
+  body: {"chain": "base"}
+  HTTP 200
+  -> {"code":"0000","message":"ok","data":{"chain":"base","token_whitelist":[{"origin_symbol":"usdc","origin_token_address":"0x543b96420d072BF587B63C41C0B0922762E986Ce","atoken_symbol":"ausdc","atoken_address":"0xaC0893567D43C3E7e6e35a72803df05416C1f20D","whitelist":[{"service_name":"Anchorage Digital","entity_name":"ANCHORAGE DIGITAL SINGAPORE Pte. Ltd.","category":"Custody","icon":"https://images.cleanverse.com/member/ANCHORAGE DIGITAL SINGAPORE Pte. Ltd..png"},{"service_name":"Bitgo","entity_name":"BitGo New York Trust Company LLC","category":"Custody","icon":"https://images.cleanverse.com/member/Bitgo.png"},{"service_name":"Bitstamp Exchange","entity_name":"BITSTAMP ASIA PTE. LTD.","category":"Exchange / Broker","icon":"https://images.cleanverse.com/member/Bitstamp.png"},{"service_name":"Blockchain.com","entity_name":"BLOCKCHAIN.COM (SINGAPORE) PTE. LTD.","category":"Exchange / Broker","icon":"https://images.cleanverse.com/member/Blockchain.png"},{"service_name":"Circle","entity_name":"CIRCLE INTERNET SINGAPORE PTE. LTD.","category":"Stablecoin Issuer ","icon":"https://images.cleanverse.com/member/Circle icon.png"},{"service_name":"Coinbase Exchange","entity_name":"COINBASE SINGAPORE PTE. LTD.","category":"Exchange / Broker","icon":"https://images.cleanverse.com/member/Coinbase.png"},{"service_name":"DBS VICKERS SECURITIES","entity_name":"DBS VICKERS SECURITIES (SINGAPORE) PTE L...<TRUNCATED total 9395>
+
+### query_deposit_institutions bogus symbol
+  POST https://uatapi.cleanverse.com/api/skills/query_deposit_institutions
+  body: {"chain": "base", "symbol": "zzzz"}
+  HTTP 200
+  -> {"code":"0000","message":"ok","data":{"chain":"base","token_whitelist":[]}}
+
+### query_deposit_institutions no chain
+  POST https://uatapi.cleanverse.com/api/skills/query_deposit_institutions
+  body: {"symbol": "usdc"}
+  HTTP 200
+  -> {"code":"0000","message":"ok","data":{"chain":"","token_whitelist":[{"origin_symbol":"usdc","origin_token_address":"0xF3b9fa48aA249A4032D0B2A4899048CCB92d1A96","atoken_symbol":"ausdc","atoken_address":"0xaC0893567D43C3E7e6e35a72803df05416C1f20D","whitelist":[{"service_name":"Anchorage Digital","entity_name":"Anchorage Digital NY, LLC","category":"Infrastructure","icon":"https://images.cleanverse.com/member/ANCHORAGE DIGITAL SINGAPORE Pte. Ltd..png"},{"service_name":"Bitgo","entity_name":"BitGo New York Trust Company LLC","category":"Custody","icon":"https://images.cleanverse.com/member/Bitgo.png"},{"service_name":"Bitstamp Exchange","entity_name":"BITSTAMP ASIA PTE. LTD.","category":"Exchange / Broker","icon":"https://images.cleanverse.com/member/Bitstamp.png"},{"service_name":"Blockchain.com","entity_name":"BLOCKCHAIN.COM (SINGAPORE) PTE. LTD.","category":"Exchange / Broker","icon":"https://images.cleanverse.com/member/Blockchain.png"},{"service_name":"Circle","entity_name":"CIRCLE INTERNET SINGAPORE PTE. LTD.","category":"Stablecoin Issuer ","icon":"https://images.cleanverse.com/member/Circle icon.png"},{"service_name":"Coinbase Exchange","entity_name":"COINBASE SINGAPORE PTE. LTD.","category":"Exchange / Broker","icon":"https://images.cleanverse.com/member/Coinbase.png"},{"service_name":"DBS VICKERS SECURITIES","entity_name":"DBS VICKERS SECURITIES (SINGAPORE) PTE LTD","category":"Payments","icon":"https://images.cleanverse.com/member/DBS VICKERS SECURITIES.png"},{"service_name":"Crypto.com","entity_name":"FORIS DAX ASIA PTE. LTD.","category":"Exchange / Broker","icon":"https://images.cleanverse.com/member/Crypto.png"},{"service_name":"GSR Markets","entity_name":"GSR MARKETS PTE. LTD.","category":"Payments","icon":"https://images.cleanverse.com/member/GSR Markets.png"},{"service_name":"Coinhako","entity_name":"HAKO TECHNOLOGY PTE. LTD. ( HAKO TECHNOLOGY PTE. LTD. tdg as Coinhako )","category":"Payments","icon":"https://images.cleanverse.com/member/Coinhako.png"},{"service_name":"Hashkey Exchange","entity_name":"Hashkey Technology Services Pte. Ltd.","category":"Exchange / Broker","icon":""},{"service_name":"INDEPENDENT RESERVE","entity_name":"INDEPENDENT RESERVE SG PTE. LTD.","category":"Payments","icon":"https://images.cleanverse.com/member/INDEPENDENT RESERVE SG PTE. LTD..png"},{"service_name":"JST DIGITAL","entity_name":"JST DIGITAL TRADING & TECHNOLOGY PTE. LTD.","category":"Payments","icon":"https://images.cleanverse.com/member/JST DIGITAL TRADING ...<TRUNCATED total 7359>
+
+### query_user base/usdc/ADDR2
+  POST https://uatapi.cleanverse.com/api/skills/query_user
+  body: {"chain": "base", "symbol": "usdc", "address": "0x543b96420d072BF587B63C41C0B0922762E986Ce"}
+  HTTP 200
+  -> {"code":"0000","message":"ok","data":{"chain":"base","symbol":"","user_address":"0x543b96420d072BF587B63C41C0B0922762E986Ce","deposit_address":"0xd771AeB7942DA6226fb6cd75f26393C648361E3d","deposit_address_status":"","status":0,"blacklist_reason":""}}
+
+### query_user base/usdc/ADDR
+  POST https://uatapi.cleanverse.com/api/skills/query_user
+  body: {"chain": "base", "symbol": "usdc", "address": "0x121C439ff356e806C3da108eE794c4Dd485984d3"}
+  HTTP 200
+  -> {"code":"0000","message":"ok","data":{"chain":"base","symbol":"","user_address":"0x121C439ff356e806C3da108eE794c4Dd485984d3","deposit_address":"0x0dEC6769c98cFA47BF94A668F8d1A27bBcD66f10","deposit_address_status":"","status":0,"blacklist_reason":""}}
+
+### query_user monad/usdc/ADDR
+  POST https://uatapi.cleanverse.com/api/skills/query_user
+  body: {"chain": "monad", "symbol": "usdc", "address": "0x121C439ff356e806C3da108eE794c4Dd485984d3"}
+  HTTP 200
+  -> {"code":"0002","message":"User not found","data":"{}"}
+
+### query_user unregistered
+  POST https://uatapi.cleanverse.com/api/skills/query_user
+  body: {"chain": "base", "symbol": "usdc", "address": "0x0000000000000000000000000000000000000001"}
+  HTTP 200
+  -> {"code":"0002","message":"User not found","data":"{}"}
+
+### query_user missing symbol
+  POST https://uatapi.cleanverse.com/api/skills/query_user
+  body: {"chain": "base", "address": "0x543b96420d072BF587B63C41C0B0922762E986Ce"}
+  HTTP 200
+  -> {"code":"0000","message":"ok","data":{"chain":"base","symbol":"","user_address":"0x543b96420d072BF587B63C41C0B0922762E986Ce","deposit_address":"0xd771AeB7942DA6226fb6cd75f26393C648361E3d","deposit_address_status":"","status":0,"blacklist_reason":""}}
+
+### query_user bogus symbol
+  POST https://uatapi.cleanverse.com/api/skills/query_user
+  body: {"chain": "base", "symbol": "zzz", "address": "0x543b96420d072BF587B63C41C0B0922762E986Ce"}
+  HTTP 200
+  -> {"code":"0000","message":"ok","data":{"chain":"base","symbol":"","user_address":"0x543b96420d072BF587B63C41C0B0922762E986Ce","deposit_address":"0xd771AeB7942DA6226fb6cd75f26393C648361E3d","deposit_address_status":"","status":0,"blacklist_reason":""}}
+
+### UNDOCUMENTED skills/query_atoken_list
+  POST https://uatapi.cleanverse.com/api/skills/query_atoken_list
+  body: {}
+  HTTP 404
+  -> {"timestamp":"2026-08-05T02:38:47.745+00:00","status":404,"error":"Not Found","path":"/api/skills/query_atoken_list"}
+
+### UNDOCUMENTED skills/query_txs
+  POST https://uatapi.cleanverse.com/api/skills/query_txs
+  body: {}
+  HTTP 404
+  -> {"timestamp":"2026-08-05T02:38:48.124+00:00","status":404,"error":"Not Found","path":"/api/skills/query_txs"}
+
+### UNDOCUMENTED skills/query_balance
+  POST https://uatapi.cleanverse.com/api/skills/query_balance
+  body: {}
+  HTTP 404
+  -> {"timestamp":"2026-08-05T02:38:48.520+00:00","status":404,"error":"Not Found","path":"/api/skills/query_balance"}
+
+### UNDOCUMENTED skills/query_institution_whitelist
+  POST https://uatapi.cleanverse.com/api/skills/query_institution_whitelist
+  body: {}
+  HTTP 404
+  -> {"timestamp":"2026-08-05T02:38:48.908+00:00","status":404,"error":"Not Found","path":"/api/skills/query_institution_whitelist"}
+
+### UNDOCUMENTED skills/verify_apass
+  POST https://uatapi.cleanverse.com/api/skills/verify_apass
+  body: {}
+  HTTP 404
+  -> {"timestamp":"2026-08-05T02:38:49.324+00:00","status":404,"error":"Not Found","path":"/api/skills/verify_apass"}
+
+### UNDOCUMENTED skills/generate_apass
+  POST https://uatapi.cleanverse.com/api/skills/generate_apass
+  body: {}
+  HTTP 404
+  -> {"timestamp":"2026-08-05T02:38:49.752+00:00","status":404,"error":"Not Found","path":"/api/skills/generate_apass"}
+
+### UNDOCUMENTED skills/atoken/rules
+  POST https://uatapi.cleanverse.com/api/skills/atoken/rules
+  body: {}
+  HTTP 404
+  -> {"timestamp":"2026-08-05T02:38:50.208+00:00","status":404,"error":"Not Found","path":"/api/skills/atoken/rules"}
+
+### UNDOCUMENTED skills/validator/verify
+  POST https://uatapi.cleanverse.com/api/skills/validator/verify
+  body: {}
+  HTTP 404
+  -> {"timestamp":"2026-08-05T02:38:50.600+00:00","status":404,"error":"Not Found","path":"/api/skills/validator/verify"}
+
+### UNDOCUMENTED skills/faucet
+  POST https://uatapi.cleanverse.com/api/skills/faucet
+  body: {}
+  HTTP 404
+  -> {"timestamp":"2026-08-05T02:38:50.964+00:00","status":404,"error":"Not Found","path":"/api/skills/faucet"}
+
+### UNDOCUMENTED skills/query_deposit_atoken_list
+  POST https://uatapi.cleanverse.com/api/skills/query_deposit_atoken_list
+  body: {}
+  HTTP 404
+  -> {"timestamp":"2026-08-05T02:38:51.346+00:00","status":404,"error":"Not Found","path":"/api/skills/query_deposit_atoken_list"}
+
+### UNDOCUMENTED skills/health
+  POST https://uatapi.cleanverse.com/api/skills/health
+  body: {}
+  HTTP 404
+  -> {"timestamp":"2026-08-05T02:38:51.722+00:00","status":404,"error":"Not Found","path":"/api/skills/health"}
+
+### UNDOCUMENTED skills/version
+  POST https://uatapi.cleanverse.com/api/skills/version
+  body: {}
+  HTTP 404
+  -> {"timestamp":"2026-08-05T02:38:52.143+00:00","status":404,"error":"Not Found","path":"/api/skills/version"}

@@ -1,0 +1,241 @@
+========== COOPERATE UAT — no headers ==========
+
+### COOP generate_apass (no api-id)
+  POST https://uatapi.cleanverse.com/api/cooperate/generate_apass
+  body: {}
+  HTTP 400
+  -> {"timestamp":"2026-08-05T02:39:34.277+00:00","status":400,"error":"Bad Request","path":"/api/cooperate/generate_apass"}
+
+### COOP verify_apass (no api-id)
+  POST https://uatapi.cleanverse.com/api/cooperate/verify_apass
+  body: {}
+  HTTP 400
+  -> {"timestamp":"2026-08-05T02:39:34.903+00:00","status":400,"error":"Bad Request","path":"/api/cooperate/verify_apass"}
+
+### COOP query_apass (no api-id)
+  POST https://uatapi.cleanverse.com/api/cooperate/query_apass
+  body: {}
+  HTTP 400
+  -> {"timestamp":"2026-08-05T02:39:35.277+00:00","status":400,"error":"Bad Request","path":"/api/cooperate/query_apass"}
+
+### COOP query_deposit_address (no api-id)
+  POST https://uatapi.cleanverse.com/api/cooperate/query_deposit_address
+  body: {}
+  HTTP 400
+  -> {"timestamp":"2026-08-05T02:39:35.673+00:00","status":400,"error":"Bad Request","path":"/api/cooperate/query_deposit_address"}
+
+### COOP query_deposit_atoken_list (no api-id)
+  POST https://uatapi.cleanverse.com/api/cooperate/query_deposit_atoken_list
+  body: {}
+  HTTP 400
+  -> {"timestamp":"2026-08-05T02:39:36.105+00:00","status":400,"error":"Bad Request","path":"/api/cooperate/query_deposit_atoken_list"}
+
+### COOP query_institution_whitelist (no api-id)
+  POST https://uatapi.cleanverse.com/api/cooperate/query_institution_whitelist
+  body: {}
+  HTTP 404
+  -> {"timestamp":"2026-08-05T02:39:36.498+00:00","status":404,"error":"Not Found","path":"/api/cooperate/query_institution_whitelist"}
+
+### COOP query_institution_txs (no api-id)
+  POST https://uatapi.cleanverse.com/api/cooperate/query_institution_txs
+  body: {}
+  HTTP 400
+  -> {"timestamp":"2026-08-05T02:39:36.864+00:00","status":400,"error":"Bad Request","path":"/api/cooperate/query_institution_txs"}
+
+### COOP query_txs (no api-id)
+  POST https://uatapi.cleanverse.com/api/cooperate/query_txs
+  body: {}
+  HTTP 400
+  -> {"timestamp":"2026-08-05T02:39:37.226+00:00","status":400,"error":"Bad Request","path":"/api/cooperate/query_txs"}
+
+### COOP download_travel_rule (no api-id)
+  POST https://uatapi.cleanverse.com/api/cooperate/download_travel_rule
+  body: {}
+  HTTP 400
+  -> {"timestamp":"2026-08-05T02:39:37.643+00:00","status":400,"error":"Bad Request","path":"/api/cooperate/download_travel_rule"}
+
+### COOP update_status (no api-id)
+  POST https://uatapi.cleanverse.com/api/cooperate/update_status
+  body: {}
+  HTTP 400
+  -> {"timestamp":"2026-08-05T02:39:38.061+00:00","status":400,"error":"Bad Request","path":"/api/cooperate/update_status"}
+
+### COOP faucet (no api-id)
+  POST https://uatapi.cleanverse.com/api/cooperate/faucet
+  body: {}
+  HTTP 400
+  -> {"timestamp":"2026-08-05T02:39:38.421+00:00","status":400,"error":"Bad Request","path":"/api/cooperate/faucet"}
+
+### COOP atoken/launch (no api-id)
+  POST https://uatapi.cleanverse.com/api/cooperate/atoken/launch
+  body: {}
+  HTTP 400
+  -> {"timestamp":"2026-08-05T02:39:38.791+00:00","status":400,"error":"Bad Request","path":"/api/cooperate/atoken/launch"}
+
+### COOP atoken/launch_wrapped_atoken (no api-id)
+  POST https://uatapi.cleanverse.com/api/cooperate/atoken/launch_wrapped_atoken
+  body: {}
+  HTTP 400
+  -> {"timestamp":"2026-08-05T02:39:39.155+00:00","status":400,"error":"Bad Request","path":"/api/cooperate/atoken/launch_wrapped_atoken"}
+
+### COOP atoken/rules (no api-id)
+  POST https://uatapi.cleanverse.com/api/cooperate/atoken/rules
+  body: {}
+  HTTP 400
+  -> {"timestamp":"2026-08-05T02:39:39.541+00:00","status":400,"error":"Bad Request","path":"/api/cooperate/atoken/rules"}
+
+### COOP atoken/set_paused (no api-id)
+  POST https://uatapi.cleanverse.com/api/cooperate/atoken/set_paused
+  body: {}
+  HTTP 400
+  -> {"timestamp":"2026-08-05T02:39:39.950+00:00","status":400,"error":"Bad Request","path":"/api/cooperate/atoken/set_paused"}
+
+### COOP validator/rules (no api-id)
+  POST https://uatapi.cleanverse.com/api/cooperate/validator/rules
+  body: {}
+  HTTP 400
+  -> {"timestamp":"2026-08-05T02:39:40.360+00:00","status":400,"error":"Bad Request","path":"/api/cooperate/validator/rules"}
+
+### COOP validator/verify (no api-id)
+  POST https://uatapi.cleanverse.com/api/cooperate/validator/verify
+  body: {}
+  HTTP 400
+  -> {"timestamp":"2026-08-05T02:39:40.746+00:00","status":400,"error":"Bad Request","path":"/api/cooperate/validator/verify"}
+
+### COOP validator/is_register (no api-id)
+  POST https://uatapi.cleanverse.com/api/cooperate/validator/is_register
+  body: {}
+  HTTP 400
+  -> {"timestamp":"2026-08-05T02:39:41.117+00:00","status":400,"error":"Bad Request","path":"/api/cooperate/validator/is_register"}
+
+========== COOPERATE UAT — bogus api-id ==========
+
+### COOP generate_apass (api-id=test)
+  POST https://uatapi.cleanverse.com/api/cooperate/generate_apass
+  body: {"data": "AAAA"}
+  HTTP 403
+  -> Forbidden.Please check your api-id Or contact Cleanverse.
+
+### COOP verify_apass (api-id=test)
+  POST https://uatapi.cleanverse.com/api/cooperate/verify_apass
+  body: {"data": "AAAA"}
+  HTTP 403
+  -> Forbidden.Please check your api-id Or contact Cleanverse.
+
+### COOP query_apass (api-id=test)
+  POST https://uatapi.cleanverse.com/api/cooperate/query_apass
+  body: {"data": "AAAA"}
+  HTTP 403
+  -> Forbidden.Please check your api-id Or contact Cleanverse.
+
+### COOP query_deposit_address (api-id=test)
+  POST https://uatapi.cleanverse.com/api/cooperate/query_deposit_address
+  body: {"data": "AAAA"}
+  HTTP 403
+  -> Forbidden.Please check your api-id Or contact Cleanverse.
+
+### COOP query_deposit_atoken_list (api-id=test)
+  POST https://uatapi.cleanverse.com/api/cooperate/query_deposit_atoken_list
+  body: {"data": "AAAA"}
+  HTTP 403
+  -> Forbidden.Please check your api-id Or contact Cleanverse.
+
+### COOP query_institution_whitelist (api-id=test)
+  POST https://uatapi.cleanverse.com/api/cooperate/query_institution_whitelist
+  body: {"data": "AAAA"}
+  HTTP 404
+  -> {"timestamp":"2026-08-05T02:39:43.543+00:00","status":404,"error":"Not Found","path":"/api/cooperate/query_institution_whitelist"}
+
+### COOP query_institution_txs (api-id=test)
+  POST https://uatapi.cleanverse.com/api/cooperate/query_institution_txs
+  body: {"data": "AAAA"}
+  HTTP 403
+  -> Forbidden.Please check your api-id Or contact Cleanverse.
+
+### COOP query_txs (api-id=test)
+  POST https://uatapi.cleanverse.com/api/cooperate/query_txs
+  body: {"data": "AAAA"}
+  HTTP 403
+  -> Forbidden.Please check your api-id Or contact Cleanverse.
+
+### COOP download_travel_rule (api-id=test)
+  POST https://uatapi.cleanverse.com/api/cooperate/download_travel_rule
+  body: {"data": "AAAA"}
+  HTTP 403
+  -> Forbidden.Please check your api-id Or contact Cleanverse.
+
+### COOP update_status (api-id=test)
+  POST https://uatapi.cleanverse.com/api/cooperate/update_status
+  body: {"data": "AAAA"}
+  HTTP 403
+  -> Forbidden.Please check your api-id Or contact Cleanverse.
+
+### COOP faucet (api-id=test)
+  POST https://uatapi.cleanverse.com/api/cooperate/faucet
+  body: {"data": "AAAA"}
+  HTTP 403
+  -> Forbidden.Please check your api-id Or contact Cleanverse.
+
+### COOP atoken/launch (api-id=test)
+  POST https://uatapi.cleanverse.com/api/cooperate/atoken/launch
+  body: {"data": "AAAA"}
+  HTTP 403
+  -> Forbidden.Please check your api-id Or contact Cleanverse.
+
+### COOP atoken/launch_wrapped_atoken (api-id=test)
+  POST https://uatapi.cleanverse.com/api/cooperate/atoken/launch_wrapped_atoken
+  body: {"data": "AAAA"}
+  HTTP 403
+  -> Forbidden.Please check your api-id Or contact Cleanverse.
+
+### COOP atoken/rules (api-id=test)
+  POST https://uatapi.cleanverse.com/api/cooperate/atoken/rules
+  body: {"data": "AAAA"}
+  HTTP 403
+  -> Forbidden.Please check your api-id Or contact Cleanverse.
+
+### COOP atoken/set_paused (api-id=test)
+  POST https://uatapi.cleanverse.com/api/cooperate/atoken/set_paused
+  body: {"data": "AAAA"}
+  HTTP 403
+  -> Forbidden.Please check your api-id Or contact Cleanverse.
+
+### COOP validator/rules (api-id=test)
+  POST https://uatapi.cleanverse.com/api/cooperate/validator/rules
+  body: {"data": "AAAA"}
+  HTTP 403
+  -> Forbidden.Please check your api-id Or contact Cleanverse.
+
+### COOP validator/verify (api-id=test)
+  POST https://uatapi.cleanverse.com/api/cooperate/validator/verify
+  body: {"data": "AAAA"}
+  HTTP 403
+  -> Forbidden.Please check your api-id Or contact Cleanverse.
+
+### COOP validator/is_register (api-id=test)
+  POST https://uatapi.cleanverse.com/api/cooperate/validator/is_register
+  body: {"data": "AAAA"}
+  HTTP 403
+  -> Forbidden.Please check your api-id Or contact Cleanverse.
+
+========== COOPERATE PROD ==========
+
+### COOP PROD query_apass
+  POST https://api.cleanverse.com/api/cooperate/query_apass
+  body: {}
+  HTTP 500
+  -> {"transNo":null,"transOrderId":null,"transBatchId":null,"success":false,"errorCode":"SYSTEM_ERROR","errorMsg":"系统异常: No static resource api/cooperate/query_apass.","status":null,"transMoney":null,"transStartTime":null,"transEndTime":null,"transFee":null,"channel":null}
+
+### COOP PROD atoken/launch
+  POST https://api.cleanverse.com/api/cooperate/atoken/launch
+  body: {}
+  HTTP 500
+  -> {"transNo":null,"transOrderId":null,"transBatchId":null,"success":false,"errorCode":"SYSTEM_ERROR","errorMsg":"系统异常: No static resource api/cooperate/atoken/launch.","status":null,"transMoney":null,"transStartTime":null,"transEndTime":null,"transFee":null,"channel":null}
+
+========== nonexistent cooperate path ==========
+
+### COOP bogus path
+  POST https://uatapi.cleanverse.com/api/cooperate/zzz_not_real
+  body: {}
+  HTTP 404
+  -> {"timestamp":"2026-08-05T02:39:50.250+00:00","status":404,"error":"Not Found","path":"/api/cooperate/zzz_not_real"}
