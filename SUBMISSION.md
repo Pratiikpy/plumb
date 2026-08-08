@@ -125,11 +125,11 @@ Deployed and live on **Monad Testnet (10143)**:
 `TransferDesk 0x57fcf5ccfbe85846d74dddd7b4d84a07a2f359a7` ·
 `CompliantAsset 0x88cc48fd13cdd707cbed8c5d77c4ee2ea61340e5`
 
-**A CVA finding we verified on chain rather than assumed:** third-party A-Token
-wrapping is structurally closed. `Policy.canTransfer` returns `TokenNotRegistered()`
-for a third-party token, and a contract holding no A-Pass is refused with
-`NoAPass(address)`. That is why `CvaDesk` targets Cleanverse's *own registered*
-A-Tokens instead of claiming a wrapping path that does not exist.
+**Two on-chain CVA facts, and a conclusion we got wrong.** `Policy.canTransfer`
+returns `TokenNotRegistered()` for a third-party token, and a contract holding no
+A-Pass is refused with `NoAPass(address)`. Both are real and re-runnable. What was
+wrong is what we inferred from them — that CVA was therefore out of reach. It is not.
+See the retraction two sections below.
 
 ## What the API actually gives us — and a finding we had to retract
 
@@ -143,9 +143,37 @@ holding a usable one — answered by the issuer's own gate.
 
 `POST /validator/is_register` confirms from Cleanverse's side what we had only
 inferred from on-chain reverts: Plumb's `TransferDesk` is **not** a registered
-validator pool, and `validator/register` is role-gated. So the CVA write path is
-closed by a **role we were not granted**, which is a sharper and more accurate
-statement than "structurally closed".
+validator pool.
+
+### The CVA retraction — the write surface was never closed
+
+We published that the CVA write path was "closed by a role we were not granted". That
+was false, and the mistake was entirely ours.
+
+**21 cooperate endpoints do not accept plain JSON.** The v5.6 reference is explicit:
+they require the plaintext request to be AES-encrypted (AES/CBC/PKCS5Padding, key =
+the Base64-*decoded* api-key, fixed 16-zero-byte IV) and sent as
+`{"data": "<base64 ciphertext>"}`. Every A-Token write, every Validator write,
+`generate_apass`, `update_status`, `blacklist/add` — and, unusually, one GET — are on
+that list. We were posting plain JSON to all of them, so the 403s and 500s we
+collected said nothing whatever about our permissions.
+
+With the documented envelope, `GET /atoken/list_my_atokens` returns **HTTP 200,
+`code 0000`, 241 A-Token applications — 247 ISSUED and 13 ISSUE_FAILED** across Base
+(156), Monad (91) and Arbitrum (13), of which **78 are `LAUNCH` and 182 are
+`REGISTER_ATOKEN`**. Other teams were launching minutes before we read it. The
+"Issue Member" role these endpoints require is one these credentials evidently have.
+
+A third trap sat behind the second: a request with no `User-Agent` is rejected by the
+gateway with HTTP 403 and a bare `error code: 1010`, which is indistinguishable from
+a permission failure until you send one. Our own client always did; the probe written
+to test this did not, and cost an afternoon.
+
+**This is the second time a wrong request shape became a confident claim about
+someone else's system.** The first was a wrong base path, retracted earlier on this
+page. The lesson we actually take from it: an absence produced by our own malformed
+request is never a finding about the thing we were probing, and "we could not reach
+it" must be held to the same standard of proof as "it does not exist".
 
 **We retracted a finding to get here.** An earlier version of our research stated
 that only 2 of ~40 endpoints answered to hackathon credentials. That was false:
@@ -181,11 +209,11 @@ Every rule that could flatter us is a failing test.
   every requirement here is individually re-runnable instead. Verifiability replaces
   brand.
 
-**Enforced by 304 Python unit tests across 11 suites, 143 user-acceptance checks
+**Enforced by 324 Python unit tests across 12 suites, 143 user-acceptance checks
 across 5 suites, 102 Foundry tests — 77 against mocks and 25 forked against live
 Cleanverse — and an automated visual QA pass over every page in two themes and two
 widths, 0 defects.** Each honesty rule was deliberately broken to confirm its test
-fails: **24 mutations, 24 caught.** A test that cannot fail protects nothing.
+fails: **26 mutations, 26 caught.** A test that cannot fail protects nothing.
 
 **And we found 11 of ours that could not fail.** The Foundry count was 88 until the
 fork suites were actually run. One used `modifier onlyFork { if (block.chainid !=

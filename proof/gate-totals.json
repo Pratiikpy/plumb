@@ -6,7 +6,7 @@
   "forge_forked_skipped": 0,
   "forge_local": 78,
   "forge_local_skipped": 11,
-  "total_check_executions": 550,
+  "total_check_executions": 570,
   "unit_per_suite": [
     42,
     21,
@@ -18,10 +18,11 @@
     14,
     13,
     12,
+    20,
     81
   ],
-  "unit_suites": 11,
-  "unit_tests": 304,
+  "unit_suites": 12,
+  "unit_tests": 324,
   "visual_defects": 0,
   "visual_screenshots": 32
 }

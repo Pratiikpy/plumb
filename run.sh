@@ -102,6 +102,14 @@ _run_suites(){
   ( cd leakage && $PY -W error::ResourceWarning -m unittest discover -s test ) || fail=1
   say "depth — unit"
   ( cd depth && $PY -W error::ResourceWarning -m unittest discover -s test ) || fail=1
+  # The client had no tests, and it is the module that produced BOTH retracted
+  # findings — a wrong base path, then a wrong body format. Its tests are offline
+  # and check that we ask correctly, including that the encrypted-endpoint set
+  # still matches the v5.6 reference rather than a memory of it.
+  say "cleanverse — unit"
+  ( cd cleanverse && $PY -W error::ResourceWarning -m unittest discover -s test ) || fail=1
+  say "cleanverse — crypto selftest"
+  ( $PY cleanverse/crypto.py selftest ) || fail=1
   say "register — unit"
   ( cd register && $PY -W error::ResourceWarning -m unittest discover -s test ) || fail=1
   say "register — user acceptance"

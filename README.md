@@ -57,7 +57,7 @@ ui/                 the refusal-ledger reader and the proof deck
 No pip dependencies for anything that produces evidence.
 
 ```bash
-./run.sh test                 # the gate: 304 unit tests, 143 acceptance checks,
+./run.sh test                 # the gate: 324 unit tests, 143 acceptance checks,
                               # 102 Foundry tests (77 mock + 25 forked against
                               # live Cleanverse), visual QA over every page
 ./run.sh register             # derive the universe, measure, assemble, render
@@ -94,7 +94,7 @@ than those tokens.
 ## The rules this codebase enforces on itself
 
 Every one of these is a failing test, not a paragraph of intent. Each was
-deliberately broken to confirm its test fires: **24 mutations, 24 caught.**
+deliberately broken to confirm its test fires: **26 mutations, 26 caught.**
 
 - **A positive control gates every negative claim.** Nothing is called decorative
   until a transfer the same contract *does* allow has passed first.
@@ -152,8 +152,16 @@ python cleanverse/client.py eligibility <atoken> <address>   # the CCP pre-check
 `verify_apass` returns a discriminating verdict — 2 no A-Pass, 3 A-Pass expired
 or frozen, 4 allowed — and code 3 is the Stage 1 substance case answered by the
 issuer's own gate. `validator/is_register` confirms our `TransferDesk` is not a
-registered validator pool, so the CVA write path is closed by a role rather than
-by architecture.
+registered validator pool.
+
+**A correction we had to make about that.** This README previously concluded the CVA
+write path was "closed by a role we were not granted". That was wrong, and the error
+was ours: 21 cooperate endpoints require the request body to be AES-encrypted and sent
+as `{"data": "<base64>"}`, and we were posting plain JSON to them. The 403s and 500s
+that produced were never evidence about our permissions. With the documented envelope,
+`GET /atoken/list_my_atokens` returns **241 A-Token applications, 247 of them ISSUED**,
+across Base, Monad and Arbitrum — `LAUNCH` and `REGISTER_ATOKEN` both work under these
+credentials. The write surface was open the whole time. See `cleanverse/crypto.py`.
 
 An earlier version of our research claimed only 2 endpoints were reachable. That
 was wrong — guessed names, wrong base path — and the retraction is recorded in
@@ -177,11 +185,13 @@ Stated here as plainly as on the site.
   real A-Pass, so an otherwise undrivable gate can be driven. The credential is
   never fabricated, the fork is reverted afterwards, and the row is flagged — a
   reader who distrusts the method can discard exactly those rows.
-- **Third-party CVA wrapping is structurally closed.** We verified this on chain
-  rather than assuming it: `Policy.canTransfer` returns `TokenNotRegistered()` for
-  a third-party token, and a contract holding no A-Pass is refused with
-  `NoAPass(address)`. `CvaDesk` therefore targets Cleanverse's *own registered*
-  A-Tokens instead of claiming a path that does not exist.
+- **Two on-chain CVA facts hold; the conclusion we drew from them did not.**
+  `Policy.canTransfer` really does return `TokenNotRegistered()` for a third-party
+  token, and a contract holding no A-Pass really is refused with `NoAPass(address)`.
+  Both are re-runnable. But we went on to claim CVA was therefore unreachable, and
+  that was false — it is reachable through the encrypted cooperate API, which we had
+  never called correctly. `CvaDesk` targeting Cleanverse's own registered A-Tokens is
+  still a working design; it was just never the only one available.
 - **Everything is testnet.** Nothing here is a claim about a mainnet deployment.
 
 ## Credits

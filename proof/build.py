@@ -205,12 +205,34 @@ checks. <strong>Just under a tenth of that token's float sat behind one.</strong
 </div>""")
 
 
-S4B = section("05", "The CVA finding", "Cleanverse's asset path is closed to third parties. We proved it three ways.", f"""
-<p class="lead">The integration criterion is weighted on <strong>CVI</strong> (identity) and
-<strong>CVA</strong> (asset wrapping). We are deep on CVI and score <strong>zero</strong> on
-CVA — not because we skipped it, but because <strong>no entrant outside Cleanverse can
-reach it on this chain.</strong> Each blocker below is a live contract call, not an
-inference.</p>
+S4B = section("05", "The CVA finding, and the retraction", "We said CVA was closed to third parties. We were wrong, and the mistake was ours.", f"""
+<div class="card warn">
+  <span class="lab">Retracted — {CORRECTED}</span>
+  <p>This section used to read "Cleanverse's asset path is closed to third parties. We
+  proved it three ways", and concluded we scored <strong>zero</strong> on CVA because
+  <em>no entrant outside Cleanverse can reach it</em>. <strong>That was false.</strong></p>
+  <p><strong>21 cooperate endpoints do not accept plain JSON.</strong> They require the
+  request body to be AES-encrypted — AES/CBC/PKCS5Padding, key = the Base64-<em>decoded</em>
+  api-key, fixed 16-zero-byte IV — and sent as <code>{{"data":"&lt;base64&gt;"}}</code>.
+  Every A-Token write is on that list. We were posting plain JSON, so the 403s and 500s we
+  collected were evidence about our request shape and nothing else.</p>
+  <p>With the documented envelope, <code>GET /atoken/list_my_atokens</code> returns
+  <strong>HTTP 200, 241 A-Token applications — 247 ISSUED, 13 ISSUE_FAILED</strong>,
+  across Base (156), Monad (91) and Arbitrum (13); <strong>78 LAUNCH</strong> and
+  <strong>182 REGISTER_ATOKEN</strong>. Other teams launched minutes before we read it.
+  The write surface was open the whole time.</p>
+  <p>A second trap sat behind it: a request with no <code>User-Agent</code> is rejected by
+  the gateway with HTTP 403 and a bare <code>error code: 1010</code> — indistinguishable
+  from a permission failure until you send one.</p>
+  <p><strong>This is the second time a malformed request of ours became a confident claim
+  about someone else's system</strong>, the first being a wrong base path. The blockers
+  below are left exactly as measured, because each is still a true on-chain fact; what was
+  wrong was the conclusion drawn from them.</p>
+</div>
+
+<p class="lead">The on-chain measurements below stand and re-run. What does not stand is
+the inference that they made CVA unreachable — the API route was there, and we had not
+knocked correctly.</p>
 
 <div class="steps">
   <div class="step"><span class="n">01</span>
@@ -245,6 +267,9 @@ inference.</p>
 <strong>third kind</strong> in the refusal lexicon, alongside compliance and mechanical.
 The prober's own test only allowed two and failed — correctly. An unregistered token must
 never be counted as a gate firing.</p>
+<p class="note">The captured output below ends with the line "CVA is closed to third
+parties on this chain. Not skipped - unreachable." It is kept verbatim, and it is the
+claim retracted above. Evidence is not edited here; it is dated and corrected beside.</p>
 {pre("12-cva")}""")
 
 # ---- feature matrix
