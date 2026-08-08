@@ -1,0 +1,315 @@
+{
+  "chain": "base",
+  "chain_id": 84532,
+  "rpc": "https://sepolia.base.org",
+  "tokens": 15,
+  "range": {
+    "from": 44100000,
+    "to": 45109000,
+    "blocks": 1009001
+  },
+  "chunks": 505,
+  "chunks_failed": 0,
+  "coverage_pct": 100.0,
+  "holder_candidates": 51,
+  "live_holdings": 36,
+  "unreadable_balances": 0,
+  "edges": [
+    {
+      "token": "0x543b96420d072bf587b63c41c0b0922762e986ce",
+      "symbol": "usdc",
+      "holder": "0x6edd270e16c55da90b50c35b2b85fa03b3ba2f6a",
+      "balance": 10000000,
+      "kind": "TERMINAL",
+      "why": "an EOA holds the claim directly; no further layer exists"
+    },
+    {
+      "token": "0x543b96420d072bf587b63c41c0b0922762e986ce",
+      "symbol": "usdc",
+      "holder": "0xbd8428761efb5384c4945d16de56817caa6903df",
+      "balance": 26894321619000,
+      "kind": "TERMINAL",
+      "why": "a contract holds it but issues no claim of its own, so nobody stands behind it"
+    },
+    {
+      "token": "0x543b96420d072bf587b63c41c0b0922762e986ce",
+      "symbol": "usdc",
+      "holder": "0xf4e3069e0b0b32743d8446a27df0777356d2e014",
+      "balance": 2000000,
+      "kind": "TERMINAL",
+      "why": "an EOA holds the claim directly; no further layer exists"
+    },
+    {
+      "token": "0x543b96420d072bf587b63c41c0b0922762e986ce",
+      "symbol": "usdc",
+      "holder": "0x971f6680a20671458d456656081ea8e32102a64e",
+      "balance": 5000000,
+      "kind": "TERMINAL",
+      "why": "an EOA holds the claim directly; no further layer exists"
+    },
+    {
+      "token": "0x543b96420d072bf587b63c41c0b0922762e986ce",
+      "symbol": "usdc",
+      "holder": "0x1fe4d403f4d3b761d970dbb778d483777f39af58",
+      "balance": 5703070000,
+      "kind": "TERMINAL",
+      "why": "an EOA holds the claim directly; no further layer exists"
+    },
+    {
+      "token": "0x543b96420d072bf587b63c41c0b0922762e986ce",
+      "symbol": "usdc",
+      "holder": "0x8f118338a1fa41e7fa86be19a4e8b99ed58a6ecc",
+      "balance": 1010578611006,
+      "kind": "TERMINAL",
+      "why": "a contract holds it but issues no claim of its own, so nobody stands behind it"
+    },
+    {
+      "token": "0x543b96420d072bf587b63c41c0b0922762e986ce",
+      "symbol": "usdc",
+      "holder": "0xc448042edac1899b023caa0e9da5e4a8833de873",
+      "balance": 968199994,
+      "kind": "TERMINAL",
+      "why": "an EOA holds the claim directly; no further layer exists"
+    },
+    {
+      "token": "0x543b96420d072bf587b63c41c0b0922762e986ce",
+      "symbol": "usdc",
+      "holder": "0xd2cae0a37e9df4746c93733713b012b662b8934d",
+      "balance": 200000,
+      "kind": "TERMINAL",
+      "why": "an EOA holds the claim directly; no further layer exists"
+    },
+    {
+      "token": "0x543b96420d072bf587b63c41c0b0922762e986ce",
+      "symbol": "usdc",
+      "holder": "0xb8605231f09d7d0db1399a842f4258f957481cb8",
+      "balance": 20000000,
+      "kind": "TERMINAL",
+      "why": "an EOA holds the claim directly; no further layer exists"
+    },
+    {
+      "token": "0xac0893567d43c3e7e6e35a72803df05416c1f20d",
+      "symbol": "ausdc",
+      "holder": "0xf4e3069e0b0b32743d8446a27df0777356d2e014",
+      "balance": 352000000,
+      "kind": "TERMINAL",
+      "why": "an EOA holds the claim directly; no further layer exists"
+    },
+    {
+      "token": "0xac0893567d43c3e7e6e35a72803df05416c1f20d",
+      "symbol": "ausdc",
+      "holder": "0x7f7098632b0258af07e527015d65e6bc743f4cf5",
+      "balance": 21130000,
+      "kind": "TERMINAL",
+      "why": "an EOA holds the claim directly; no further layer exists"
+    },
+    {
+      "token": "0xac0893567d43c3e7e6e35a72803df05416c1f20d",
+      "symbol": "ausdc",
+      "holder": "0x71748fe5425092b16eafb801ac555a522ba2dde3",
+      "balance": 156900000,
+      "kind": "TERMINAL",
+      "why": "an EOA holds the claim directly; no further layer exists"
+    },
+    {
+      "token": "0xac0893567d43c3e7e6e35a72803df05416c1f20d",
+      "symbol": "ausdc",
+      "holder": "0xe23d9ce9c5084d07b162cdece69112ac751992d5",
+      "balance": 3000000,
+      "kind": "UNCLASSIFIED",
+      "why": "this contract holds the token AND issues a claim, but whether its claim is held by new parties (credit) or the same parties in a different shell (wrapper) is not decidable from one read. Counted in depth_max, not depth_min."
+    },
+    {
+      "token": "0xac0893567d43c3e7e6e35a72803df05416c1f20d",
+      "symbol": "ausdc",
+      "holder": "0x888895e314bf33ceebcf5320279061aed3a5e2bd",
+      "balance": 28713934,
+      "kind": "TERMINAL",
+      "why": "a contract holds it but issues no claim of its own, so nobody stands behind it"
+    },
+    {
+      "token": "0xac0893567d43c3e7e6e35a72803df05416c1f20d",
+      "symbol": "ausdc",
+      "holder": "0x4ff9654ee31063eaf13d27da3b9e4b116d366876",
+      "balance": 73250000,
+      "kind": "TERMINAL",
+      "why": "a contract holds it but issues no claim of its own, so nobody stands behind it"
+    },
+    {
+      "token": "0xac0893567d43c3e7e6e35a72803df05416c1f20d",
+      "symbol": "ausdc",
+      "holder": "0xe2634878b1f1caa94fd57d8a0de743d0128ce3b3",
+      "balance": 101000000,
+      "kind": "UNCLASSIFIED",
+      "why": "this contract holds the token AND issues a claim, but whether its claim is held by new parties (credit) or the same parties in a different shell (wrapper) is not decidable from one read. Counted in depth_max, not depth_min."
+    },
+    {
+      "token": "0xac0893567d43c3e7e6e35a72803df05416c1f20d",
+      "symbol": "ausdc",
+      "holder": "0x1fe4d403f4d3b761d970dbb778d483777f39af58",
+      "balance": 900000000,
+      "kind": "TERMINAL",
+      "why": "an EOA holds the claim directly; no further layer exists"
+    },
+    {
+      "token": "0xac0893567d43c3e7e6e35a72803df05416c1f20d",
+      "symbol": "ausdc",
+      "holder": "0x6e8b21071bfb6960a22fde112950c82636e03c55",
+      "balance": 1,
+      "kind": "UNCLASSIFIED",
+      "why": "this contract holds the token AND issues a claim, but whether its claim is held by new parties (credit) or the same parties in a different shell (wrapper) is not decidable from one read. Counted in depth_max, not depth_min."
+    },
+    {
+      "token": "0xac0893567d43c3e7e6e35a72803df05416c1f20d",
+      "symbol": "ausdc",
+      "holder": "0xded1e9864f32ab1e7aaa29192071c0e316b480e2",
+      "balance": 4166667,
+      "kind": "TERMINAL",
+      "why": "a contract holds it but issues no claim of its own, so nobody stands behind it"
+    },
+    {
+      "token": "0xac0893567d43c3e7e6e35a72803df05416c1f20d",
+      "symbol": "ausdc",
+      "holder": "0x2180c7bd1a48f2dca001e00d7e732e5663b53e28",
+      "balance": 6000000,
+      "kind": "TERMINAL",
+      "why": "a contract holds it but issues no claim of its own, so nobody stands behind it"
+    },
+    {
+      "token": "0xac0893567d43c3e7e6e35a72803df05416c1f20d",
+      "symbol": "ausdc",
+      "holder": "0x63720687677de6fc8d5c7a5a10813b6264666487",
+      "balance": 10600000,
+      "kind": "TERMINAL",
+      "why": "an EOA holds the claim directly; no further layer exists"
+    },
+    {
+      "token": "0xac0893567d43c3e7e6e35a72803df05416c1f20d",
+      "symbol": "ausdc",
+      "holder": "0xd2cae0a37e9df4746c93733713b012b662b8934d",
+      "balance": 200000,
+      "kind": "TERMINAL",
+      "why": "an EOA holds the claim directly; no further layer exists"
+    },
+    {
+      "token": "0xac0893567d43c3e7e6e35a72803df05416c1f20d",
+      "symbol": "ausdc",
+      "holder": "0x4a898781afad85be7103126952bcbbfccc24199e",
+      "balance": 20000000,
+      "kind": "TERMINAL",
+      "why": "a contract holds it but issues no claim of its own, so nobody stands behind it"
+    },
+    {
+      "token": "0xac0893567d43c3e7e6e35a72803df05416c1f20d",
+      "symbol": "ausdc",
+      "holder": "0x8b8354d6d31b84ace6a2ce33430561267a8e3eb8",
+      "balance": 10000000,
+      "kind": "UNCLASSIFIED",
+      "why": "this contract holds the token AND issues a claim, but whether its claim is held by new parties (credit) or the same parties in a different shell (wrapper) is not decidable from one read. Counted in depth_max, not depth_min."
+    },
+    {
+      "token": "0xac0893567d43c3e7e6e35a72803df05416c1f20d",
+      "symbol": "ausdc",
+      "holder": "0x63ab65ca29b4d26a80152f5dcff78b0364411da0",
+      "balance": 835700000,
+      "kind": "TERMINAL",
+      "why": "a contract holds it but issues no claim of its own, so nobody stands behind it"
+    },
+    {
+      "token": "0xac0893567d43c3e7e6e35a72803df05416c1f20d",
+      "symbol": "ausdc",
+      "holder": "0x4ebed2590a3878f1cd482a0acadf813360df87e9",
+      "balance": 113400000,
+      "kind": "TERMINAL",
+      "why": "an EOA holds the claim directly; no further layer exists"
+    },
+    {
+      "token": "0xac0893567d43c3e7e6e35a72803df05416c1f20d",
+      "symbol": "ausdc",
+      "holder": "0xbf2eda232640c0845137a0eda3713b539e023686",
+      "balance": 2000000,
+      "kind": "TERMINAL",
+      "why": "a contract holds it but issues no claim of its own, so nobody stands behind it"
+    },
+    {
+      "token": "0xac0893567d43c3e7e6e35a72803df05416c1f20d",
+      "symbol": "ausdc",
+      "holder": "0x5702b24116718dcf49314231222a33403e88aff8",
+      "balance": 266866666,
+      "kind": "TERMINAL",
+      "why": "a contract holds it but issues no claim of its own, so nobody stands behind it"
+    },
+    {
+      "token": "0xac0893567d43c3e7e6e35a72803df05416c1f20d",
+      "symbol": "ausdc",
+      "holder": "0x6a417b228dd4ae22dcf574b5531c5dea533f4892",
+      "balance": 1,
+      "kind": "TERMINAL",
+      "why": "a contract holds it but issues no claim of its own, so nobody stands behind it"
+    },
+    {
+      "token": "0xac0893567d43c3e7e6e35a72803df05416c1f20d",
+      "symbol": "ausdc",
+      "holder": "0x72549266a05eb47fd6219efaeadfc6195930016c",
+      "balance": 999907559547,
+      "kind": "TERMINAL",
+      "why": "an EOA holds the claim directly; no further layer exists"
+    },
+    {
+      "token": "0xac0893567d43c3e7e6e35a72803df05416c1f20d",
+      "symbol": "ausdc",
+      "holder": "0xe8d7b7cedc7b114d56e7828c7179c6a9b9eee06d",
+      "balance": 5000000,
+      "kind": "TERMINAL",
+      "why": "an EOA holds the claim directly; no further layer exists"
+    },
+    {
+      "token": "0xac0893567d43c3e7e6e35a72803df05416c1f20d",
+      "symbol": "ausdc",
+      "holder": "0x121c439ff356e806c3da108ee794c4dd485984d3",
+      "balance": 510000,
+      "kind": "TERMINAL",
+      "why": "an EOA holds the claim directly; no further layer exists"
+    },
+    {
+      "token": "0xac0893567d43c3e7e6e35a72803df05416c1f20d",
+      "symbol": "ausdc",
+      "holder": "0xc3dfa18aab1d1c96765e94262d4f44d68f6b112f",
+      "balance": 1000000,
+      "kind": "TERMINAL",
+      "why": "an EOA holds the claim directly; no further layer exists"
+    },
+    {
+      "token": "0xac0893567d43c3e7e6e35a72803df05416c1f20d",
+      "symbol": "ausdc",
+      "holder": "0x0234427b9eab9bf4dd45130e54d2209643ec9e52",
+      "balance": 2000000,
+      "kind": "UNCLASSIFIED",
+      "why": "this contract holds the token AND issues a claim, but whether its claim is held by new parties (credit) or the same parties in a different shell (wrapper) is not decidable from one read. Counted in depth_max, not depth_min."
+    },
+    {
+      "token": "0xac0893567d43c3e7e6e35a72803df05416c1f20d",
+      "symbol": "ausdc",
+      "holder": "0xccc4cecc5dc2b16f2371b15759ff91bdbc0f7998",
+      "balance": 10000000,
+      "kind": "TERMINAL",
+      "why": "a contract holds it but issues no claim of its own, so nobody stands behind it"
+    },
+    {
+      "token": "0xac0893567d43c3e7e6e35a72803df05416c1f20d",
+      "symbol": "ausdc",
+      "holder": "0x0cbaef799662f1df638b1ef1ae74ecb24fd9ba56",
+      "balance": 18606111,
+      "kind": "TERMINAL",
+      "why": "a contract holds it but issues no claim of its own, so nobody stands behind it"
+    }
+  ],
+  "credit_edges": 0,
+  "wrapper_edges": 0,
+  "terminal_edges": 31,
+  "unclassified_edges": 5,
+  "depth_min": 1,
+  "depth_max": 2,
+  "depth_exact": false,
+  "why_an_interval": "Depth increments only on a credit edge \u2014 a new party gaining a claim. Telling a credit edge from a wrapper edge is not always decidable from chain state, so unclassified edges widen the interval instead of being silently counted. A single number here is how $447M got counted twice."
+}
