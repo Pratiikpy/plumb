@@ -1,0 +1,262 @@
+{
+  "suite": "erc3643-transfer-control",
+  "suite_version": "1.0.0",
+  "fixture": {
+    "token": "0x51f6983a5f0602b10cA772BFB50EaFfA1822Cb98",
+    "registry": "0x6cA80f28E672632A8c9f1Ec9b7Fff00E70898f5C",
+    "compliance": "0xF758A89A9EbA1F6d74d32d9C00edC78E8e27fC6a"
+  },
+  "rpc": "http://127.0.0.1:8546",
+  "chain_id": 10143,
+  "vectors": [
+    {
+      "id": "IFACE-ERC20-NAME",
+      "class": "interface",
+      "level": "MUST",
+      "healthy": "PASS",
+      "broken": null,
+      "grade": "NOT_INDUCIBLE",
+      "why": "no way to induce a failure for this vector on a live fixture; its failure path is covered only by unit tests against a mock"
+    },
+    {
+      "id": "IFACE-ERC20-SYMBOL",
+      "class": "interface",
+      "level": "MUST",
+      "healthy": "PASS",
+      "broken": null,
+      "grade": "NOT_INDUCIBLE",
+      "why": "no way to induce a failure for this vector on a live fixture; its failure path is covered only by unit tests against a mock"
+    },
+    {
+      "id": "IFACE-ERC20-DECIMALS",
+      "class": "interface",
+      "level": "MUST",
+      "healthy": "PASS",
+      "broken": null,
+      "grade": "NOT_INDUCIBLE",
+      "why": "no way to induce a failure for this vector on a live fixture; its failure path is covered only by unit tests against a mock"
+    },
+    {
+      "id": "IFACE-ERC20-TOTALSUPPLY",
+      "class": "interface",
+      "level": "MUST",
+      "healthy": "PASS",
+      "broken": null,
+      "grade": "NOT_INDUCIBLE",
+      "why": "no way to induce a failure for this vector on a live fixture; its failure path is covered only by unit tests against a mock"
+    },
+    {
+      "id": "IFACE-IDENTITY-REGISTRY",
+      "class": "interface",
+      "level": "MUST",
+      "healthy": "PASS",
+      "broken": "FAIL",
+      "grade": "PROVEN",
+      "why": "observed PASS when healthy and FAIL when broken"
+    },
+    {
+      "id": "IFACE-COMPLIANCE",
+      "class": "interface",
+      "level": "MUST",
+      "healthy": "PASS",
+      "broken": "FAIL",
+      "grade": "PROVEN",
+      "why": "observed PASS when healthy and FAIL when broken"
+    },
+    {
+      "id": "IFACE-PAUSED",
+      "class": "interface",
+      "level": "MUST",
+      "healthy": "PASS",
+      "broken": "FAIL",
+      "grade": "PROVEN",
+      "why": "observed PASS when healthy and FAIL when broken"
+    },
+    {
+      "id": "IFACE-IS-FROZEN",
+      "class": "interface",
+      "level": "MUST",
+      "healthy": "PASS",
+      "broken": "FAIL",
+      "grade": "PROVEN",
+      "why": "observed PASS when healthy and FAIL when broken"
+    },
+    {
+      "id": "IFACE-FROZEN-TOKENS",
+      "class": "interface",
+      "level": "MUST",
+      "healthy": "PASS",
+      "broken": "FAIL",
+      "grade": "PROVEN",
+      "why": "observed PASS when healthy and FAIL when broken"
+    },
+    {
+      "id": "IFACE-ONCHAINID",
+      "class": "interface",
+      "level": "MUST",
+      "healthy": "PASS",
+      "broken": "FAIL",
+      "grade": "PROVEN",
+      "why": "observed PASS when healthy and FAIL when broken"
+    },
+    {
+      "id": "IFACE-VERSION",
+      "class": "interface",
+      "level": "MUST",
+      "healthy": "PASS",
+      "broken": "FAIL",
+      "grade": "PROVEN",
+      "why": "observed PASS when healthy and FAIL when broken"
+    },
+    {
+      "id": "IFACE-OWNER",
+      "class": "interface",
+      "level": "MUST",
+      "healthy": "PASS",
+      "broken": "FAIL",
+      "grade": "PROVEN",
+      "why": "observed PASS when healthy and FAIL when broken"
+    },
+    {
+      "id": "IFACE-IS-AGENT",
+      "class": "interface",
+      "level": "MUST",
+      "healthy": "PASS",
+      "broken": "FAIL",
+      "grade": "PROVEN",
+      "why": "observed PASS when healthy and FAIL when broken"
+    },
+    {
+      "id": "IFACE-PRECHECK-ISVERIFIED",
+      "class": "interface",
+      "level": "MUST",
+      "healthy": "PASS",
+      "broken": "FAIL",
+      "grade": "PROVEN",
+      "why": "observed PASS when healthy and FAIL when broken"
+    },
+    {
+      "id": "IFACE-PRECHECK-CANTRANSFER",
+      "class": "interface",
+      "level": "MUST",
+      "healthy": "PASS",
+      "broken": "FAIL",
+      "grade": "PROVEN",
+      "why": "observed PASS when healthy and FAIL when broken"
+    },
+    {
+      "id": "IFACE-REGISTRY-CONTAINS",
+      "class": "interface",
+      "level": "MUST",
+      "healthy": "PASS",
+      "broken": "FAIL",
+      "grade": "PROVEN",
+      "why": "observed PASS when healthy and FAIL when broken"
+    },
+    {
+      "id": "IFACE-REGISTRY-COUNTRY",
+      "class": "interface",
+      "level": "MUST",
+      "healthy": "PASS",
+      "broken": "FAIL",
+      "grade": "PROVEN",
+      "why": "observed PASS when healthy and FAIL when broken"
+    },
+    {
+      "id": "WIRE-COMPLIANCE-BOUND",
+      "class": "wiring",
+      "level": "MUST",
+      "healthy": "PASS",
+      "broken": "FAIL",
+      "grade": "PROVEN",
+      "why": "observed PASS when healthy and FAIL when broken"
+    },
+    {
+      "id": "WIRE-COMPLIANCE-REFLEXIVE",
+      "class": "wiring",
+      "level": "MUST",
+      "healthy": "PASS",
+      "broken": "FAIL",
+      "grade": "PROVEN",
+      "why": "observed PASS when healthy and FAIL when broken"
+    },
+    {
+      "id": "BEHAV-UNVERIFIED-RECEIVER",
+      "class": "behaviour",
+      "level": "MUST",
+      "healthy": "PASS",
+      "broken": "FAIL",
+      "grade": "PROVEN",
+      "why": "observed PASS when healthy and FAIL when broken"
+    },
+    {
+      "id": "BEHAV-PRECHECK-AGREES",
+      "class": "behaviour",
+      "level": "MUST",
+      "healthy": "PASS",
+      "broken": null,
+      "grade": "NOT_INDUCIBLE",
+      "why": "no way to induce a failure for this vector on a live fixture; its failure path is covered only by unit tests against a mock"
+    },
+    {
+      "id": "BEHAV-PAUSED-BLOCKS",
+      "class": "behaviour",
+      "level": "MUST",
+      "healthy": "PASS",
+      "broken": "FAIL",
+      "grade": "PROVEN",
+      "why": "observed PASS when healthy and FAIL when broken"
+    },
+    {
+      "id": "BEHAV-FROZEN-SENDER",
+      "class": "behaviour",
+      "level": "MUST",
+      "healthy": "PASS",
+      "broken": "FAIL",
+      "grade": "PROVEN",
+      "why": "observed PASS when healthy and FAIL when broken"
+    },
+    {
+      "id": "BEHAV-FROZEN-RECEIVER",
+      "class": "behaviour",
+      "level": "MUST",
+      "healthy": "PASS",
+      "broken": "FAIL",
+      "grade": "PROVEN",
+      "why": "observed PASS when healthy and FAIL when broken"
+    },
+    {
+      "id": "BEHAV-FREE-BALANCE",
+      "class": "behaviour",
+      "level": "MUST",
+      "healthy": "PASS",
+      "broken": "FAIL",
+      "grade": "PROVEN",
+      "why": "observed PASS when healthy and FAIL when broken"
+    },
+    {
+      "id": "CTRL-POSITIVE",
+      "class": "control",
+      "level": "MANDATORY",
+      "healthy": "PASS",
+      "broken": "FAIL",
+      "grade": "PROVEN",
+      "why": "observed PASS when healthy and FAIL when broken"
+    },
+    {
+      "id": "CTRL-NEGATIVE",
+      "class": "control",
+      "level": "MANDATORY",
+      "healthy": "PASS",
+      "broken": "FAIL",
+      "grade": "PROVEN",
+      "why": "observed PASS when healthy and FAIL when broken"
+    }
+  ],
+  "tally": {
+    "NOT_INDUCIBLE": 5,
+    "PROVEN": 22
+  },
+  "note": "PROVEN means the vector was observed emitting both PASS and FAIL against a real deployed contract. NOT_INDUCIBLE means we have no way to induce its failure on a fixture \u2014 those remain covered by unit tests only, and are reported as such rather than counted as proven.",
+  "verdict": "22 of 27 vectors proven able to both pass and fail on live chain state."
+}

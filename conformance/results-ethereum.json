@@ -1,0 +1,1462 @@
+{
+  "suite": "erc3643-transfer-control",
+  "suite_version": "1.0.0",
+  "spec": {
+    "standard": "ERC-3643",
+    "title": "T-REX - Token for Regulated EXchanges",
+    "status": "Final",
+    "url": "https://eips.ethereum.org/EIPS/eip-3643",
+    "retrieved": "2026-08-06"
+  },
+  "chain": "ethereum",
+  "chain_id": 11155111,
+  "rpc": "https://ethereum-sepolia-rpc.publicnode.com",
+  "tokens": 10,
+  "in_scope": 8,
+  "scope_rule": "ERC-3643 conformance is only asked of tokens that claim to be permissioned (category 'atoken'). A plain ERC-20 never claimed to implement the standard, so counting it as non-conformant would inflate the finding with tokens that were never in scope.",
+  "out_of_scope": [
+    {
+      "symbol": "usdc",
+      "token": "0xF3b9fa48aA249A4032D0B2A4899048CCB92d1A96",
+      "category": "token",
+      "verdict": "GATE_NOT_FILTERING"
+    },
+    {
+      "symbol": "usdt",
+      "token": "0xdae5FbCEc935ac14195cd377bBC0672C72Af93d6",
+      "category": "token",
+      "verdict": "NON_CONFORMANT"
+    }
+  ],
+  "verdicts": {
+    "NON_CONFORMANT": 8
+  },
+  "measurable": 8,
+  "conformant": 0,
+  "most_failed_vectors": {
+    "IFACE-IDENTITY-REGISTRY": 8,
+    "IFACE-COMPLIANCE": 8,
+    "IFACE-IS-FROZEN": 8,
+    "IFACE-FROZEN-TOKENS": 8,
+    "IFACE-ONCHAINID": 8,
+    "IFACE-VERSION": 8,
+    "IFACE-IS-AGENT": 8,
+    "IFACE-PAUSED": 7,
+    "IFACE-OWNER": 7,
+    "CTRL-POSITIVE": 1
+  },
+  "results": [
+    {
+      "symbol": "usdc",
+      "category": "token",
+      "token": "0xF3b9fa48aA249A4032D0B2A4899048CCB92d1A96",
+      "verdict": "GATE_NOT_FILTERING",
+      "tally": {
+        "PASS": 5,
+        "FAIL": 11,
+        "NOT_OBSERVABLE": 11,
+        "NOT_APPLICABLE": 0
+      },
+      "controls": {
+        "positive": "PASS",
+        "negative": "FAIL"
+      },
+      "interface_reachable": true,
+      "identity_registry": null,
+      "compliance": null,
+      "failed": [
+        "IFACE-IDENTITY-REGISTRY",
+        "IFACE-COMPLIANCE",
+        "IFACE-PAUSED",
+        "IFACE-IS-FROZEN",
+        "IFACE-FROZEN-TOKENS",
+        "IFACE-ONCHAINID",
+        "IFACE-VERSION",
+        "IFACE-OWNER",
+        "IFACE-IS-AGENT",
+        "BEHAV-UNVERIFIED-RECEIVER",
+        "CTRL-NEGATIVE"
+      ],
+      "vectors": [
+        {
+          "id": "IFACE-ERC20-NAME",
+          "status": "PASS"
+        },
+        {
+          "id": "IFACE-ERC20-SYMBOL",
+          "status": "PASS"
+        },
+        {
+          "id": "IFACE-ERC20-DECIMALS",
+          "status": "PASS"
+        },
+        {
+          "id": "IFACE-ERC20-TOTALSUPPLY",
+          "status": "PASS"
+        },
+        {
+          "id": "IFACE-IDENTITY-REGISTRY",
+          "status": "FAIL"
+        },
+        {
+          "id": "IFACE-COMPLIANCE",
+          "status": "FAIL"
+        },
+        {
+          "id": "IFACE-PAUSED",
+          "status": "FAIL"
+        },
+        {
+          "id": "IFACE-IS-FROZEN",
+          "status": "FAIL"
+        },
+        {
+          "id": "IFACE-FROZEN-TOKENS",
+          "status": "FAIL"
+        },
+        {
+          "id": "IFACE-ONCHAINID",
+          "status": "FAIL"
+        },
+        {
+          "id": "IFACE-VERSION",
+          "status": "FAIL"
+        },
+        {
+          "id": "IFACE-OWNER",
+          "status": "FAIL"
+        },
+        {
+          "id": "IFACE-IS-AGENT",
+          "status": "FAIL"
+        },
+        {
+          "id": "IFACE-PRECHECK-ISVERIFIED",
+          "status": "NOT_OBSERVABLE"
+        },
+        {
+          "id": "IFACE-PRECHECK-CANTRANSFER",
+          "status": "NOT_OBSERVABLE"
+        },
+        {
+          "id": "IFACE-REGISTRY-CONTAINS",
+          "status": "NOT_OBSERVABLE"
+        },
+        {
+          "id": "IFACE-REGISTRY-COUNTRY",
+          "status": "NOT_OBSERVABLE"
+        },
+        {
+          "id": "WIRE-COMPLIANCE-BOUND",
+          "status": "NOT_OBSERVABLE"
+        },
+        {
+          "id": "WIRE-COMPLIANCE-REFLEXIVE",
+          "status": "NOT_OBSERVABLE"
+        },
+        {
+          "id": "BEHAV-UNVERIFIED-RECEIVER",
+          "status": "FAIL"
+        },
+        {
+          "id": "BEHAV-PRECHECK-AGREES",
+          "status": "NOT_OBSERVABLE"
+        },
+        {
+          "id": "BEHAV-PAUSED-BLOCKS",
+          "status": "NOT_OBSERVABLE"
+        },
+        {
+          "id": "BEHAV-FROZEN-SENDER",
+          "status": "NOT_OBSERVABLE"
+        },
+        {
+          "id": "BEHAV-FROZEN-RECEIVER",
+          "status": "NOT_OBSERVABLE"
+        },
+        {
+          "id": "BEHAV-FREE-BALANCE",
+          "status": "NOT_OBSERVABLE"
+        },
+        {
+          "id": "CTRL-POSITIVE",
+          "status": "PASS"
+        },
+        {
+          "id": "CTRL-NEGATIVE",
+          "status": "FAIL"
+        }
+      ],
+      "holder": "0x888895E314BF33CEeBCF5320279061aed3a5E2bd"
+    },
+    {
+      "symbol": "usdt",
+      "category": "token",
+      "token": "0xdae5FbCEc935ac14195cd377bBC0672C72Af93d6",
+      "verdict": "NON_CONFORMANT",
+      "tally": {
+        "PASS": 4,
+        "FAIL": 9,
+        "NOT_OBSERVABLE": 14,
+        "NOT_APPLICABLE": 0
+      },
+      "controls": {
+        "positive": "NOT_OBSERVABLE",
+        "negative": "NOT_OBSERVABLE"
+      },
+      "interface_reachable": true,
+      "identity_registry": null,
+      "compliance": null,
+      "failed": [
+        "IFACE-IDENTITY-REGISTRY",
+        "IFACE-COMPLIANCE",
+        "IFACE-PAUSED",
+        "IFACE-IS-FROZEN",
+        "IFACE-FROZEN-TOKENS",
+        "IFACE-ONCHAINID",
+        "IFACE-VERSION",
+        "IFACE-OWNER",
+        "IFACE-IS-AGENT"
+      ],
+      "vectors": [
+        {
+          "id": "IFACE-ERC20-NAME",
+          "status": "PASS"
+        },
+        {
+          "id": "IFACE-ERC20-SYMBOL",
+          "status": "PASS"
+        },
+        {
+          "id": "IFACE-ERC20-DECIMALS",
+          "status": "PASS"
+        },
+        {
+          "id": "IFACE-ERC20-TOTALSUPPLY",
+          "status": "PASS"
+        },
+        {
+          "id": "IFACE-IDENTITY-REGISTRY",
+          "status": "FAIL"
+        },
+        {
+          "id": "IFACE-COMPLIANCE",
+          "status": "FAIL"
+        },
+        {
+          "id": "IFACE-PAUSED",
+          "status": "FAIL"
+        },
+        {
+          "id": "IFACE-IS-FROZEN",
+          "status": "FAIL"
+        },
+        {
+          "id": "IFACE-FROZEN-TOKENS",
+          "status": "FAIL"
+        },
+        {
+          "id": "IFACE-ONCHAINID",
+          "status": "FAIL"
+        },
+        {
+          "id": "IFACE-VERSION",
+          "status": "FAIL"
+        },
+        {
+          "id": "IFACE-OWNER",
+          "status": "FAIL"
+        },
+        {
+          "id": "IFACE-IS-AGENT",
+          "status": "FAIL"
+        },
+        {
+          "id": "IFACE-PRECHECK-ISVERIFIED",
+          "status": "NOT_OBSERVABLE"
+        },
+        {
+          "id": "IFACE-PRECHECK-CANTRANSFER",
+          "status": "NOT_OBSERVABLE"
+        },
+        {
+          "id": "IFACE-REGISTRY-CONTAINS",
+          "status": "NOT_OBSERVABLE"
+        },
+        {
+          "id": "IFACE-REGISTRY-COUNTRY",
+          "status": "NOT_OBSERVABLE"
+        },
+        {
+          "id": "WIRE-COMPLIANCE-BOUND",
+          "status": "NOT_OBSERVABLE"
+        },
+        {
+          "id": "WIRE-COMPLIANCE-REFLEXIVE",
+          "status": "NOT_OBSERVABLE"
+        },
+        {
+          "id": "BEHAV-UNVERIFIED-RECEIVER",
+          "status": "NOT_OBSERVABLE"
+        },
+        {
+          "id": "BEHAV-PRECHECK-AGREES",
+          "status": "NOT_OBSERVABLE"
+        },
+        {
+          "id": "BEHAV-PAUSED-BLOCKS",
+          "status": "NOT_OBSERVABLE"
+        },
+        {
+          "id": "BEHAV-FROZEN-SENDER",
+          "status": "NOT_OBSERVABLE"
+        },
+        {
+          "id": "BEHAV-FROZEN-RECEIVER",
+          "status": "NOT_OBSERVABLE"
+        },
+        {
+          "id": "BEHAV-FREE-BALANCE",
+          "status": "NOT_OBSERVABLE"
+        },
+        {
+          "id": "CTRL-POSITIVE",
+          "status": "NOT_OBSERVABLE"
+        },
+        {
+          "id": "CTRL-NEGATIVE",
+          "status": "NOT_OBSERVABLE"
+        }
+      ],
+      "holder": null
+    },
+    {
+      "symbol": "ausdc",
+      "category": "atoken",
+      "token": "0xaC0893567D43C3E7e6e35a72803df05416C1f20D",
+      "verdict": "NON_CONFORMANT",
+      "tally": {
+        "PASS": 6,
+        "FAIL": 10,
+        "NOT_OBSERVABLE": 11,
+        "NOT_APPLICABLE": 0
+      },
+      "controls": {
+        "positive": "FAIL",
+        "negative": "PASS"
+      },
+      "interface_reachable": true,
+      "identity_registry": null,
+      "compliance": null,
+      "failed": [
+        "IFACE-IDENTITY-REGISTRY",
+        "IFACE-COMPLIANCE",
+        "IFACE-PAUSED",
+        "IFACE-IS-FROZEN",
+        "IFACE-FROZEN-TOKENS",
+        "IFACE-ONCHAINID",
+        "IFACE-VERSION",
+        "IFACE-OWNER",
+        "IFACE-IS-AGENT",
+        "CTRL-POSITIVE"
+      ],
+      "vectors": [
+        {
+          "id": "IFACE-ERC20-NAME",
+          "status": "PASS"
+        },
+        {
+          "id": "IFACE-ERC20-SYMBOL",
+          "status": "PASS"
+        },
+        {
+          "id": "IFACE-ERC20-DECIMALS",
+          "status": "PASS"
+        },
+        {
+          "id": "IFACE-ERC20-TOTALSUPPLY",
+          "status": "PASS"
+        },
+        {
+          "id": "IFACE-IDENTITY-REGISTRY",
+          "status": "FAIL"
+        },
+        {
+          "id": "IFACE-COMPLIANCE",
+          "status": "FAIL"
+        },
+        {
+          "id": "IFACE-PAUSED",
+          "status": "FAIL"
+        },
+        {
+          "id": "IFACE-IS-FROZEN",
+          "status": "FAIL"
+        },
+        {
+          "id": "IFACE-FROZEN-TOKENS",
+          "status": "FAIL"
+        },
+        {
+          "id": "IFACE-ONCHAINID",
+          "status": "FAIL"
+        },
+        {
+          "id": "IFACE-VERSION",
+          "status": "FAIL"
+        },
+        {
+          "id": "IFACE-OWNER",
+          "status": "FAIL"
+        },
+        {
+          "id": "IFACE-IS-AGENT",
+          "status": "FAIL"
+        },
+        {
+          "id": "IFACE-PRECHECK-ISVERIFIED",
+          "status": "NOT_OBSERVABLE"
+        },
+        {
+          "id": "IFACE-PRECHECK-CANTRANSFER",
+          "status": "NOT_OBSERVABLE"
+        },
+        {
+          "id": "IFACE-REGISTRY-CONTAINS",
+          "status": "NOT_OBSERVABLE"
+        },
+        {
+          "id": "IFACE-REGISTRY-COUNTRY",
+          "status": "NOT_OBSERVABLE"
+        },
+        {
+          "id": "WIRE-COMPLIANCE-BOUND",
+          "status": "NOT_OBSERVABLE"
+        },
+        {
+          "id": "WIRE-COMPLIANCE-REFLEXIVE",
+          "status": "NOT_OBSERVABLE"
+        },
+        {
+          "id": "BEHAV-UNVERIFIED-RECEIVER",
+          "status": "PASS"
+        },
+        {
+          "id": "BEHAV-PRECHECK-AGREES",
+          "status": "NOT_OBSERVABLE"
+        },
+        {
+          "id": "BEHAV-PAUSED-BLOCKS",
+          "status": "NOT_OBSERVABLE"
+        },
+        {
+          "id": "BEHAV-FROZEN-SENDER",
+          "status": "NOT_OBSERVABLE"
+        },
+        {
+          "id": "BEHAV-FROZEN-RECEIVER",
+          "status": "NOT_OBSERVABLE"
+        },
+        {
+          "id": "BEHAV-FREE-BALANCE",
+          "status": "NOT_OBSERVABLE"
+        },
+        {
+          "id": "CTRL-POSITIVE",
+          "status": "FAIL"
+        },
+        {
+          "id": "CTRL-NEGATIVE",
+          "status": "PASS"
+        }
+      ],
+      "holder": "0x888895E314BF33CEeBCF5320279061aed3a5E2bd"
+    },
+    {
+      "symbol": "ausdt",
+      "category": "atoken",
+      "token": "0xB5f430eA34d743694A4BF12F8d5917d7668232B7",
+      "verdict": "NON_CONFORMANT",
+      "tally": {
+        "PASS": 4,
+        "FAIL": 9,
+        "NOT_OBSERVABLE": 14,
+        "NOT_APPLICABLE": 0
+      },
+      "controls": {
+        "positive": "NOT_OBSERVABLE",
+        "negative": "NOT_OBSERVABLE"
+      },
+      "interface_reachable": true,
+      "identity_registry": null,
+      "compliance": null,
+      "failed": [
+        "IFACE-IDENTITY-REGISTRY",
+        "IFACE-COMPLIANCE",
+        "IFACE-PAUSED",
+        "IFACE-IS-FROZEN",
+        "IFACE-FROZEN-TOKENS",
+        "IFACE-ONCHAINID",
+        "IFACE-VERSION",
+        "IFACE-OWNER",
+        "IFACE-IS-AGENT"
+      ],
+      "vectors": [
+        {
+          "id": "IFACE-ERC20-NAME",
+          "status": "PASS"
+        },
+        {
+          "id": "IFACE-ERC20-SYMBOL",
+          "status": "PASS"
+        },
+        {
+          "id": "IFACE-ERC20-DECIMALS",
+          "status": "PASS"
+        },
+        {
+          "id": "IFACE-ERC20-TOTALSUPPLY",
+          "status": "PASS"
+        },
+        {
+          "id": "IFACE-IDENTITY-REGISTRY",
+          "status": "FAIL"
+        },
+        {
+          "id": "IFACE-COMPLIANCE",
+          "status": "FAIL"
+        },
+        {
+          "id": "IFACE-PAUSED",
+          "status": "FAIL"
+        },
+        {
+          "id": "IFACE-IS-FROZEN",
+          "status": "FAIL"
+        },
+        {
+          "id": "IFACE-FROZEN-TOKENS",
+          "status": "FAIL"
+        },
+        {
+          "id": "IFACE-ONCHAINID",
+          "status": "FAIL"
+        },
+        {
+          "id": "IFACE-VERSION",
+          "status": "FAIL"
+        },
+        {
+          "id": "IFACE-OWNER",
+          "status": "FAIL"
+        },
+        {
+          "id": "IFACE-IS-AGENT",
+          "status": "FAIL"
+        },
+        {
+          "id": "IFACE-PRECHECK-ISVERIFIED",
+          "status": "NOT_OBSERVABLE"
+        },
+        {
+          "id": "IFACE-PRECHECK-CANTRANSFER",
+          "status": "NOT_OBSERVABLE"
+        },
+        {
+          "id": "IFACE-REGISTRY-CONTAINS",
+          "status": "NOT_OBSERVABLE"
+        },
+        {
+          "id": "IFACE-REGISTRY-COUNTRY",
+          "status": "NOT_OBSERVABLE"
+        },
+        {
+          "id": "WIRE-COMPLIANCE-BOUND",
+          "status": "NOT_OBSERVABLE"
+        },
+        {
+          "id": "WIRE-COMPLIANCE-REFLEXIVE",
+          "status": "NOT_OBSERVABLE"
+        },
+        {
+          "id": "BEHAV-UNVERIFIED-RECEIVER",
+          "status": "NOT_OBSERVABLE"
+        },
+        {
+          "id": "BEHAV-PRECHECK-AGREES",
+          "status": "NOT_OBSERVABLE"
+        },
+        {
+          "id": "BEHAV-PAUSED-BLOCKS",
+          "status": "NOT_OBSERVABLE"
+        },
+        {
+          "id": "BEHAV-FROZEN-SENDER",
+          "status": "NOT_OBSERVABLE"
+        },
+        {
+          "id": "BEHAV-FROZEN-RECEIVER",
+          "status": "NOT_OBSERVABLE"
+        },
+        {
+          "id": "BEHAV-FREE-BALANCE",
+          "status": "NOT_OBSERVABLE"
+        },
+        {
+          "id": "CTRL-POSITIVE",
+          "status": "NOT_OBSERVABLE"
+        },
+        {
+          "id": "CTRL-NEGATIVE",
+          "status": "NOT_OBSERVABLE"
+        }
+      ],
+      "holder": null
+    },
+    {
+      "symbol": "oUSD",
+      "category": "atoken",
+      "token": "0x443f74373f3c69f5f6fcd3057d6f9dc315c866f5",
+      "verdict": "NON_CONFORMANT",
+      "tally": {
+        "PASS": 6,
+        "FAIL": 7,
+        "NOT_OBSERVABLE": 14,
+        "NOT_APPLICABLE": 0
+      },
+      "controls": {
+        "positive": "NOT_OBSERVABLE",
+        "negative": "NOT_OBSERVABLE"
+      },
+      "interface_reachable": true,
+      "identity_registry": null,
+      "compliance": null,
+      "failed": [
+        "IFACE-IDENTITY-REGISTRY",
+        "IFACE-COMPLIANCE",
+        "IFACE-IS-FROZEN",
+        "IFACE-FROZEN-TOKENS",
+        "IFACE-ONCHAINID",
+        "IFACE-VERSION",
+        "IFACE-IS-AGENT"
+      ],
+      "vectors": [
+        {
+          "id": "IFACE-ERC20-NAME",
+          "status": "PASS"
+        },
+        {
+          "id": "IFACE-ERC20-SYMBOL",
+          "status": "PASS"
+        },
+        {
+          "id": "IFACE-ERC20-DECIMALS",
+          "status": "PASS"
+        },
+        {
+          "id": "IFACE-ERC20-TOTALSUPPLY",
+          "status": "PASS"
+        },
+        {
+          "id": "IFACE-IDENTITY-REGISTRY",
+          "status": "FAIL"
+        },
+        {
+          "id": "IFACE-COMPLIANCE",
+          "status": "FAIL"
+        },
+        {
+          "id": "IFACE-PAUSED",
+          "status": "PASS"
+        },
+        {
+          "id": "IFACE-IS-FROZEN",
+          "status": "FAIL"
+        },
+        {
+          "id": "IFACE-FROZEN-TOKENS",
+          "status": "FAIL"
+        },
+        {
+          "id": "IFACE-ONCHAINID",
+          "status": "FAIL"
+        },
+        {
+          "id": "IFACE-VERSION",
+          "status": "FAIL"
+        },
+        {
+          "id": "IFACE-OWNER",
+          "status": "PASS"
+        },
+        {
+          "id": "IFACE-IS-AGENT",
+          "status": "FAIL"
+        },
+        {
+          "id": "IFACE-PRECHECK-ISVERIFIED",
+          "status": "NOT_OBSERVABLE"
+        },
+        {
+          "id": "IFACE-PRECHECK-CANTRANSFER",
+          "status": "NOT_OBSERVABLE"
+        },
+        {
+          "id": "IFACE-REGISTRY-CONTAINS",
+          "status": "NOT_OBSERVABLE"
+        },
+        {
+          "id": "IFACE-REGISTRY-COUNTRY",
+          "status": "NOT_OBSERVABLE"
+        },
+        {
+          "id": "WIRE-COMPLIANCE-BOUND",
+          "status": "NOT_OBSERVABLE"
+        },
+        {
+          "id": "WIRE-COMPLIANCE-REFLEXIVE",
+          "status": "NOT_OBSERVABLE"
+        },
+        {
+          "id": "BEHAV-UNVERIFIED-RECEIVER",
+          "status": "NOT_OBSERVABLE"
+        },
+        {
+          "id": "BEHAV-PRECHECK-AGREES",
+          "status": "NOT_OBSERVABLE"
+        },
+        {
+          "id": "BEHAV-PAUSED-BLOCKS",
+          "status": "NOT_OBSERVABLE"
+        },
+        {
+          "id": "BEHAV-FROZEN-SENDER",
+          "status": "NOT_OBSERVABLE"
+        },
+        {
+          "id": "BEHAV-FROZEN-RECEIVER",
+          "status": "NOT_OBSERVABLE"
+        },
+        {
+          "id": "BEHAV-FREE-BALANCE",
+          "status": "NOT_OBSERVABLE"
+        },
+        {
+          "id": "CTRL-POSITIVE",
+          "status": "NOT_OBSERVABLE"
+        },
+        {
+          "id": "CTRL-NEGATIVE",
+          "status": "NOT_OBSERVABLE"
+        }
+      ],
+      "holder": null
+    },
+    {
+      "symbol": "NGB2026",
+      "category": "atoken",
+      "token": "0xA678E08A9e6155A11D1df3f82a22A66276B2A9ef",
+      "verdict": "NON_CONFORMANT",
+      "tally": {
+        "PASS": 4,
+        "FAIL": 9,
+        "NOT_OBSERVABLE": 14,
+        "NOT_APPLICABLE": 0
+      },
+      "controls": {
+        "positive": "NOT_OBSERVABLE",
+        "negative": "NOT_OBSERVABLE"
+      },
+      "interface_reachable": true,
+      "identity_registry": null,
+      "compliance": null,
+      "failed": [
+        "IFACE-IDENTITY-REGISTRY",
+        "IFACE-COMPLIANCE",
+        "IFACE-PAUSED",
+        "IFACE-IS-FROZEN",
+        "IFACE-FROZEN-TOKENS",
+        "IFACE-ONCHAINID",
+        "IFACE-VERSION",
+        "IFACE-OWNER",
+        "IFACE-IS-AGENT"
+      ],
+      "vectors": [
+        {
+          "id": "IFACE-ERC20-NAME",
+          "status": "PASS"
+        },
+        {
+          "id": "IFACE-ERC20-SYMBOL",
+          "status": "PASS"
+        },
+        {
+          "id": "IFACE-ERC20-DECIMALS",
+          "status": "PASS"
+        },
+        {
+          "id": "IFACE-ERC20-TOTALSUPPLY",
+          "status": "PASS"
+        },
+        {
+          "id": "IFACE-IDENTITY-REGISTRY",
+          "status": "FAIL"
+        },
+        {
+          "id": "IFACE-COMPLIANCE",
+          "status": "FAIL"
+        },
+        {
+          "id": "IFACE-PAUSED",
+          "status": "FAIL"
+        },
+        {
+          "id": "IFACE-IS-FROZEN",
+          "status": "FAIL"
+        },
+        {
+          "id": "IFACE-FROZEN-TOKENS",
+          "status": "FAIL"
+        },
+        {
+          "id": "IFACE-ONCHAINID",
+          "status": "FAIL"
+        },
+        {
+          "id": "IFACE-VERSION",
+          "status": "FAIL"
+        },
+        {
+          "id": "IFACE-OWNER",
+          "status": "FAIL"
+        },
+        {
+          "id": "IFACE-IS-AGENT",
+          "status": "FAIL"
+        },
+        {
+          "id": "IFACE-PRECHECK-ISVERIFIED",
+          "status": "NOT_OBSERVABLE"
+        },
+        {
+          "id": "IFACE-PRECHECK-CANTRANSFER",
+          "status": "NOT_OBSERVABLE"
+        },
+        {
+          "id": "IFACE-REGISTRY-CONTAINS",
+          "status": "NOT_OBSERVABLE"
+        },
+        {
+          "id": "IFACE-REGISTRY-COUNTRY",
+          "status": "NOT_OBSERVABLE"
+        },
+        {
+          "id": "WIRE-COMPLIANCE-BOUND",
+          "status": "NOT_OBSERVABLE"
+        },
+        {
+          "id": "WIRE-COMPLIANCE-REFLEXIVE",
+          "status": "NOT_OBSERVABLE"
+        },
+        {
+          "id": "BEHAV-UNVERIFIED-RECEIVER",
+          "status": "NOT_OBSERVABLE"
+        },
+        {
+          "id": "BEHAV-PRECHECK-AGREES",
+          "status": "NOT_OBSERVABLE"
+        },
+        {
+          "id": "BEHAV-PAUSED-BLOCKS",
+          "status": "NOT_OBSERVABLE"
+        },
+        {
+          "id": "BEHAV-FROZEN-SENDER",
+          "status": "NOT_OBSERVABLE"
+        },
+        {
+          "id": "BEHAV-FROZEN-RECEIVER",
+          "status": "NOT_OBSERVABLE"
+        },
+        {
+          "id": "BEHAV-FREE-BALANCE",
+          "status": "NOT_OBSERVABLE"
+        },
+        {
+          "id": "CTRL-POSITIVE",
+          "status": "NOT_OBSERVABLE"
+        },
+        {
+          "id": "CTRL-NEGATIVE",
+          "status": "NOT_OBSERVABLE"
+        }
+      ],
+      "holder": null
+    },
+    {
+      "symbol": "LIC4CD4D43EE",
+      "category": "atoken",
+      "token": "0x52D0F0dCdE5A0590faf9A5FC6183B6Ff9A55946e",
+      "verdict": "NON_CONFORMANT",
+      "tally": {
+        "PASS": 4,
+        "FAIL": 9,
+        "NOT_OBSERVABLE": 14,
+        "NOT_APPLICABLE": 0
+      },
+      "controls": {
+        "positive": "NOT_OBSERVABLE",
+        "negative": "NOT_OBSERVABLE"
+      },
+      "interface_reachable": true,
+      "identity_registry": null,
+      "compliance": null,
+      "failed": [
+        "IFACE-IDENTITY-REGISTRY",
+        "IFACE-COMPLIANCE",
+        "IFACE-PAUSED",
+        "IFACE-IS-FROZEN",
+        "IFACE-FROZEN-TOKENS",
+        "IFACE-ONCHAINID",
+        "IFACE-VERSION",
+        "IFACE-OWNER",
+        "IFACE-IS-AGENT"
+      ],
+      "vectors": [
+        {
+          "id": "IFACE-ERC20-NAME",
+          "status": "PASS"
+        },
+        {
+          "id": "IFACE-ERC20-SYMBOL",
+          "status": "PASS"
+        },
+        {
+          "id": "IFACE-ERC20-DECIMALS",
+          "status": "PASS"
+        },
+        {
+          "id": "IFACE-ERC20-TOTALSUPPLY",
+          "status": "PASS"
+        },
+        {
+          "id": "IFACE-IDENTITY-REGISTRY",
+          "status": "FAIL"
+        },
+        {
+          "id": "IFACE-COMPLIANCE",
+          "status": "FAIL"
+        },
+        {
+          "id": "IFACE-PAUSED",
+          "status": "FAIL"
+        },
+        {
+          "id": "IFACE-IS-FROZEN",
+          "status": "FAIL"
+        },
+        {
+          "id": "IFACE-FROZEN-TOKENS",
+          "status": "FAIL"
+        },
+        {
+          "id": "IFACE-ONCHAINID",
+          "status": "FAIL"
+        },
+        {
+          "id": "IFACE-VERSION",
+          "status": "FAIL"
+        },
+        {
+          "id": "IFACE-OWNER",
+          "status": "FAIL"
+        },
+        {
+          "id": "IFACE-IS-AGENT",
+          "status": "FAIL"
+        },
+        {
+          "id": "IFACE-PRECHECK-ISVERIFIED",
+          "status": "NOT_OBSERVABLE"
+        },
+        {
+          "id": "IFACE-PRECHECK-CANTRANSFER",
+          "status": "NOT_OBSERVABLE"
+        },
+        {
+          "id": "IFACE-REGISTRY-CONTAINS",
+          "status": "NOT_OBSERVABLE"
+        },
+        {
+          "id": "IFACE-REGISTRY-COUNTRY",
+          "status": "NOT_OBSERVABLE"
+        },
+        {
+          "id": "WIRE-COMPLIANCE-BOUND",
+          "status": "NOT_OBSERVABLE"
+        },
+        {
+          "id": "WIRE-COMPLIANCE-REFLEXIVE",
+          "status": "NOT_OBSERVABLE"
+        },
+        {
+          "id": "BEHAV-UNVERIFIED-RECEIVER",
+          "status": "NOT_OBSERVABLE"
+        },
+        {
+          "id": "BEHAV-PRECHECK-AGREES",
+          "status": "NOT_OBSERVABLE"
+        },
+        {
+          "id": "BEHAV-PAUSED-BLOCKS",
+          "status": "NOT_OBSERVABLE"
+        },
+        {
+          "id": "BEHAV-FROZEN-SENDER",
+          "status": "NOT_OBSERVABLE"
+        },
+        {
+          "id": "BEHAV-FROZEN-RECEIVER",
+          "status": "NOT_OBSERVABLE"
+        },
+        {
+          "id": "BEHAV-FREE-BALANCE",
+          "status": "NOT_OBSERVABLE"
+        },
+        {
+          "id": "CTRL-POSITIVE",
+          "status": "NOT_OBSERVABLE"
+        },
+        {
+          "id": "CTRL-NEGATIVE",
+          "status": "NOT_OBSERVABLE"
+        }
+      ],
+      "holder": null
+    },
+    {
+      "symbol": "LIC5AB0FF3AB",
+      "category": "atoken",
+      "token": "0xC71A80D0ea6621C80Ce27AfaEe291b12917F4237",
+      "verdict": "NON_CONFORMANT",
+      "tally": {
+        "PASS": 4,
+        "FAIL": 9,
+        "NOT_OBSERVABLE": 14,
+        "NOT_APPLICABLE": 0
+      },
+      "controls": {
+        "positive": "NOT_OBSERVABLE",
+        "negative": "NOT_OBSERVABLE"
+      },
+      "interface_reachable": true,
+      "identity_registry": null,
+      "compliance": null,
+      "failed": [
+        "IFACE-IDENTITY-REGISTRY",
+        "IFACE-COMPLIANCE",
+        "IFACE-PAUSED",
+        "IFACE-IS-FROZEN",
+        "IFACE-FROZEN-TOKENS",
+        "IFACE-ONCHAINID",
+        "IFACE-VERSION",
+        "IFACE-OWNER",
+        "IFACE-IS-AGENT"
+      ],
+      "vectors": [
+        {
+          "id": "IFACE-ERC20-NAME",
+          "status": "PASS"
+        },
+        {
+          "id": "IFACE-ERC20-SYMBOL",
+          "status": "PASS"
+        },
+        {
+          "id": "IFACE-ERC20-DECIMALS",
+          "status": "PASS"
+        },
+        {
+          "id": "IFACE-ERC20-TOTALSUPPLY",
+          "status": "PASS"
+        },
+        {
+          "id": "IFACE-IDENTITY-REGISTRY",
+          "status": "FAIL"
+        },
+        {
+          "id": "IFACE-COMPLIANCE",
+          "status": "FAIL"
+        },
+        {
+          "id": "IFACE-PAUSED",
+          "status": "FAIL"
+        },
+        {
+          "id": "IFACE-IS-FROZEN",
+          "status": "FAIL"
+        },
+        {
+          "id": "IFACE-FROZEN-TOKENS",
+          "status": "FAIL"
+        },
+        {
+          "id": "IFACE-ONCHAINID",
+          "status": "FAIL"
+        },
+        {
+          "id": "IFACE-VERSION",
+          "status": "FAIL"
+        },
+        {
+          "id": "IFACE-OWNER",
+          "status": "FAIL"
+        },
+        {
+          "id": "IFACE-IS-AGENT",
+          "status": "FAIL"
+        },
+        {
+          "id": "IFACE-PRECHECK-ISVERIFIED",
+          "status": "NOT_OBSERVABLE"
+        },
+        {
+          "id": "IFACE-PRECHECK-CANTRANSFER",
+          "status": "NOT_OBSERVABLE"
+        },
+        {
+          "id": "IFACE-REGISTRY-CONTAINS",
+          "status": "NOT_OBSERVABLE"
+        },
+        {
+          "id": "IFACE-REGISTRY-COUNTRY",
+          "status": "NOT_OBSERVABLE"
+        },
+        {
+          "id": "WIRE-COMPLIANCE-BOUND",
+          "status": "NOT_OBSERVABLE"
+        },
+        {
+          "id": "WIRE-COMPLIANCE-REFLEXIVE",
+          "status": "NOT_OBSERVABLE"
+        },
+        {
+          "id": "BEHAV-UNVERIFIED-RECEIVER",
+          "status": "NOT_OBSERVABLE"
+        },
+        {
+          "id": "BEHAV-PRECHECK-AGREES",
+          "status": "NOT_OBSERVABLE"
+        },
+        {
+          "id": "BEHAV-PAUSED-BLOCKS",
+          "status": "NOT_OBSERVABLE"
+        },
+        {
+          "id": "BEHAV-FROZEN-SENDER",
+          "status": "NOT_OBSERVABLE"
+        },
+        {
+          "id": "BEHAV-FROZEN-RECEIVER",
+          "status": "NOT_OBSERVABLE"
+        },
+        {
+          "id": "BEHAV-FREE-BALANCE",
+          "status": "NOT_OBSERVABLE"
+        },
+        {
+          "id": "CTRL-POSITIVE",
+          "status": "NOT_OBSERVABLE"
+        },
+        {
+          "id": "CTRL-NEGATIVE",
+          "status": "NOT_OBSERVABLE"
+        }
+      ],
+      "holder": null
+    },
+    {
+      "symbol": "LIC5AB0F265B",
+      "category": "atoken",
+      "token": "0x972C94E22b07F475B86B0574785cCe40795E7AD3",
+      "verdict": "NON_CONFORMANT",
+      "tally": {
+        "PASS": 4,
+        "FAIL": 9,
+        "NOT_OBSERVABLE": 14,
+        "NOT_APPLICABLE": 0
+      },
+      "controls": {
+        "positive": "NOT_OBSERVABLE",
+        "negative": "NOT_OBSERVABLE"
+      },
+      "interface_reachable": true,
+      "identity_registry": null,
+      "compliance": null,
+      "failed": [
+        "IFACE-IDENTITY-REGISTRY",
+        "IFACE-COMPLIANCE",
+        "IFACE-PAUSED",
+        "IFACE-IS-FROZEN",
+        "IFACE-FROZEN-TOKENS",
+        "IFACE-ONCHAINID",
+        "IFACE-VERSION",
+        "IFACE-OWNER",
+        "IFACE-IS-AGENT"
+      ],
+      "vectors": [
+        {
+          "id": "IFACE-ERC20-NAME",
+          "status": "PASS"
+        },
+        {
+          "id": "IFACE-ERC20-SYMBOL",
+          "status": "PASS"
+        },
+        {
+          "id": "IFACE-ERC20-DECIMALS",
+          "status": "PASS"
+        },
+        {
+          "id": "IFACE-ERC20-TOTALSUPPLY",
+          "status": "PASS"
+        },
+        {
+          "id": "IFACE-IDENTITY-REGISTRY",
+          "status": "FAIL"
+        },
+        {
+          "id": "IFACE-COMPLIANCE",
+          "status": "FAIL"
+        },
+        {
+          "id": "IFACE-PAUSED",
+          "status": "FAIL"
+        },
+        {
+          "id": "IFACE-IS-FROZEN",
+          "status": "FAIL"
+        },
+        {
+          "id": "IFACE-FROZEN-TOKENS",
+          "status": "FAIL"
+        },
+        {
+          "id": "IFACE-ONCHAINID",
+          "status": "FAIL"
+        },
+        {
+          "id": "IFACE-VERSION",
+          "status": "FAIL"
+        },
+        {
+          "id": "IFACE-OWNER",
+          "status": "FAIL"
+        },
+        {
+          "id": "IFACE-IS-AGENT",
+          "status": "FAIL"
+        },
+        {
+          "id": "IFACE-PRECHECK-ISVERIFIED",
+          "status": "NOT_OBSERVABLE"
+        },
+        {
+          "id": "IFACE-PRECHECK-CANTRANSFER",
+          "status": "NOT_OBSERVABLE"
+        },
+        {
+          "id": "IFACE-REGISTRY-CONTAINS",
+          "status": "NOT_OBSERVABLE"
+        },
+        {
+          "id": "IFACE-REGISTRY-COUNTRY",
+          "status": "NOT_OBSERVABLE"
+        },
+        {
+          "id": "WIRE-COMPLIANCE-BOUND",
+          "status": "NOT_OBSERVABLE"
+        },
+        {
+          "id": "WIRE-COMPLIANCE-REFLEXIVE",
+          "status": "NOT_OBSERVABLE"
+        },
+        {
+          "id": "BEHAV-UNVERIFIED-RECEIVER",
+          "status": "NOT_OBSERVABLE"
+        },
+        {
+          "id": "BEHAV-PRECHECK-AGREES",
+          "status": "NOT_OBSERVABLE"
+        },
+        {
+          "id": "BEHAV-PAUSED-BLOCKS",
+          "status": "NOT_OBSERVABLE"
+        },
+        {
+          "id": "BEHAV-FROZEN-SENDER",
+          "status": "NOT_OBSERVABLE"
+        },
+        {
+          "id": "BEHAV-FROZEN-RECEIVER",
+          "status": "NOT_OBSERVABLE"
+        },
+        {
+          "id": "BEHAV-FREE-BALANCE",
+          "status": "NOT_OBSERVABLE"
+        },
+        {
+          "id": "CTRL-POSITIVE",
+          "status": "NOT_OBSERVABLE"
+        },
+        {
+          "id": "CTRL-NEGATIVE",
+          "status": "NOT_OBSERVABLE"
+        }
+      ],
+      "holder": null
+    },
+    {
+      "symbol": "BND525123",
+      "category": "atoken",
+      "token": "0xc7ce7F96B92EC7fDf13D16E5448c092A8F0743ad",
+      "verdict": "NON_CONFORMANT",
+      "tally": {
+        "PASS": 4,
+        "FAIL": 9,
+        "NOT_OBSERVABLE": 14,
+        "NOT_APPLICABLE": 0
+      },
+      "controls": {
+        "positive": "NOT_OBSERVABLE",
+        "negative": "NOT_OBSERVABLE"
+      },
+      "interface_reachable": true,
+      "identity_registry": null,
+      "compliance": null,
+      "failed": [
+        "IFACE-IDENTITY-REGISTRY",
+        "IFACE-COMPLIANCE",
+        "IFACE-PAUSED",
+        "IFACE-IS-FROZEN",
+        "IFACE-FROZEN-TOKENS",
+        "IFACE-ONCHAINID",
+        "IFACE-VERSION",
+        "IFACE-OWNER",
+        "IFACE-IS-AGENT"
+      ],
+      "vectors": [
+        {
+          "id": "IFACE-ERC20-NAME",
+          "status": "PASS"
+        },
+        {
+          "id": "IFACE-ERC20-SYMBOL",
+          "status": "PASS"
+        },
+        {
+          "id": "IFACE-ERC20-DECIMALS",
+          "status": "PASS"
+        },
+        {
+          "id": "IFACE-ERC20-TOTALSUPPLY",
+          "status": "PASS"
+        },
+        {
+          "id": "IFACE-IDENTITY-REGISTRY",
+          "status": "FAIL"
+        },
+        {
+          "id": "IFACE-COMPLIANCE",
+          "status": "FAIL"
+        },
+        {
+          "id": "IFACE-PAUSED",
+          "status": "FAIL"
+        },
+        {
+          "id": "IFACE-IS-FROZEN",
+          "status": "FAIL"
+        },
+        {
+          "id": "IFACE-FROZEN-TOKENS",
+          "status": "FAIL"
+        },
+        {
+          "id": "IFACE-ONCHAINID",
+          "status": "FAIL"
+        },
+        {
+          "id": "IFACE-VERSION",
+          "status": "FAIL"
+        },
+        {
+          "id": "IFACE-OWNER",
+          "status": "FAIL"
+        },
+        {
+          "id": "IFACE-IS-AGENT",
+          "status": "FAIL"
+        },
+        {
+          "id": "IFACE-PRECHECK-ISVERIFIED",
+          "status": "NOT_OBSERVABLE"
+        },
+        {
+          "id": "IFACE-PRECHECK-CANTRANSFER",
+          "status": "NOT_OBSERVABLE"
+        },
+        {
+          "id": "IFACE-REGISTRY-CONTAINS",
+          "status": "NOT_OBSERVABLE"
+        },
+        {
+          "id": "IFACE-REGISTRY-COUNTRY",
+          "status": "NOT_OBSERVABLE"
+        },
+        {
+          "id": "WIRE-COMPLIANCE-BOUND",
+          "status": "NOT_OBSERVABLE"
+        },
+        {
+          "id": "WIRE-COMPLIANCE-REFLEXIVE",
+          "status": "NOT_OBSERVABLE"
+        },
+        {
+          "id": "BEHAV-UNVERIFIED-RECEIVER",
+          "status": "NOT_OBSERVABLE"
+        },
+        {
+          "id": "BEHAV-PRECHECK-AGREES",
+          "status": "NOT_OBSERVABLE"
+        },
+        {
+          "id": "BEHAV-PAUSED-BLOCKS",
+          "status": "NOT_OBSERVABLE"
+        },
+        {
+          "id": "BEHAV-FROZEN-SENDER",
+          "status": "NOT_OBSERVABLE"
+        },
+        {
+          "id": "BEHAV-FROZEN-RECEIVER",
+          "status": "NOT_OBSERVABLE"
+        },
+        {
+          "id": "BEHAV-FREE-BALANCE",
+          "status": "NOT_OBSERVABLE"
+        },
+        {
+          "id": "CTRL-POSITIVE",
+          "status": "NOT_OBSERVABLE"
+        },
+        {
+          "id": "CTRL-NEGATIVE",
+          "status": "NOT_OBSERVABLE"
+        }
+      ],
+      "holder": null
+    }
+  ],
+  "caveat": "NOTHING_OBSERVED and INCONCLUSIVE tokens are excluded from the conformance rate rather than counted as failures \u2014 they describe our access, not the token."
+}
