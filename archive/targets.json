@@ -1,0 +1,185 @@
+{
+  "_about": "Capture targets for the claim archive. Every entry states WHY it is watched, because a target without a reason becomes noise nobody prunes. 'why' is the falsifiable thing we expect to change or disappear.",
+  "_rules": [
+    "Public pages and public APIs only. No credentials, no authenticated endpoints, no scraping behind a login.",
+    "mode 'rendered' routes through Jina Reader for pages whose content only exists after JS runs.",
+    "json: true canonicalises the body so key-ordering noise does not read as a real change.",
+    "Add targets freely; never delete one. Set enabled:false so the history stays interpretable."
+  ],
+
+  "targets": [
+    {
+      "id": "cleanverse-chain-config",
+      "url": "https://uatapi.cleanverse.com/api/skills/query_chain_config",
+      "tags": ["cleanverse", "api", "daily"],
+      "json": true,
+      "why": "The only authoritative list of Cleanverse chains, tokens and contract addresses. It has no version history anywhere. Token additions, removals and address changes are otherwise invisible."
+    },
+    {
+      "id": "cleanverse-prod-api",
+      "url": "https://api.cleanverse.com/api/skills/query_chain_config",
+      "tags": ["cleanverse", "api", "daily"],
+      "why": "Production returns HTTP 500 'No static resource'. The moment it starts answering is the moment Cleanverse has a production system — a material event with no announcement channel."
+    },
+    {
+      "id": "cleanverse-magiclink",
+      "url": "https://uatapi.cleanverse.com/api/skills/get_magiclink",
+      "tags": ["cleanverse", "api"],
+      "why": "Returns test-magiclink.cleanverse.com. A change to a non-test host signals production onboarding."
+    },
+    {
+      "id": "cleanverse-hackathon",
+      "url": "https://cleanverse.com/hackathon",
+      "tags": ["cleanverse", "site"],
+      "mode": "rendered",
+      "why": "Lists Arbitrum as a supported chain, which the live API contradicts. Also the only public statement of the judging rubric and the aUSDC-denominated prize."
+    },
+    {
+      "id": "cleanverse-docs",
+      "url": "https://docs.cleanverse.com/",
+      "tags": ["cleanverse", "docs"],
+      "mode": "rendered",
+      "why": "Gated behind an invitation code. If it ever opens, the gate state itself is the record."
+    },
+    {
+      "id": "clevrpay-skill",
+      "url": "https://raw.githubusercontent.com/cleanverseorg/clevrpay/main/skills/clevrpay/SKILL.md",
+      "tags": ["cleanverse", "docs"],
+      "why": "The only official Cleanverse documentation that is public. Claims Arbitrum support and a chain/token table the live API disagrees with."
+    },
+
+    {
+      "id": "anchored-home",
+      "url": "https://anchored.finance/",
+      "tags": ["issuer", "monad", "site"],
+      "mode": "rendered",
+      "why": "Advertises $41,193,678 total issuance while its own proof-of-reserves page shows $1,040,326 live circulating — a 40x gap. Also carries the 90%-to-100% reserve-ratio change with no explanation of what 90% meant for holders."
+    },
+    {
+      "id": "anchored-docs",
+      "url": "https://docs.anchored.finance/",
+      "tags": ["issuer", "monad", "docs"],
+      "mode": "rendered",
+      "why": "Is a find-and-replace of Ondo's documentation — slugs still read #what-is-ondo-global-markets, and the FAQ is unedited GitBook boilerplate including the typo 'for exampe'. This disappears the day they notice."
+    },
+    {
+      "id": "monday-trade-app",
+      "url": "https://app.monday.trade/",
+      "tags": ["venue", "monad", "site"],
+      "mode": "rendered",
+      "why": "Trades Anchored's gated tokens while asking for no country, no attestation and no eligibility check. Its entire compliance surface is one line of 10px grey text containing the typo 'Private Policy'."
+    },
+    {
+      "id": "monday-trade-docs",
+      "url": "https://docs.monday.trade/",
+      "tags": ["venue", "monad", "docs"],
+      "mode": "rendered",
+      "why": "The only public description of the Corporate Action model — the RWA lifecycle surface almost nobody else implements."
+    },
+
+    {
+      "id": "rwaxyz-networks",
+      "url": "https://app.rwa.xyz/networks",
+      "tags": ["aggregator", "market", "daily"],
+      "mode": "rendered",
+      "why": "Reports $419.71B Represented Asset Value that is 90.4% a single repo-turnover figure in an asset-value field. This will be corrected, and the correction will be unprovable without a snapshot."
+    },
+    {
+      "id": "rwaxyz-treasuries",
+      "url": "https://app.rwa.xyz/treasuries",
+      "tags": ["aggregator", "market", "daily"],
+      "mode": "rendered",
+      "why": "Tokenized treasuries are ~44% of the entire RWA market. Concentration among the top four issuers is the systemic number nobody tracks over time."
+    },
+    {
+      "id": "rwaxyz-realestate",
+      "url": "https://app.rwa.xyz/real-estate",
+      "tags": ["aggregator", "market"],
+      "mode": "rendered",
+      "why": "The largest tokenized property on earth is $27.34M and the whole category is ~$143M. Watching this decline is the strongest available refutation of the fractionalisation thesis."
+    },
+
+    {
+      "id": "erc3643-association",
+      "url": "https://www.erc3643.org/",
+      "tags": ["standard", "competitor"],
+      "mode": "rendered",
+      "why": "Claims $32B tokenized on a free open standard — the number that makes proprietary permissioned-token products compete against free. It is self-reported and unaudited."
+    },
+    {
+      "id": "erc3643-members",
+      "url": "https://www.erc3643.org/members",
+      "tags": ["standard", "competitor"],
+      "mode": "rendered",
+      "why": "Cleanverse is listed as a member while its A-Token returns false for supportsInterface(IERC3643). Membership changes are a roadmap signal with no other announcement channel."
+    },
+    {
+      "id": "gl1-home",
+      "url": "https://global-layer-one.org/",
+      "tags": ["standard", "regulator"],
+      "mode": "rendered",
+      "why": "MAS-convened. Published the reference architecture for programmable compliance (STAR, Policy Wrapper, Compliance Attestation) in June 2026. Revisions here define what the standard becomes."
+    },
+    {
+      "id": "chainlink-ace-beta-scope",
+      "url": "https://docs.chain.link/ace/beta-scope",
+      "tags": ["competitor", "docs"],
+      "why": "States in Chainlink's own words that ACE indexes only successful transactions — so blocked transfers leave no auditable record. If that sentence ever changes, the strongest gap in the incumbent has closed."
+    },
+    {
+      "id": "chainlink-ace-networks",
+      "url": "https://docs.chain.link/ace/supported-networks",
+      "tags": ["competitor", "docs"],
+      "why": "ACE is EVM-only on five mainnets and not on Monad. The day Monad appears here, the compliance gap we measure is being filled by the incumbent."
+    },
+    {
+      "id": "pharos-home",
+      "url": "https://www.pharos.xyz/",
+      "tags": ["competitor", "site"],
+      "mode": "rendered",
+      "why": "Closest funded competitor ($44M at $1B, ex-Ant Group, Circle USDC/CCTP). Its proof band leads with '3B Testnet Users' and lists an auditor under 'Custody & Security'. Both will be quietly fixed."
+    },
+    {
+      "id": "notabene-home",
+      "url": "https://notabene.id/",
+      "tags": ["competitor", "site"],
+      "mode": "rendered",
+      "why": "Markets itself as 'the open trust layer for global payments' — the exact positioning Cleanverse claims. The incumbent for the Travel Rule half of the stack."
+    },
+
+    {
+      "id": "defillama-goldfinch",
+      "url": "https://api.llama.fi/protocol/goldfinch",
+      "tags": ["aggregator", "postmortem"],
+      "json": true,
+      "why": "DefiLlama showed Goldfinch's $56.1M borrowed drop to $0 on 25 Jun 2026, one day after the wind-down vote — an accounting reclassification the market read as repayment. Capturing the series preserves what the public data said versus what happened."
+    },
+    {
+      "id": "defillama-maple",
+      "url": "https://api.llama.fi/protocol/maple",
+      "tags": ["aggregator", "postmortem"],
+      "json": true,
+      "why": "Maple's own site claims $4.31B AUM by adding $1.90B of borrower collateral to $1.54B of loans. Tracking the reported series against that construction is the only way to prove the inflation later."
+    },
+    {
+      "id": "defillama-centrifuge",
+      "url": "https://api.llama.fi/protocol/centrifuge",
+      "tags": ["aggregator", "postmortem"],
+      "json": true,
+      "why": "Centrifuge simultaneously reads $1.63B (DefiLlama), $1.8B (own site) and $746M (rwa.xyz). Capturing all three over time turns a snapshot discrepancy into a documented pattern."
+    },
+
+    {
+      "id": "monad-docs-llms",
+      "url": "https://docs.monad.xyz/llms.txt",
+      "tags": ["chain", "monad", "docs"],
+      "why": "Monad's own authoritative index. Its gas-pricing page stated a 200M block gas limit when the live chain enforces 150,000,000 — documentation drift worth dating."
+    },
+    {
+      "id": "chainlink-ccip-monad",
+      "url": "https://docs.chain.link/ccip/directory/mainnet/chain/monad-mainnet",
+      "tags": ["chain", "monad", "infra"],
+      "why": "Monad is one of only 13 chains worldwide with on-chain Proof of Reserve. Lane and token counts here are the cleanest measure of whether real RWA infrastructure is arriving."
+    }
+  ]
+}
