@@ -1,0 +1,146 @@
+{
+  "_about": "Refusal lexicon — maps revert selectors from permissioned RWA tokens to plain English. Every rejection on-chain today is an unreadable hex string; this is the translation nobody publishes. Entries are only added once the signature is confirmed by selector match (cast sig) or by the 4byte registry, never guessed.",
+  "_method": "cast sig '<signature>' must equal the selector, or cast 4byte <selector> must return it.",
+  "_verified": "2026-08-05 against Cleanverse contracts on Monad testnet (chain 10143)",
+  "0xa6725971": {
+    "signature": "NoAPass(address)",
+    "meaning": "the named address holds no A-Pass credential",
+    "source": "Cleanverse aUSDC / Policy",
+    "confirmed_by": "selector brute-force match via cast sig",
+    "note": "Not present in the 4byte registry. The failing address is ABI-encoded in the payload, so the error names WHO failed, not just that something failed.",
+    "kind": "compliance"
+  },
+  "0xc8fb0862": {
+    "signature": "TokenNotTransferable()",
+    "meaning": "soulbound — transfer and approve are permanently disabled",
+    "source": "Cleanverse A-Pass (ERC-721)",
+    "confirmed_by": "4byte registry",
+    "note": "Observed on A-Pass at 0xbA82D189540CaC9DC6FF46B6837CaC1BFdEC58B9. Returned for both transferFrom and approve when called by the true owner with the correct tokenId, which is what establishes soulboundness.",
+    "kind": "compliance"
+  },
+  "0x308b32a5": {
+    "signature": "CountryBlacklisted(address)",
+    "meaning": "the named address is blocked by a jurisdiction/country rule",
+    "source": "Cleanverse A-Token (observed on mEURW, Monad)",
+    "confirmed_by": "4byte registry",
+    "note": "MATERIAL: country gating IS enforced on-chain. This corrects the earlier research finding that the A-Token rule struct (group, subGroup, minTier, minSubTier) has no country dimension. The dimension exists, just not in that struct - it is almost certainly driven by the undocumented countries[] field on the A-Pass record.",
+    "kind": "compliance"
+  },
+  "0x8a4e1859": {
+    "signature": "ComplianceFailed(address)",
+    "meaning": "the named address failed the token's compliance rule set (tier / group / sub-group)",
+    "source": "Cleanverse A-Token (observed across Base and Monad)",
+    "confirmed_by": "4byte registry",
+    "note": "The rule-engine refusal. Corroborates the research finding that 29 of 30 rule-bearing Base A-Tokens reject even a valid high-tier holder.",
+    "kind": "compliance"
+  },
+  "0x649815a5": {
+    "signature": "TokenIsPaused()",
+    "meaning": "the token is globally paused; no transfer can proceed",
+    "source": "Cleanverse A-Token",
+    "confirmed_by": "4byte registry",
+    "note": "Carries no argument - a global switch, not a per-address decision.",
+    "kind": "compliance"
+  },
+  "0xe450d38c": {
+    "signature": "ERC20InsufficientBalance(address,uint256,uint256)",
+    "meaning": "the sender does not hold enough tokens — a mechanical failure, NOT a compliance decision",
+    "kind": "mechanical",
+    "source": "OpenZeppelin ERC20 (standard)",
+    "confirmed_by": "4byte registry and selector brute-force match",
+    "note": "CRITICAL for verdicts: a positive control that fails with this has told you nothing about the gate. Fabricate a balance and retry rather than reporting GATE_NOT_OBSERVABLE."
+  },
+  "_pending": {
+    "0x9742a8f1": {
+      "occurrences": 4,
+      "tokens": [
+        "CLDT01",
+        "CRAIL4791",
+        "RWRN01",
+        "mSYRUP"
+      ],
+      "observed_on": "V1 positive control - blocks a CREDENTIALED tier-20 holder",
+      "status": "UNKNOWN - not in 4byte; resisted ~2000 candidate signatures. Reported as unknown, never guessed."
+    },
+    "0x51d86cca": {
+      "occurrences": 1,
+      "tokens": [
+        "mCETES"
+      ],
+      "observed_on": "V1 positive control",
+      "status": "UNKNOWN - same."
+    }
+  },
+  "0x52464e01": {
+    "signature": "RFN:NoCredential",
+    "meaning": "no A-Pass credential at all",
+    "source": "Plumb TransferDesk",
+    "confirmed_by": "constructed, not discovered: bytes4(uint32(uint8(Eligibility.Reason.NoCredential)) | 0x52464e00) in TransferDesk._classify",
+    "note": "NOT a function signature and NOT in the 4byte registry. It is a marker this project writes into its own RefusalLedger so a record states WHICH rule refused, checkable against the reason rather than against our prose. Kept distinct from discovered selectors on purpose.",
+    "kind": "compliance"
+  },
+  "0x52464e02": {
+    "signature": "RFN:Frozen",
+    "meaning": "the credential exists but its status is not active",
+    "source": "Plumb TransferDesk",
+    "confirmed_by": "constructed, not discovered: bytes4(uint32(uint8(Eligibility.Reason.Frozen)) | 0x52464e00) in TransferDesk._classify",
+    "note": "NOT a function signature and NOT in the 4byte registry. It is a marker this project writes into its own RefusalLedger so a record states WHICH rule refused, checkable against the reason rather than against our prose. Kept distinct from discovered selectors on purpose.",
+    "kind": "compliance"
+  },
+  "0x52464e03": {
+    "signature": "RFN:Expired",
+    "meaning": "the credential has expired",
+    "source": "Plumb TransferDesk",
+    "confirmed_by": "constructed, not discovered: bytes4(uint32(uint8(Eligibility.Reason.Expired)) | 0x52464e00) in TransferDesk._classify",
+    "note": "NOT a function signature and NOT in the 4byte registry. It is a marker this project writes into its own RefusalLedger so a record states WHICH rule refused, checkable against the reason rather than against our prose. Kept distinct from discovered selectors on purpose.",
+    "kind": "compliance"
+  },
+  "0x52464e04": {
+    "signature": "RFN:NoExpirySet",
+    "meaning": "the credential has no expiry set and the issuer requires one",
+    "source": "Plumb TransferDesk",
+    "confirmed_by": "constructed, not discovered: bytes4(uint32(uint8(Eligibility.Reason.NoExpirySet)) | 0x52464e00) in TransferDesk._classify",
+    "note": "NOT a function signature and NOT in the 4byte registry. It is a marker this project writes into its own RefusalLedger so a record states WHICH rule refused, checkable against the reason rather than against our prose. Kept distinct from discovered selectors on purpose.",
+    "kind": "compliance"
+  },
+  "0x52464e05": {
+    "signature": "RFN:NoKycBehindIt",
+    "meaning": "the credential has no KYC behind it — a pass with nothing under it",
+    "source": "Plumb TransferDesk",
+    "confirmed_by": "constructed, not discovered: bytes4(uint32(uint8(Eligibility.Reason.NoKycBehindIt)) | 0x52464e00) in TransferDesk._classify",
+    "note": "NOT a function signature and NOT in the 4byte registry. It is a marker this project writes into its own RefusalLedger so a record states WHICH rule refused, checkable against the reason rather than against our prose. Kept distinct from discovered selectors on purpose.",
+    "kind": "compliance"
+  },
+  "0x52464e06": {
+    "signature": "RFN:TierTooLow",
+    "meaning": "tier below the issuer's stated minimum",
+    "source": "Plumb TransferDesk",
+    "confirmed_by": "constructed, not discovered: bytes4(uint32(uint8(Eligibility.Reason.TierTooLow)) | 0x52464e00) in TransferDesk._classify",
+    "note": "NOT a function signature and NOT in the 4byte registry. It is a marker this project writes into its own RefusalLedger so a record states WHICH rule refused, checkable against the reason rather than against our prose. Kept distinct from discovered selectors on purpose.",
+    "kind": "compliance"
+  },
+  "0x52464e07": {
+    "signature": "RFN:SubTierTooLow",
+    "meaning": "sub-tier below the issuer's stated minimum",
+    "source": "Plumb TransferDesk",
+    "confirmed_by": "constructed, not discovered: bytes4(uint32(uint8(Eligibility.Reason.SubTierTooLow)) | 0x52464e00) in TransferDesk._classify",
+    "note": "NOT a function signature and NOT in the 4byte registry. It is a marker this project writes into its own RefusalLedger so a record states WHICH rule refused, checkable against the reason rather than against our prose. Kept distinct from discovered selectors on purpose.",
+    "kind": "compliance"
+  },
+  "0x52464e08": {
+    "signature": "RFN:WrongGroup",
+    "meaning": "the group is not one the issuer accepts",
+    "source": "Plumb TransferDesk",
+    "confirmed_by": "constructed, not discovered: bytes4(uint32(uint8(Eligibility.Reason.WrongGroup)) | 0x52464e00) in TransferDesk._classify",
+    "note": "NOT a function signature and NOT in the 4byte registry. It is a marker this project writes into its own RefusalLedger so a record states WHICH rule refused, checkable against the reason rather than against our prose. Kept distinct from discovered selectors on purpose.",
+    "kind": "compliance"
+  },
+  "0x259ba1ad": {
+    "signature": "TokenNotRegistered()",
+    "meaning": "the Policy engine has no record of this token, so it will not rule on it at all",
+    "source": "Cleanverse Policy 0x36489bE45fa84f70a0c2BDB11D824Be608CB12Dd",
+    "confirmed_by": "4byte registry AND cast sig match, 2026-08-06",
+    "note": "Returned for ANY unregistered token regardless of the parties, so it is a statement about the token's registration and NOT about eligibility. This is the gate on CVA: a third party cannot make the Policy engine rule on a token it deployed itself. Distinguishing it from a real refusal is essential — treating it as 'refused' would report an unregistered token as non-compliant.",
+    "kind": "registration"
+  }
+}

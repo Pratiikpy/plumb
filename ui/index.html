@@ -1,0 +1,412 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Plumb — what was refused</title>
+<style>
+  :root{
+    --bg:#fbfbfa; --panel:#fff; --ink:#16150f; --muted:#6b6862; --line:#e3e0d8;
+    --allow:#1a7f52; --refuse:#b3261e; --mech:#8a6d1f; --unk:#5b5852;
+    --accent:#1f4fd8; --focus:#1f4fd8;
+    --mono:ui-monospace,"SF Mono",Menlo,Consolas,monospace;
+  }
+  @media (prefers-color-scheme:dark){
+    :root{ --bg:#131311; --panel:#1b1b18; --ink:#f0eee7; --muted:#9d9a92; --line:#2f2e2a;
+      --allow:#4ec98d; --refuse:#ff8a80; --mech:#e0bc5a; --unk:#a5a29a; --accent:#8ab0ff; --focus:#8ab0ff; }
+  }
+  :root[data-theme=dark]{ --bg:#131311; --panel:#1b1b18; --ink:#f0eee7; --muted:#9d9a92; --line:#2f2e2a;
+    --allow:#4ec98d; --refuse:#ff8a80; --mech:#e0bc5a; --unk:#a5a29a; --accent:#8ab0ff; --focus:#8ab0ff; }
+  :root[data-theme=light]{ --bg:#fbfbfa; --panel:#fff; --ink:#16150f; --muted:#6b6862; --line:#e3e0d8;
+    --allow:#1a7f52; --refuse:#b3261e; --mech:#8a6d1f; --unk:#5b5852; --accent:#1f4fd8; --focus:#1f4fd8; }
+
+  *{box-sizing:border-box}
+  body{margin:0;background:var(--bg);color:var(--ink);
+    font:15px/1.55 ui-sans-serif,system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;}
+  .wrap{max-width:1080px;margin:0 auto;padding:32px 20px 80px}
+  a{color:var(--accent)}
+  :focus-visible{outline:2px solid var(--focus);outline-offset:2px;border-radius:3px}
+
+  header{display:flex;gap:16px;align-items:baseline;flex-wrap:wrap;margin-bottom:6px}
+  h1{font-size:26px;margin:0;letter-spacing:-.02em}
+  .sub{color:var(--muted);max-width:62ch;margin:6px 0 26px}
+  .sub strong{color:var(--ink);font-weight:600}
+
+  .panel{background:var(--panel);border:1px solid var(--line);border-radius:10px;
+    padding:18px 20px;margin-bottom:18px}
+  h2{font-size:13px;text-transform:uppercase;letter-spacing:.08em;color:var(--muted);
+    margin:0 0 14px;font-weight:600}
+
+  .stats{display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:14px}
+  .stat .n{font:600 25px/1.1 var(--mono);letter-spacing:-.02em}
+  .stat .l{color:var(--muted);font-size:12px;margin-top:3px}
+  .stat .why{color:var(--muted);font-size:11px;margin-top:5px;font-style:italic}
+
+  form{display:flex;gap:8px;flex-wrap:wrap;align-items:flex-end}
+  label{display:block;font-size:12px;color:var(--muted);margin-bottom:5px}
+  input,select,button{font:inherit;padding:9px 11px;border-radius:7px;
+    border:1px solid var(--line);background:var(--panel);color:var(--ink)}
+  input{min-width:min(420px,100%);font-family:var(--mono);font-size:13px}
+  button{background:var(--accent);color:#fff;border-color:transparent;cursor:pointer;font-weight:500}
+  button.ghost{background:transparent;color:var(--ink)}
+  button:hover{filter:brightness(1.08)}
+
+  .scroll{overflow-x:auto;-webkit-overflow-scrolling:touch}
+  table{border-collapse:collapse;width:100%;font-size:13.5px;min-width:760px}
+  th,td{text-align:left;padding:9px 12px;border-bottom:1px solid var(--line);vertical-align:top}
+  th{font-size:11px;text-transform:uppercase;letter-spacing:.06em;color:var(--muted);
+    font-weight:600;white-space:nowrap}
+  td.mono,code{font-family:var(--mono);font-size:12.5px}
+  tbody tr:last-child td{border-bottom:none}
+
+  .tag{display:inline-block;padding:2px 8px;border-radius:999px;font-size:11px;
+    font-weight:600;letter-spacing:.02em;border:1px solid currentColor}
+  .allow{color:var(--allow)} .refuse{color:var(--refuse)}
+  .mech{color:var(--mech)} .unk{color:var(--unk)}
+
+  .note{border-left:3px solid var(--line);padding:2px 0 2px 14px;color:var(--muted);
+    font-size:13px;margin:14px 0 0}
+  .limits li{margin-bottom:7px;color:var(--muted);font-size:13.5px}
+  .limits strong{color:var(--ink)}
+  footer{color:var(--muted);font-size:12.5px;margin-top:34px;border-top:1px solid var(--line);
+    padding-top:16px}
+  .status{font-size:12.5px;color:var(--muted);margin-top:10px;min-height:1.4em}
+  .vh{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap}
+
+.navlink{font-family:var(--mono,ui-monospace,monospace);font-size:11px;letter-spacing:.14em;
+  text-transform:uppercase;text-decoration:none;color:var(--accent,#047857);
+  border:1px solid currentColor;border-radius:999px;padding:6px 11px;margin-right:10px;
+  display:inline-block}
+.navlink:hover{opacity:.75}
+nav.site{display:flex;flex-wrap:wrap;gap:8px 0;align-items:center;margin:0 0 18px}
+nav.site .where{font-family:var(--mono,ui-monospace,monospace);font-size:11px;
+  letter-spacing:.1em;text-transform:uppercase;color:var(--muted)}
+</style>
+</head>
+<body>
+<div class="wrap">
+
+<header>
+  <h1>Plumb</h1>
+  <button class="ghost" id="theme" aria-label="Toggle colour theme">◐ theme</button>
+</header>
+
+<!-- The other two surfaces were unreachable from here: the proof deck and the
+     register both existed and nothing on the landing page pointed at them. -->
+<nav class="site" aria-label="Plumb surfaces">
+  <a class="navlink" href="/register/">The Register</a>
+  <a class="navlink" href="/proof-deck">Proof deck</a>
+  <span class="where">every permissioned token, measured · every feature, shown working</span>
+</nav>
+
+<p class="sub">
+  Every compliance system on-chain can prove what it <em>permitted</em>. None can prove
+  what it <strong>stopped</strong> — Chainlink's own ACE docs state it indexes only
+  successful transactions, and a reverted transfer leaves no record anywhere. This reads
+  a ledger that records <strong>refusals as durably as allows</strong>, and translates
+  each refusal from a hex selector into plain English.
+</p>
+
+<section class="panel" aria-labelledby="h-conn">
+  <h2 id="h-conn">Connect</h2>
+  <form id="cfg" autocomplete="off">
+    <div>
+      <label for="rpc">RPC endpoint</label>
+      <input id="rpc" value="http://127.0.0.1:8546" spellcheck="false"
+             aria-describedby="rpc-help">
+    </div>
+    <div>
+      <label for="ledger">RefusalLedger address</label>
+      <input id="ledger" value="0xC0BF43A4Ca27e0976195E6661b099742f10507e5" spellcheck="false">
+    </div>
+    <button type="submit">Load</button>
+    <button type="button" class="ghost" id="demo">Load sample data</button>
+  </form>
+  <p id="rpc-help" class="status" role="status" aria-live="polite">
+    Read-only. No wallet, no signing, no transaction is ever sent from this page.
+  </p>
+</section>
+
+<section class="panel" aria-labelledby="h-stats">
+  <h2 id="h-stats">Decisions recorded</h2>
+  <div class="stats" id="stats">
+    <div class="stat"><div class="n" id="s-total">—</div><div class="l">total</div>
+      <div class="why">every evaluation, allowed or not</div></div>
+    <div class="stat"><div class="n allow" id="s-allow">—</div><div class="l">allowed</div>
+      <div class="why">transfer was permitted</div></div>
+    <div class="stat"><div class="n refuse" id="s-refuse">—</div><div class="l">refused</div>
+      <div class="why">blocked by a compliance rule</div></div>
+    <div class="stat"><div class="n mech" id="s-mech">—</div><div class="l">mechanical</div>
+      <div class="why">insufficient balance — <em>not</em> a gate decision</div></div>
+    <div class="stat"><div class="n unk" id="s-unobs">—</div><div class="l">not observable</div>
+      <div class="why">gate could not be seen; no claim made</div></div>
+  </div>
+</section>
+
+<section class="panel" aria-labelledby="h-dec">
+  <h2 id="h-dec">Ledger</h2>
+  <div class="scroll">
+    <table>
+      <caption class="vh">Recorded eligibility decisions, newest first</caption>
+      <thead><tr>
+        <th scope="col">#</th><th scope="col">Outcome</th><th scope="col">Reason</th>
+        <th scope="col">Asset</th><th scope="col">From → To</th>
+        <th scope="col">Amount</th><th scope="col">Block seen</th><th scope="col">Attestor</th>
+      </tr></thead>
+      <tbody id="rows">
+        <tr><td colspan="8" style="color:var(--muted)">Nothing loaded yet.</td></tr>
+      </tbody>
+    </table>
+  </div>
+  <p class="note" id="empty-note" hidden>
+    An empty ledger is not evidence that nothing was refused — it means nothing has been
+    published here yet.
+  </p>
+</section>
+
+<section class="panel" aria-labelledby="h-lex">
+  <h2 id="h-lex">Refusal lexicon</h2>
+  <p class="note" id="lexsrc"></p>
+  <div class="scroll">
+    <table>
+      <thead><tr><th scope="col">Selector</th><th scope="col">Signature</th>
+        <th scope="col">Kind</th><th scope="col">Meaning</th></tr></thead>
+      <tbody id="lex"></tbody>
+    </table>
+  </div>
+  <p class="note">
+    Two selectors — <code>0x9742a8f1</code> and <code>0x51d86cca</code> — resisted about
+    2,000 candidate signatures and are still <strong>unknown</strong>. They are shown as
+    unknown rather than guessed. An unknown selector is never assumed mechanical, because
+    that would let an unrecognised compliance error license a verdict.
+  </p>
+</section>
+
+<section class="panel limits" aria-labelledby="h-lim">
+  <h2 id="h-lim">What this cannot tell you</h2>
+  <ul>
+    <li><strong>It measures the code layer only.</strong> A control enforced by an
+      off-chain signed order, a compliance oracle or a front-end is invisible here and is
+      reported <em>not observable</em>, never <em>decorative</em>.</li>
+    <li><strong>A record is only as good as its attestor.</strong> Anyone may publish to
+      the ledger, so the attestor is part of every record. Filter on it.</li>
+    <li><strong>It says nothing about whether an asset is real.</strong>
+      21 of ~22 documented RWA failures happened off-chain. RealT's ledger was perfect
+      while the houses were vacant.</li>
+    <li><strong>Nothing here is a rating or advice.</strong> These are measurements of
+      code and state at a named block, reproducible by anyone.</li>
+  </ul>
+</section>
+
+<footer>
+  Read-only client. No wallet connection, no signing, no telemetry, no external requests
+  beyond the RPC endpoint you enter. Every figure is re-derivable —
+  <code>cast call &lt;ledger&gt; "tallyByAsset(address)" &lt;asset&gt; --rpc-url &lt;rpc&gt;</code>
+</footer>
+</div>
+
+<script>
+const OUTCOME = ["Unset","Allowed","Refused","RefusedMechanical","NotObservable"];
+const CLS = {Allowed:"allow",Refused:"refuse",RefusedMechanical:"mech",
+             NotObservable:"unk",Unset:"unk"};
+// Offline fallback ONLY. The canonical table is probe/lexicon.json, loaded below.
+// Two decoders that can drift apart would eventually disagree about what a selector
+// means, and every claim on this page rests on that decoding being right exactly once.
+const LEXICON_FALLBACK = {
+  "0xa6725971":{sig:"NoAPass(address)",kind:"compliance",
+    mean:"the named address holds no A-Pass credential"},
+  "0xc8fb0862":{sig:"TokenNotTransferable()",kind:"compliance",
+    mean:"soulbound — transfer and approve are permanently disabled"},
+  "0x308b32a5":{sig:"CountryBlacklisted(address)",kind:"compliance",
+    mean:"blocked by a jurisdiction rule"},
+  "0x8a4e1859":{sig:"ComplianceFailed(address)",kind:"compliance",
+    mean:"failed the token's rule set (tier / group / sub-group)"},
+  "0x649815a5":{sig:"TokenIsPaused()",kind:"compliance",
+    mean:"globally paused; no transfer can proceed"},
+  "0xe450d38c":{sig:"ERC20InsufficientBalance(address,uint256,uint256)",kind:"mechanical",
+    mean:"sender holds too little — NOT a gate decision"}
+};
+
+const $ = s => document.querySelector(s);
+const short = a => !a ? "—" : a.slice(0,6)+"…"+a.slice(-4);
+const esc = s => String(s).replace(/[&<>"']/g, c =>
+  ({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
+
+// ---- theme -----------------------------------------------------------------
+$("#theme").onclick = () => {
+  const cur = document.documentElement.getAttribute("data-theme");
+  const next = cur === "dark" ? "light" : cur === "light" ? "" : "dark";
+  if (next) document.documentElement.setAttribute("data-theme", next);
+  else document.documentElement.removeAttribute("data-theme");
+};
+
+// ---- lexicon ---------------------------------------------------------------
+// Loaded from the canonical probe/lexicon.json when it is served alongside this
+// page, so the prober, the contracts and this UI can never disagree. The embedded
+// copy is a fallback for opening the file standalone, and the page SAYS which one
+// is in use rather than letting a stale fallback pass as the real table.
+let LEXICON = LEXICON_FALLBACK;
+let LEX_SOURCE = "embedded fallback copy";
+
+function renderLexicon(){
+  $("#lex").innerHTML = Object.entries(LEXICON).map(([sel,e]) => `
+    <tr><td class="mono">${sel}</td><td class="mono">${esc(e.sig)}</td>
+    <td><span class="tag ${e.kind==="mechanical"?"mech":"refuse"}">${e.kind}</span></td>
+    <td>${esc(e.mean)}</td></tr>`).join("");
+  const n = $("#lexsrc");
+  if (n) n.textContent = Object.keys(LEXICON).length +
+    " selectors, from the " + LEX_SOURCE + ".";
+}
+
+async function loadLexicon(){
+  try {
+    const r = await fetch("lexicon.json", {cache:"no-store"});
+    if (!r.ok) throw new Error(r.status);
+    const raw = await r.json();
+    const conv = {};
+    for (const [sel, e] of Object.entries(raw)) {
+      if (sel.startsWith("_") || typeof e !== "object") continue;  // metadata keys
+      conv[sel] = {sig: e.signature, mean: e.meaning, kind: e.kind};
+    }
+    if (Object.keys(conv).length) {
+      LEXICON = conv;
+      LEX_SOURCE = "canonical probe/lexicon.json";
+    }
+  } catch (_) {
+    // Served standalone, or the file is absent. The fallback stands, and the page
+    // says so — a silently stale table is worse than a labelled one.
+  }
+  renderLexicon();
+}
+renderLexicon();
+loadLexicon();
+
+// ---- rpc -------------------------------------------------------------------
+let reqId = 0;
+async function ethCall(rpc, to, data){
+  const res = await fetch(rpc, {method:"POST",
+    headers:{"content-type":"application/json"},
+    body: JSON.stringify({jsonrpc:"2.0",id:++reqId,method:"eth_call",
+      params:[{to,data},"latest"]})});
+  const j = await res.json();
+  if (j.error) throw new Error(j.error.message || "eth_call failed");
+  return j.result;
+}
+const pad = (h) => h.replace(/^0x/,"").padStart(64,"0");
+const num = (hex) => BigInt("0x"+hex);
+
+function decodePage(hex){
+  // ABI: offset -> length -> N structs of 10 words (dynamic array of static structs)
+  const b = hex.replace(/^0x/,"");
+  if (b.length < 128) return [];
+  const w = i => b.slice(i*64,(i+1)*64);
+  const len = Number(num(w(1)));
+  const out = [];
+  const WORDS = 10;
+  for (let k=0;k<len;k++){
+    const base = 2 + k*WORDS;
+    out.push({
+      asset:"0x"+w(base).slice(24),
+      from:"0x"+w(base+1).slice(24),
+      to:"0x"+w(base+2).slice(24),
+      amount:num(w(base+3)),
+      chainId:Number(num(w(base+4))),
+      blockSeen:Number(num(w(base+5))),
+      recordedAt:Number(num(w(base+6))),
+      outcome:Number(num(w(base+7))),
+      selector:"0x"+w(base+8).slice(0,8),
+      attestor:"0x"+w(base+9).slice(24)
+    });
+  }
+  return out;
+}
+
+function render(rows){
+  const tb = $("#rows");
+  $("#empty-note").hidden = rows.length > 0;
+  if (!rows.length){
+    tb.innerHTML = `<tr><td colspan="8" style="color:var(--muted)">No decisions recorded.</td></tr>`;
+    return;
+  }
+  const tally = {Allowed:0,Refused:0,RefusedMechanical:0,NotObservable:0};
+  tb.innerHTML = rows.slice().reverse().map((d,i) => {
+    const o = OUTCOME[d.outcome] || "Unset";
+    if (o in tally) tally[o]++;
+    const lex = LEXICON[d.selector];
+    const reason = d.selector === "0x00000000" ? "—"
+      : lex ? `<code>${esc(lex.sig)}</code><br><span style="color:var(--muted)">${esc(lex.mean)}</span>`
+            : `<code>${esc(d.selector)}</code><br><span style="color:var(--muted)">unknown selector — reported, not guessed</span>`;
+    return `<tr>
+      <td class="mono">${rows.length-1-i}</td>
+      <td><span class="tag ${CLS[o]}">${o}</span></td>
+      <td>${reason}</td>
+      <td class="mono" title="${esc(d.asset)}">${short(d.asset)}</td>
+      <td class="mono" title="${esc(d.from)} → ${esc(d.to)}">${short(d.from)} → ${short(d.to)}</td>
+      <td class="mono">${d.amount.toString()}</td>
+      <td class="mono">${d.blockSeen}</td>
+      <td class="mono" title="${esc(d.attestor)}">${short(d.attestor)}</td>
+    </tr>`;
+  }).join("");
+
+  $("#s-total").textContent  = rows.length;
+  $("#s-allow").textContent  = tally.Allowed;
+  $("#s-refuse").textContent = tally.Refused;
+  $("#s-mech").textContent   = tally.RefusedMechanical;
+  $("#s-unobs").textContent  = tally.NotObservable;
+}
+
+async function load(){
+  const rpc = $("#rpc").value.trim(), led = $("#ledger").value.trim();
+  const st = $("#rpc-help");
+  st.textContent = "Loading…";
+  try{
+    const totalHex = await ethCall(rpc, led, "0x2ddbd13a");              // total()
+    const total = Number(num(totalHex.replace(/^0x/,"")));
+    if (!total){ render([]); st.textContent = "Connected. Ledger is empty."; return; }
+    // page(uint256,uint256) — selector verified with `cast sig`, not guessed
+    const data = "0xebb9e69c" + pad("0") + pad(Math.min(total, 200).toString(16));
+    render(decodePage(await ethCall(rpc, led, data)));
+    st.textContent = `Connected. ${total} decision${total===1?"":"s"} on chain. Read-only.`;
+  }catch(e){
+    render([]);
+    st.textContent = "Could not read the ledger: " + e.message +
+      " — this is a connection problem, not a finding.";
+  }
+}
+
+$("#cfg").addEventListener("submit", e => { e.preventDefault(); load(); });
+
+$("#demo").onclick = () => {
+  render([
+    {asset:"0xaC0893567D43C3E7e6e35a72803df05416C1f20D",
+     from:"0x03681955065AF6EA51660dd63e7634fd0dE4d0a8",
+     to:"0xBe58C5eE13bE6a4aD8C9735c10a2967ED528CfBB",
+     amount:100000n,chainId:10143,blockSeen:51079022,recordedAt:0,
+     outcome:1,selector:"0x00000000",attestor:"0xf39Fd6e51aad88F6F4ce6aB8827279cffFb92266"},
+    {asset:"0xaC0893567D43C3E7e6e35a72803df05416C1f20D",
+     from:"0x03681955065AF6EA51660dd63e7634fd0dE4d0a8",
+     to:"0x00000000000000000000000000000000000000A1",
+     amount:100000n,chainId:10143,blockSeen:51079022,recordedAt:0,
+     outcome:2,selector:"0xa6725971",attestor:"0xf39Fd6e51aad88F6F4ce6aB8827279cffFb92266"},
+    {asset:"0x1021E5FfAC9a9e6E01D34Eef9198Fe68D597c998",
+     from:"0x03681955065AF6EA51660dd63e7634fd0dE4d0a8",
+     to:"0xBe58C5eE13bE6a4aD8C9735c10a2967ED528CfBB",
+     amount:1000n,chainId:10143,blockSeen:51079022,recordedAt:0,
+     outcome:2,selector:"0x308b32a5",attestor:"0xf39Fd6e51aad88F6F4ce6aB8827279cffFb92266"},
+    {asset:"0x1A3225eb4d5Eb81FcffD9cf5b554CfA3D02BaD40",
+     from:"0x03681955065AF6EA51660dd63e7634fd0dE4d0a8",
+     to:"0xBe58C5eE13bE6a4aD8C9735c10a2967ED528CfBB",
+     amount:1000000n,chainId:10143,blockSeen:51079022,recordedAt:0,
+     outcome:3,selector:"0xe450d38c",attestor:"0xf39Fd6e51aad88F6F4ce6aB8827279cffFb92266"},
+    {asset:"0x66F706D1Dc820CF09EBA5359cE9acd0D290bC17b",
+     from:"0x03681955065AF6EA51660dd63e7634fd0dE4d0a8",
+     to:"0xBe58C5eE13bE6a4aD8C9735c10a2967ED528CfBB",
+     amount:1000n,chainId:10143,blockSeen:51079022,recordedAt:0,
+     outcome:4,selector:"0x9742a8f1",attestor:"0xf39Fd6e51aad88F6F4ce6aB8827279cffFb92266"}
+  ]);
+  $("#rpc-help").textContent =
+    "Sample data — five real observations from the Monad scan, including an unknown selector.";
+};
+</script>
+</body>
+</html>
