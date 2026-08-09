@@ -543,6 +543,24 @@ footer .mono{{color:var(--fog-text)}}
 /* Inline explorer links sit at 16px because the line-height constrains them, which
    WCAG 2.5.8 permits. On a touch screen a little vertical padding still makes them
    easier to hit without disturbing the line box. */
+
+/* One masthead across all four surfaces. Both proof pages were dead ends: a judge
+   arriving from the README could not reach the Register, or anything else, without
+   editing the URL. They also carried a bare wordmark with no mark, so the two halves
+   of the site did not look like the same product. */
+.masthead{{display:flex;align-items:center;justify-content:space-between;gap:18px;
+  flex-wrap:wrap;padding-bottom:22px;border-bottom:1px solid var(--line);margin-bottom:30px}}
+.mark{{display:flex;align-items:center;gap:10px;color:var(--ink);text-decoration:none}}
+.mark .wm{{font-size:23px;font-weight:600;letter-spacing:-.05em;line-height:1}}
+.mark .wm i{{font-style:normal;color:var(--cipher)}}
+.sitenav{{display:flex;gap:7px;flex-wrap:wrap}}
+.sitenav a{{font-family:var(--mono);font-size:10px;letter-spacing:.13em;
+  text-transform:uppercase;color:var(--graphite);text-decoration:none;
+  padding:7px 12px;border:1px solid var(--line);border-radius:999px;white-space:nowrap;
+  transition:border-color .12s,color .12s}}
+.sitenav a:hover{{border-color:var(--ink);color:var(--ink)}}
+.sitenav a[aria-current]{{border-color:var(--cipher);color:var(--cipher-text)}}
+
 @media(hover:none){{
   a.addr{{padding:3px 0}}
 }}
@@ -557,8 +575,16 @@ footer .mono{{color:var(--fog-text)}}
 <body>
 
 <header class="top"><div class="wrap">
-  <div class="brand">plumb<span>.</span></div>
-  <p class="kicker" style="margin-top:26px">Product proof · {CHAIN} · snapshot {SNAPSHOT}</p>
+<div class="masthead">
+  <a class="mark" href="/"><svg viewBox="0 0 512 512" width="26" height="26" aria-hidden="true" style="flex:none"><path d="M256 84 V300" stroke="currentColor" stroke-width="30" stroke-linecap="round"/><circle cx="256" cy="84" r="34" fill="currentColor"/><path d="M256 292 L312 350 L256 462 L200 350 Z" fill="var(--cipher)"/></svg><span class="wm">plumb<i>.</i></span></a>
+  <nav class="sitenav" aria-label="Plumb surfaces">
+    <a href="/">Ledger</a>
+    <a href="/register/">The Register</a>
+    <a href="/proof">Every flow, proven</a>
+    <a href="/proof-deck" aria-current="page">Proof deck</a>
+  </nav>
+</div>
+  <p class="kicker">Product proof · {CHAIN} · <span style="white-space:nowrap">snapshot {SNAPSHOT}</span></p>
   <h1>Proof of what was refused.</h1>
   <p class="sub">Every claim on this page is a live contract call, a transaction hash or a
   screenshot of the running product. Nothing is asserted that cannot be re-run in

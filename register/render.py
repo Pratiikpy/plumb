@@ -81,6 +81,12 @@ nav.top a{font-family:var(--mono);font-size:11px;letter-spacing:.12em;
   text-transform:uppercase;color:var(--graphite);text-decoration:none;margin-right:16px;
   white-space:nowrap;display:inline-block;padding:6px 0}
 nav.top a:hover,nav.top a[aria-current]{color:var(--cipher-text)}
+/* A divider, not a character. This was a "·" in --line, which is 1.18:1 against
+   paper — a glyph nobody can read is not a separator, it is dirt, and the visual QA
+   flagged it on all 32 screenshots. A 1px rule carries the same meaning, needs no
+   contrast ratio because it is not text, and looks deliberate. */
+.navsep{display:inline-block;width:1px;height:12px;background:var(--line);
+  margin:0 14px 0 -2px;vertical-align:middle}
 h1{font-size:clamp(28px,4vw,44px);font-weight:600;letter-spacing:-.045em;
   margin:20px 0 10px;text-wrap:balance;max-width:22ch}
 .sub{color:var(--graphite);max-width:70ch;margin:0;font-size:16px}
@@ -365,11 +371,18 @@ def nav(here, depth=0):
     def a(href, label):
         cur = ' aria-current="page"' if label.lower() == here else ""
         return f'<a href="{up}{href}"{cur}>{label}</a>'
+    # The register could not reach the ledger reader or either proof page, and both
+    # proof pages could not reach the register. Every surface links to every other
+    # now, so no page in this site is a dead end.
     return ("<nav class='top'>" + a("index.html", "Register")
             + a("vectors.html", "The ruler")
             + a("summary.html", "Summary")
             + a("history.html", "History")
             + a("methodology.html", "Methodology")
+            + '<span class="navsep" aria-hidden="true"></span>'
+            + '<a href="/">Ledger</a>'
+            + '<a href="/proof">Proof</a>'
+            + '<a href="/proof-deck">Deck</a>'
             + '<a href="#" id="theme" role="button">Theme</a></nav>')
 
 

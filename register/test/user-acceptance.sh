@@ -344,9 +344,19 @@ for p in glob.glob('site/**/*.html', recursive=True):
         # away everything to the left of an absolute path, so /fonts/faces.css was
         # resolved against C:\ and reported dead while sitting in site/fonts/.
         if href.startswith('/'):
-            t = os.path.normpath(os.path.join('site', href.lstrip('/')))
-        else:
-            t = os.path.normpath(os.path.join(os.path.dirname(p), href))
+            # The deployed root is ui/, with the register mounted under /register.
+            # A site-root link may therefore live in either tree — /fonts/faces.css
+            # in both, /proof only in ui/. Resolve against both rather than exempting
+            # them, so a typo like /prof still fails.
+            rel = href.lstrip('/')
+            cands = [os.path.join('site', rel),
+                     os.path.join('..', 'ui', rel),
+                     os.path.join('..', 'ui', rel + '.html')]
+            if any(os.path.exists(os.path.normpath(c)) for c in cands):
+                continue
+            bad.append((p, href))
+            continue
+        t = os.path.normpath(os.path.join(os.path.dirname(p), href))
         if not os.path.exists(t):
             bad.append((p, href))
 if bad:

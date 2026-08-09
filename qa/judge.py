@@ -111,9 +111,19 @@ def walk_index(pg, base, rep, shots):
               "Connected" in (pg.inner_text("#rpc-help") or ""))
 
     # A wrong address must read as a failure, never as an empty ledger.
+    # A fixed sleep here made this check genuinely flaky: the client waits on the
+    # RPC's own round trip before it can render anything, and a 6s sleep sometimes
+    # lost that race under real network latency, printing "Loading..." forever and
+    # failing a check that would pass a second later. Polling up to 20s removes the
+    # race without weakening what is asserted.
     pg.fill("#ledger", "0x000000000000000000000000000000000000dEaD")
     pg.click("button[type=submit]")
-    pg.wait_for_timeout(6000)
+    try:
+        pg.wait_for_function(
+            "document.getElementById('rpc-help').textContent.trim() !== 'Loading…'",
+            timeout=20000)
+    except Exception:
+        pass
     st = (pg.inner_text("#rpc-help") or "")
     rep.check("index", "a bad ledger address is reported, not shown as 'empty'",
               ("Could not read" in st) or ("empty" in st.lower()), st[:90])
@@ -264,11 +274,40 @@ def walk_pages(pg, base, rep, shots):
         rep.check("audit json", "parses as JSON", False, str(e)[:70])
 
 
+def walk_nav(pg, base, rep, shots):
+    """No public surface may be a dead end.
+
+    Both proof pages shipped with a bare wordmark and no navigation at all, so a judge
+    arriving from the README could not reach the Register without editing the URL, and
+    the Register could not reach either of them. Every surface links to every other
+    now, and this fails if that stops being true.
+    """
+    print("\n  NAVIGATION — no surface may be a dead end")
+    surfaces = ["/", "/register/", "/proof", "/proof-deck"]
+    for path in surfaces:
+        pg.goto(base + path, wait_until="domcontentloaded", timeout=60000)
+        pg.wait_for_timeout(900)
+        hrefs = pg.evaluate(
+            """() => [...document.querySelectorAll('nav a, header a')]
+                 .map(a => a.getAttribute('href') || '')""")
+        def reaches(target):
+            if target == "/register/":
+                return any(h.rstrip("/").endswith("/register") or h.endswith("index.html")
+                           or h.rstrip("/") == "/register" for h in hrefs)
+            return any(h.rstrip("/") == target.rstrip("/") for h in hrefs)
+        missing = [s for s in surfaces if s != path and not reaches(s)]
+        rep.check("nav " + path, "links to every other public surface",
+                  not missing, f"cannot reach {missing}" if missing else "")
+
+
 def walk_mobile(pg, base, rep, shots):
     print("\n  MOBILE — 390px, the width most judges actually hold")
-    for path in ("/", "/register/", "/proof-deck"):
-        pg.goto(base + path, wait_until="networkidle")
-        pg.wait_for_timeout(3000 if path == "/" else 900)
+    # /proof and /proof-deck carry lazy-loaded screenshots and may never reach
+    # networkidle, which killed a run here with a 30s timeout. domcontentloaded plus a
+    # soak is deterministic; a flaky check is a defect, not weather.
+    for path in ("/", "/register/", "/proof", "/proof-deck"):
+        pg.goto(base + path, wait_until="domcontentloaded", timeout=60000)
+        pg.wait_for_timeout(4000 if path == "/" else 1400)
         sw = pg.evaluate("document.documentElement.scrollWidth")
         rep.check("mobile " + path, "no horizontal overflow at 390px", sw <= 391, f"{sw}px")
         # WCAG 2.5.8 sets a 24x24 minimum but exempts targets "in a sentence or
@@ -390,6 +429,7 @@ def main(argv=None) -> int:
         walk_register(pg, a.base, rep, a.shots)
         walk_pages(pg, a.base, rep, a.shots)
         walk_human(pg, a.base, rep, a.shots)
+        walk_nav(pg, a.base, rep, a.shots)
         pg.close()
 
         m = b.new_page(viewport={"width": 390, "height": 844}, is_mobile=True,

@@ -256,7 +256,25 @@ def main() -> int:
 body{{margin:0;background:var(--paper);color:var(--ink);font-family:var(--sans);
   line-height:1.6;-webkit-font-smoothing:antialiased}}
 .wrap{{max-width:1080px;margin:0 auto;padding:0 24px}}
-header{{padding:72px 0 40px;border-bottom:1px solid var(--line)}}
+header{{padding:26px 0 40px;border-bottom:1px solid var(--line)}}
+
+/* One masthead across all four surfaces. Both proof pages were dead ends: a judge
+   arriving from the README could not reach the Register, or anything else, without
+   editing the URL. They also carried a bare wordmark with no mark, so the two halves
+   of the site did not look like the same product. */
+.masthead{{display:flex;align-items:center;justify-content:space-between;gap:18px;
+  flex-wrap:wrap;padding-bottom:22px;border-bottom:1px solid var(--line);margin-bottom:30px}}
+.mark{{display:flex;align-items:center;gap:10px;color:var(--ink);text-decoration:none}}
+.mark .wm{{font-size:23px;font-weight:600;letter-spacing:-.05em;line-height:1}}
+.mark .wm i{{font-style:normal;color:var(--cipher)}}
+.sitenav{{display:flex;gap:7px;flex-wrap:wrap}}
+.sitenav a{{font-family:var(--mono);font-size:10px;letter-spacing:.13em;
+  text-transform:uppercase;color:var(--graphite);text-decoration:none;
+  padding:7px 12px;border:1px solid var(--line);border-radius:999px;white-space:nowrap;
+  transition:border-color .12s,color .12s}}
+.sitenav a:hover{{border-color:var(--ink);color:var(--ink)}}
+.sitenav a[aria-current]{{border-color:var(--cipher);color:var(--cipher-text)}}
+
 .brand{{font-size:28px;font-weight:600;letter-spacing:-.05em}}
 .brand span{{color:var(--cipher)}}
 h1{{font-size:clamp(34px,5.4vw,60px);font-weight:600;letter-spacing:-.05em;
@@ -275,7 +293,11 @@ nav.toc h3{{margin:0 0 12px;font-size:13px;letter-spacing:.12em;text-transform:u
   color:var(--fog-text);font-family:var(--mono);font-weight:400}}
 nav.toc ol{{margin:0;padding-left:20px;columns:2;column-gap:32px}}
 nav.toc li{{margin-bottom:7px}}
-nav.toc a{{color:var(--ink);text-decoration:none;border-bottom:1px solid transparent}}
+/* Each walk-through entry is the whole content of its <li> — a standalone target at
+   22px, two short of the 24px minimum. Padding, not a font change, so the list keeps
+   its rhythm. */
+nav.toc a{{color:var(--ink);text-decoration:none;border-bottom:1px solid transparent;
+  display:inline-block;padding:3px 0;min-height:24px}}
 nav.toc a:hover{{border-bottom-color:var(--cipher)}}
 .flow{{display:grid;grid-template-columns:64px minmax(0,1fr);gap:22px;
   padding:52px 0;border-bottom:1px solid var(--line)}}
@@ -309,6 +331,10 @@ code{{font-family:var(--mono);font-size:.9em;background:var(--veil);padding:1px 
   border-radius:5px;overflow-wrap:anywhere}}
 .mono{{font-family:var(--mono);font-size:12.5px;overflow-wrap:anywhere}}
 a{{color:var(--cipher-text)}}
+/* An explorer link that is the only thing in its table cell is a standalone tap
+   target, not a link inside a sentence, so WCAG 2.5.8's inline exemption does not
+   cover it. Vertical padding lifts each one to 24px without moving the baseline. */
+td a{{display:inline-block;padding:4px 0;min-height:24px}}
 table{{width:100%;border-collapse:collapse;margin-top:16px;font-size:14px}}
 th{{text-align:left;font-family:var(--mono);font-size:10px;letter-spacing:.12em;
   text-transform:uppercase;color:var(--fog-text);font-weight:400;
@@ -331,8 +357,16 @@ footer{{padding:44px 0 72px;color:var(--graphite);font-size:14px}}
 <body>
 
 <header><div class="wrap">
-  <div class="brand">plumb<span>.</span></div>
-  <p class="kick" style="margin-top:26px">Every flow, proven · Monad testnet 10143 · Base Sepolia 84532</p>
+<div class="masthead">
+  <a class="mark" href="/"><svg viewBox="0 0 512 512" width="26" height="26" aria-hidden="true" style="flex:none"><path d="M256 84 V300" stroke="currentColor" stroke-width="30" stroke-linecap="round"/><circle cx="256" cy="84" r="34" fill="currentColor"/><path d="M256 292 L312 350 L256 462 L200 350 Z" fill="var(--cipher)"/></svg><span class="wm">plumb<i>.</i></span></a>
+  <nav class="sitenav" aria-label="Plumb surfaces">
+    <a href="/">Ledger</a>
+    <a href="/register/">The Register</a>
+    <a href="/proof" aria-current="page">Every flow, proven</a>
+    <a href="/proof-deck">Proof deck</a>
+  </nav>
+</div>
+  <p class="kick">Every flow, proven · Monad testnet 10143 · Base Sepolia 84532</p>
   <h1>The product, working, with the receipts beside it.</h1>
   <p class="sub">This page exists so nobody has to watch a video. Every screenshot below
   was taken by the QA run while it drove the live site, and every transaction was

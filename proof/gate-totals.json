@@ -6,18 +6,18 @@
   "forge_forked_skipped": 0,
   "forge_local": 78,
   "forge_local_skipped": 11,
-  "judge_checks": 56,
-  "judge_passed": 56,
+  "judge_checks": 62,
+  "judge_passed": 62,
   "log_complete": true,
   "run_ids": {
     "begin": [
-      "37074-1786267302"
+      "34392-1786274842"
     ],
     "end": [
-      "37074-1786267302"
+      "34392-1786274842"
     ]
   },
-  "total_check_executions": 631,
+  "total_check_executions": 637,
   "unit_per_suite": [
     42,
     21,
