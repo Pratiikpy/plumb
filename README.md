@@ -1,29 +1,31 @@
-# Plumb
+<div align="center">
+
+# plumb.
 
 **A refusal that reverts leaves no evidence it happened.**
 
 Plumb makes compliance decisions survive as records, then measures whether anyone
 else's actually do — and publishes the answer.
 
-Built for **Cleanverse Build: Trusted Assets** (Monad Foundation), **Track 1 — RWA**.
+[![Live](https://img.shields.io/badge/live-plumb.vercel.app-059669?style=flat-square)](https://plumb.vercel.app)
+[![Track](https://img.shields.io/badge/Cleanverse%20Build-Track%201%20·%20RWA-0A0A0A?style=flat-square)](https://plumb.vercel.app)
+[![Gate](https://img.shields.io/badge/checks-637%20passing-059669?style=flat-square)](qa/QA-REPORT.md)
+[![Chains](https://img.shields.io/badge/chains-6%20EVM-4B5563?style=flat-square)](#deployed-chains)
+[![License](https://img.shields.io/badge/license-MIT-4B5563?style=flat-square)](#)
 
-| | |
-|---|---|
-| Live | **https://plumb.vercel.app** |
-| The Register | **https://plumb.vercel.app/register** |
-| One-page summary | **https://plumb.vercel.app/register/summary** |
-| History (the archive) | **https://plumb.vercel.app/register/history** |
-| The ruler, graded | **https://plumb.vercel.app/register/vectors** |
-| **Every flow, proven** | **https://plumb.vercel.app/proof** — screenshots of the product working end to end, with the transactions that back them. Replaces the video. |
-| Proof deck | **https://plumb.vercel.app/proof-deck** |
-| Methodology | **https://plumb.vercel.app/register/methodology** |
-| Demo film | [`brand/demo/plumb-demo.mp4`](brand/demo/plumb-demo.mp4) — 95s, 12.7 MB, every scene asserts against the live site before it records |
-| Slide deck | [`brand/plumb-deck.pdf`](brand/plumb-deck.pdf) — 13 slides, figures checked against `register.json` |
-| QA report | [`qa/QA-REPORT.md`](qa/QA-REPORT.md) — findings by severity, and what was not tested |
+**[Live App](https://plumb.vercel.app)** · **[The Register](https://plumb.vercel.app/register)** · **[Every Flow, Proven](https://plumb.vercel.app/proof)** · **[Proof Deck](https://plumb.vercel.app/proof-deck)** · **[Demo Film](brand/demo/plumb-demo.mp4)**
+
+</div>
 
 ---
 
-## The problem, in one paragraph
+### Contents
+
+[Problem](#problem) · [Solution](#solution) · [CVI · CVA integration points](#cvi--cva-integration-points) · [Deployed chains](#deployed-chains) · [What it measured](#what-it-measured) · [Run it](#run-it) · [The rules this codebase enforces on itself](#the-rules-this-codebase-enforces-on-itself) · [What the Cleanverse API gives us](#what-the-cleanverse-api-gives-us) · [Where it falls short](#where-it-falls-short) · [Credits](#credits)
+
+<br>
+
+## Problem
 
 Every compliance system on-chain can prove what it **permitted**. None can prove
 what it **stopped**. A blocked transfer reverts, and a revert discards state, so
@@ -31,6 +33,81 @@ the refusal — the single event a regulator, an auditor or a counterparty most
 needs — is the one event that leaves no trace. This is not inferred: Chainlink's
 own ACE documentation concedes its compliance index covers *"only successful
 transactions."*
+
+The consequence is concrete: an issuer cannot show a control ever fired, and an
+auditor cannot distinguish a gate that works from a gate that was never tested.
+
+## Solution
+
+Plumb answers it three ways, all live and all on chain.
+
+1. **The refusal survives.** `TransferDesk` records the decision to `RefusalLedger`
+   *before* acting. On refusal the transaction still **succeeds** — `send()`
+   returns `false` rather than reverting — which is the only reason the record
+   still exists afterward.
+2. **A real Cleanverse asset, not a mock.** `PVRWB` is a genuine Cleanverse
+   A-Token — issued, minted, and ruled on live by Cleanverse's own compliance
+   engine — not a token that merely imitates one.
+3. **Every permissioned token gets measured, not just ours.** The Register reads
+   Cleanverse's own token list and runs a 27-vector ERC-3643 conformance suite
+   against every entry, reproducibly, at one block.
+
+| | |
+|---|---|
+| **[plumb.vercel.app](https://plumb.vercel.app)** | The refusal ledger — live chain data, no wallet needed |
+| **[/register](https://plumb.vercel.app/register)** | Every permissioned Cleanverse token, measured |
+| **[/proof](https://plumb.vercel.app/proof)** | Every flow, proven — screenshots + tx hashes, replaces the video |
+| **[/proof-deck](https://plumb.vercel.app/proof-deck)** | The narrative proof deck |
+| **[/register/summary](https://plumb.vercel.app/register/summary)** | One-page summary |
+| **[/register/history](https://plumb.vercel.app/register/history)** | The append-only archive |
+| **[/register/vectors](https://plumb.vercel.app/register/vectors)** | The ruler, graded |
+| **[/register/methodology](https://plumb.vercel.app/register/methodology)** | How every figure is derived |
+| [`brand/demo/plumb-demo.mp4`](brand/demo/plumb-demo.mp4) | Demo film — 95s, every scene asserts against the live site before it records |
+| [`brand/plumb-deck.pdf`](brand/plumb-deck.pdf) | Slide deck — 13 slides, figures checked against `register.json` |
+| [`qa/QA-REPORT.md`](qa/QA-REPORT.md) | QA report — findings by severity, and what was not tested |
+
+## CVI · CVA integration points
+
+Track 1 requires both CVI and CVA in the core flow, from the issuance stage. Both are live.
+
+| | Primitive | Where | Evidence |
+|---|---|---|---|
+| **CVI** — identity | `Eligibility.sol` reads Cleanverse A-Pass directly on chain: status, tier, sub-tier, expiry, KYC hash | Monad testnet | `getAPassData(address)`, undocumented, found by scanning; 25 Foundry tests forked against the live registry |
+| **CVA** — asset | A real Cleanverse A-Token, `PVRWB`, issued through the encrypted cooperate API and minted | **Base Sepolia** | `0xf885f753175D1f9C6e7A7e1C39336A80D4dbE29B` — [issuance tx](https://sepolia.basescan.org/tx/0xc2b45fa947122af11c2626979a061f2e511cdaf6ecda2218dc3781eac5cc21bd) · [mint tx](https://sepolia.basescan.org/tx/0x78254411879cc09ba2682f28269f9cec98d231e8e66a2eefccb5e956f93d5138) |
+| **CCP** — the rule | `min_tier: 10`, read back from Cleanverse's own `/atoken/rules` — the substance floor their deployed gate does not itself enforce | Base Sepolia | Cleanverse's `verify_apass` returns **4 (allowed)** for a credentialed holder, **2 (no A-Pass)** for an uncredentialed one |
+| **CvaDesk** | Gives Cleanverse's own registered A-Tokens the durable refusal ledger | Monad testnet | `0x36489bE45fa84f70a0c2BDB11D824Be608CB12Dd` (Cleanverse Policy, read directly) |
+
+> **We retracted a finding to get here.** This repo previously stated the CVA write
+> path was "closed by a role we were not granted." That was false — 21 cooperate
+> endpoints require an AES-encrypted body, and we were posting plain JSON. With the
+> documented envelope, the write surface answered immediately: 251 A-Token
+> applications existed under our own credentials. The correction is public, in
+> [`research/14-sandbox-access/`](research/14-sandbox-access/), next to the original claim.
+
+*Honest boundary: the A-Token is on Base; `CvaDesk` is on Monad. They are not yet
+cross-chain wired, so the CVA asset does not route through the refusal ledger yet.
+No A-Token exists on Monad — blocked by a gas-estimation defect in Cleanverse's own
+issuer, documented below, not ours to fix.*
+
+## Deployed chains
+
+<table><thead><tr><th>Contract</th><th>Chain</th><th>Address</th></tr></thead><tbody>
+<tr><td><code>RefusalLedger</code></td><td>Monad Testnet (10143)</td><td><code>0x85D4fb97f61756c1934Ce7C0d2A26B51fA7813A2</code></td></tr>
+<tr><td><code>TransferDesk</code></td><td>Monad Testnet (10143)</td><td><code>0x57fcf5CCFbE85846D74dDdD7B4d84A07a2F359A7</code></td></tr>
+<tr><td><code>CompliantAsset</code></td><td>Monad Testnet (10143)</td><td><code>0x88Cc48FD13cDd707CBed8c5d77C4ee2ea61340E5</code></td></tr>
+<tr><td><code>PVRWB</code> (A-Token)</td><td><strong>Base Sepolia (84532)</strong></td><td><code>0xf885f753175D1f9C6e7A7e1C39336A80D4dbE29B</code></td></tr>
+</tbody></table>
+
+**The Register measures six chains**, all read from Cleanverse's own API rather than
+a curated list: Monad Testnet (10143) · Base Sepolia (84532) · Ethereum Sepolia
+(11155111) · Polygon Amoy (80002) · BNB Smart Chain Testnet (97) · HashKey Chain
+Testnet (133). Solana is listed, counted and excluded with a stated reason — the
+vector set is EVM calls, so running it there would measure our instrument rather
+than those tokens.
+
+Confirmed by reading **code at each address on chain**, never from a broadcast
+receipt — a local-fork receipt looks identical. `preflight.sh` re-checks this after
+every deploy and fails if any address is empty.
 
 ## What this repository contains
 
@@ -203,11 +280,12 @@ Stated here as plainly as on the site.
   That rung is honestly empty rather than quietly skipped.
 - **No refusal ledger is wired in the wild.** The Refusals column is empty for
   every token but ours, and says so.
-- **235 of 259 tokens could not be observed — and the table says which kind.**
-  159 because the token has no supply, so nothing exists to move; 63 where actors
-  existed and the gate still produced no verdict; 13 because no credentialed
-  holder is known to us. Only the middle group is a statement about the token.
-- **240 rows were measured with a fabricated balance, and every one says so.**
+- **261 of 283 permissioned tokens reached no stage — and each row's own page
+  names why.** Three causes exist: the token has no supply, so nothing exists to
+  move; actors existed and the gate still produced no verdict; or no credentialed
+  holder is known to us. Only the middle one is a statement about the token, and
+  the per-token reason is never collapsed into a single unexplained "unobserved."
+- **82 rows were measured with a fabricated balance, and every one says so.**
   On a local fork a *balance* is fabricated for an address that already holds a
   real A-Pass, so an otherwise undrivable gate can be driven. The credential is
   never fabricated, the fork is reverted afterwards, and the row is flagged — a
