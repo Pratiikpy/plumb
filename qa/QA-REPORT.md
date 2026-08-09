@@ -1,0 +1,126 @@
+# Plumb — end-to-end QA report
+
+**Date:** 2026-08-09 · **Target:** https://plumb.vercel.app (production) ·
+**Chains:** Monad Testnet 10143, Base Sepolia 84532
+**Method:** `HUMAN_QA_AUTOMATION_GUIDE` — ACT → OBSERVE → AUDIT, source-of-truth
+hierarchy, L0–L3 depth levels, judgment pass on every screen.
+
+---
+
+## 1. Top-line verdict
+
+**Launch-ready for the declared scope: a public, read-only evidence site plus a
+refusal ledger on Monad testnet, and a Cleanverse A-Token issued and minted on Base
+Sepolia.** Every public page has been visited at two viewports and screenshotted,
+every interactive control has been driven and its outcome asserted, and the money
+path has been exercised with real transactions from three wallets.
+
+Not signed off: anything implying mainnet, and the four items in §5.
+
+## 2. Evidence table
+
+| Surface | Depth | Status | Proof |
+|---|---|---|---|
+| Refusal-ledger reader (`/`) | L3 | GREEN | Loads 8 live decisions on arrival; `qa/shots/01-index-live-arrival.png` |
+| Refusal recorded on chain | L3 | GREEN | `0x10bd1f68…4c8f80a9` status `0x1`, ledger record 5, selector `0x52464e01` |
+| Multi-wallet desk calls | L3 | GREEN | 5 tx, 3 wallets, all `0x1` — `qa/end-to-end-transactions.md` |
+| A-Token issued (CVA) | L3 | GREEN | `0xf885f753…4dbE29B` Base Sepolia, apply `ISSUED` |
+| A-Token minted | L3 | GREEN | `0x78254411…f93d5138`, totalSupply `1000000`, holder credentialed |
+| `MINTER_ROLE` granted | L3 | GREEN | `0x0098b1cb…140cb9d8`, `hasRole` → true |
+| The Register (`/register/`) | L2 | GREEN | Filters 317→283→34, search 317→6, sort reorders + reverses, tooltip opens |
+| 317 token evidence pages | L0+ | GREEN | All visited ×2 viewports, screenshotted, audited |
+| 317 audit records | L1 | GREEN | All fetched, parsed, `findings_sha256` present |
+| Summary / history / vectors / methodology | L0+ | GREEN | Visited, audited, screenshotted |
+| Proof deck | L0+ | GREEN | Contrast fixed to AA in both themes |
+| Keyboard-only operation | L2 | GREEN | Load reachable in 6 tabs, Enter fires it, focus ring visible |
+| Offline degradation | L2 | GREEN | Reports a connection problem, never an empty ledger |
+| Demo film | — | GREEN | 7 scenes, 106s, every scene asserts before it films |
+
+**Totals:** 324 unit tests · 143 acceptance checks · 102 Foundry tests (77 mock, 25
+forked against live Cleanverse) · 56 judge checks · 648 page-viewport visits · 32
+visual-QA screenshots · 0 defects outstanding.
+
+## 3. Findings
+
+### BLOCKER — fixed
+
+**B1. The flagship feature was broken for every visitor but us.** `ui/index.html`
+shipped with `rpc = http://127.0.0.1:8546` and a `RefusalLedger` address that was
+never deployed. A visitor's first click reached *their own* localhost, failed, and the
+table read "No decisions recorded" — an unanswered question presented as an answer, on
+the one project whose thesis is that those differ. Every page returned 200 and visual
+QA passed 32 screenshots throughout. *Fix:* public Monad RPC, the deployed ledger, and
+auto-load on arrival.
+
+### HIGH — fixed
+
+**H1. Twenty-nine low-contrast text runs on the proof deck**, worst 2.43:1 against a
+4.5 requirement — `#9CA3AF` on small labels and `#059669` on small green text. The
+deck checker could not see them; it checks the slide deck, a different artifact.
+*Fix:* `--fog-text` / `--cipher-text`, the AA-safe pair. Now 0 in both themes at both
+widths.
+
+**H2. "618 checks passing"** on the proof deck, when 618 counts check *executions* —
+the forked run re-executes ten tests the local run skips and one runs in both.
+`gate_totals.py` carried a comment warning that this exact phrasing would overstate,
+and the page was doing it. *Fix:* relabelled to "check executions".
+
+**H3. The demo film did not exist**, and the tool that builds it had six scenes, none
+of which opened the product's own front page. *Fix:* scene 00 is the live ledger, and
+it asserts a translated refusal is on screen before it records.
+
+### MED — fixed
+
+**M1. Both connect fields were truncated** — `https://testnet-rpc.m` and
+`0x85D4fb97f61756c1934`. The values a visitor needs in order to trust the page were
+the values being clipped. *Fix:* fields flex with the row; the address drops to 11px
+below 520px so all 42 characters fit.
+
+**M2. Inline explorer links at 16px** on the proof deck. Not a violation — WCAG 2.5.8
+exempts targets constrained by line-height — but padding was added for touch anyway.
+
+### Open — not fixed
+
+**O1. Stage 1 is empty across the whole register, including our own token.** Credential
+*substance* needs an identity registry and no deployed A-Token exposes one. Honest, and
+stated on the page.
+
+**O2. `CvaDesk` is not wired to our A-Token.** The A-Token is on Base Sepolia;
+`CvaDesk` is deployed on Monad. Cross-chain wiring is not built.
+
+**O3. No A-Token on Monad.** Three attempts, all `ISSUE_FAILED`, cause established as
+Cleanverse's: their issuer sends exactly 300,000 gas where `eth_estimateGas` returns
+506,422, and the identical calldata succeeds at 600,000. Two other teams' tokens failed
+identically. Not ours to fix.
+
+## 4. Harness bugs vs product flaws
+
+Kept separate, because a broken test that gets reported as a product defect is a lie in
+the other direction. **Four of the first eight failures were mine, not the product's:**
+
+| Reported as | Actually |
+|---|---|
+| "Filters do not work" (317/317/317) | The test counted hidden rows. Filtering sets `display:none`. Product correct — 317/283/34. |
+| "Tooltip does not open" | The test searched by class; the bubble is `#tip` with a `data-on` attribute. Product correct. |
+| "Two undersized tap targets" | Inline links constrained by line-height, explicitly exempt under WCAG 2.5.8. Product correct. |
+| "Refusals recorded as mechanical, expected compliance" | `TransferDesk._classify` does that deliberately: a sender with no tokens would fail whatever their credential said, so counting it as a gate refusal would manufacture a false claim. **The contract was more careful than the prediction.** |
+
+## 5. Out of scope / not signed off
+
+1. **Chromium only.** No Firefox, no Safari, no real device. Cross-browser is untested.
+2. **No axe-core / Lighthouse run.** Contrast, focus order, tap targets and keyboard
+   reachability were checked directly; the full a11y and performance audits were not.
+3. **Mainnet.** Nothing here is a claim about a mainnet deployment.
+4. **A compliance-refused `send()` from a wallet we control** is unreachable: it needs a
+   sender holding the asset *and* lacking a valid credential, and the asset can only be
+   issued to credentialed addresses. `attest()` is the honest route and ledger record 5
+   is the evidence.
+
+## 6. Reproduce
+
+```bash
+python qa/judge.py           # 56 checks, drives the live product
+python qa/every_page.py      # 648 page-viewport visits, all 317 audit records
+python qa/contact_sheet.py   # tile the screenshots so a human can review them
+bash run.sh test             # the whole gate
+```
