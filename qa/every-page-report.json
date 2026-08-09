@@ -1,5 +1,5 @@
 {
-  "visited": 648,
+  "visited": 82,
   "findings": [],
   "variants": {
     "scope=in|stage=Stage 0|fab=True|holder=yes|impl=erc1967-proxy|chain=monad|refusals=no": 17,

@@ -1,0 +1,58 @@
+[
+  {
+    "chain": "Monad",
+    "what": "issue 1,000,000 to a tier-20 credentialed holder",
+    "hash": "0x0e3dfbd0ece3be1bf607b0d567151e356c6f8ec0ca3f3f64a1783eeabd7298b8",
+    "status": "0x1",
+    "block": 52088835
+  },
+  {
+    "chain": "Monad",
+    "what": "attest a PERMITTED pair (positive control)",
+    "hash": "0x91f7eb8952f2c6baa38491beaaae178c929929244cd2effe655008b778e72ba3",
+    "status": "0x1",
+    "block": 52088840
+  },
+  {
+    "chain": "Monad",
+    "what": "attest credentialed -> uncredentialed: REFUSED, recorded",
+    "hash": "0x10bd1f68842fedb153febb8cd3b1329905d07d7956484988ec2199804c8f80a9",
+    "status": "0x1",
+    "block": 52088846
+  },
+  {
+    "chain": "Monad",
+    "what": "wallet B send() through the desk",
+    "hash": "0xcead2c62e35c35a9597c5c7e5b707c32ae0b37bd6c644a0fc7ce61000e91949d",
+    "status": "0x1",
+    "block": 52088852
+  },
+  {
+    "chain": "Monad",
+    "what": "wallet C send() through the desk",
+    "hash": "0xe7fc30191b47579d31d4f2886adbc0244f4a74cccd62cf5314d2f06896aaf8b1",
+    "status": "0x1",
+    "block": 52088855
+  },
+  {
+    "chain": "Base",
+    "what": "A-Token PVRWB issued by Cleanverse",
+    "hash": "0xc2b45fa947122af11c2626979a061f2e511cdaf6ecda2218dc3781eac5cc21bd",
+    "status": "0x1",
+    "block": 45215705
+  },
+  {
+    "chain": "Base",
+    "what": "grantRole(MINTER_ROLE, admin)",
+    "hash": "0x0098b1cb01bab2a2a601d942248f1a8d84b0e2126310863abd13fb71140cb9d8",
+    "status": "0x1",
+    "block": 45240179
+  },
+  {
+    "chain": "Base",
+    "what": "mint 1.000000 PVRWB to a credentialed holder",
+    "hash": "0x78254411879cc09ba2682f28269f9cec98d231e8e66a2eefccb5e956f93d5138",
+    "status": "0x1",
+    "block": 45240184
+  }
+]

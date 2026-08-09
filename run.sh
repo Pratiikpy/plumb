@@ -429,6 +429,12 @@ cmd_register_publish(){
   say "rebuilding the proof deck from register.json and the gate totals"
   $PY proof/build.py >/dev/null || return 1
 
+  # "Every flow, proven" — the page that replaces the video. It re-reads every
+  # transaction receipt from chain and refuses to build if one is missing or is not
+  # status 0x1, so it cannot publish a claim it could not verify a moment earlier.
+  say "rebuilding the flow-proof page and re-confirming every receipt"
+  $PY proof/build_flows.py >/dev/null || return 1
+
   say "syncing register into the deployed tree"
   rm -rf ui/register
   cp -r register/site ui/register

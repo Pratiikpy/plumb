@@ -14,6 +14,7 @@ Built for **Cleanverse Build: Trusted Assets** (Monad Foundation), **Track 1 —
 | One-page summary | **https://plumb.vercel.app/register/summary** |
 | History (the archive) | **https://plumb.vercel.app/register/history** |
 | The ruler, graded | **https://plumb.vercel.app/register/vectors** |
+| **Every flow, proven** | **https://plumb.vercel.app/proof** — screenshots of the product working end to end, with the transactions that back them. Replaces the video. |
 | Proof deck | **https://plumb.vercel.app/proof-deck** |
 | Methodology | **https://plumb.vercel.app/register/methodology** |
 | Demo film | [`brand/demo/plumb-demo.mp4`](brand/demo/plumb-demo.mp4) — 95s, 12.7 MB, every scene asserts against the live site before it records |

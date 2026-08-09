@@ -43,7 +43,7 @@ ROOT = os.path.dirname(HERE)
 LIVE = "https://plumb.vercel.app"
 
 HAND_BUILT = ["/", "/register/", "/register/summary", "/register/history",
-              "/register/vectors", "/register/methodology", "/proof-deck"]
+              "/register/vectors", "/register/methodology", "/proof-deck", "/proof"]
 
 AUDIT_JS = r"""
 () => {

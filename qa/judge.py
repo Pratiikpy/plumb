@@ -235,8 +235,11 @@ def walk_pages(pg, base, rep, shots):
         ("/proof-deck", ["Plumb", "refused"]),
     ]
     for path, expect in pages:
-        pg.goto(base + path, wait_until="networkidle")
-        pg.wait_for_timeout(600)
+        # domcontentloaded, not networkidle. A page carrying lazy-loaded screenshots
+        # may never go idle, and the run died on a 30s timeout at /proof-deck rather
+        # than reporting anything about the page.
+        pg.goto(base + path, wait_until="domcontentloaded", timeout=60000)
+        pg.wait_for_timeout(1200)
         txt = (pg.inner_text("body") or "")
         hit = [w for w in expect if w.lower() in txt.lower()]
         rep.check(path, "loads with its expected content", len(hit) > 0,
