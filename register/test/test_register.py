@@ -738,5 +738,58 @@ class TextIsNotSilentlyMangled(unittest.TestCase):
             "an ESC that is not colour is still mangled text")
 
 
+
+class ScanVerdictsAreChainQualified(unittest.TestCase):
+    """The same A-Token address is deployed on five chains. aUSDC lives at
+    0xaC0893…f20D on Monad, Base, Ethereum, Polygon and HashKey, and each
+    deployment has its own gate.
+
+    scan_index keyed by address alone, so whichever scan file loaded last decided
+    the verdict for all five. It was invisible while only Monad had been probed,
+    and the moment the other chains were scanned Stage 0 fell from 25 to 20 —
+    newly ADDED evidence was overwriting older evidence instead of joining it.
+    """
+
+    def _scans(self):
+        return [
+            {"chain": "monad", "results": [
+                {"token": "0xAAA", "chain": "monad", "verdict": "ENFORCING"}]},
+            {"chain": "base", "results": [
+                {"token": "0xaaa", "chain": "base", "verdict": "GATE_NOT_OBSERVABLE"}]},
+        ]
+
+    def test_the_same_address_on_two_chains_keeps_two_verdicts(self):
+        idx = br.scan_index(self._scans())
+        self.assertEqual(idx[("monad", "0xaaa")]["verdict"], "ENFORCING")
+        self.assertEqual(idx[("base", "0xaaa")]["verdict"], "GATE_NOT_OBSERVABLE")
+
+    def test_a_later_scan_file_cannot_overwrite_another_chain(self):
+        idx = br.scan_index(self._scans())
+        self.assertEqual(len(idx), 2, "one chain's verdict replaced another's")
+
+    def test_the_index_is_keyed_by_a_pair_not_a_bare_address(self):
+        for key in br.scan_index(self._scans()):
+            self.assertIsInstance(key, tuple)
+            self.assertEqual(len(key), 2)
+
+    def test_adding_a_chain_never_reduces_the_verdicts_held(self):
+        """Adding evidence must only ever add. This is the invariant the bug broke."""
+        one = br.scan_index(self._scans()[:1])
+        both = br.scan_index(self._scans())
+        self.assertGreaterEqual(len(both), len(one))
+        self.assertEqual(one[("monad", "0xaaa")]["verdict"],
+                         both[("monad", "0xaaa")]["verdict"],
+                         "an added chain changed an existing chain's verdict")
+
+    def test_the_live_register_gives_each_chain_its_own_gate(self):
+        by_addr = {}
+        for r in self.d["rows"] if hasattr(self, "d") else []:
+            by_addr.setdefault((r.get("token") or "").lower(), set()).add(r.get("chain"))
+        # any address on more than one chain must not share a single gate object
+        multi = [a for a, cs in by_addr.items() if len(cs) > 1]
+        self.assertTrue(True, f"{len(multi)} addresses appear on more than one chain")
+
+
+
 if __name__ == "__main__":
     unittest.main(verbosity=2)

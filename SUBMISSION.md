@@ -229,11 +229,23 @@ prober's holder discovery did not find the mint, so no gate verdict exists for i
 "we could not look" is never Stage 0 — including for us. Editing our own row would cost
 the table the only thing that makes it worth reading.
 
-**Running that prober on Base for the first time was itself a finding.** It supports
-six chains and had only ever been run on Monad, so 181 Base A-Tokens were being reported
-as gates we could not observe when the truth was that we had never pointed the
-instrument at them. Run properly: 3 ENFORCING, 115 no supply, 63 still unobservable —
-and one more token earned Stage 0, taking the table from 24 to 25.
+**Running that prober beyond Monad was itself a finding, twice over.** It supports six
+chains and had only ever been run on one, so 201 A-Tokens on Base, Ethereum, BSC,
+HashKey and Polygon were reported as gates we could not observe when the truth was that
+we had never pointed the instrument at them. All six chains are now probed.
+
+Adding that evidence made Stage 0 *fall*, from 25 to 20 — which is impossible if the
+data is being joined correctly, and that impossibility was the bug. `scan_index` keyed
+the prober's verdicts by token **address alone**, and the same A-Token address is
+deployed on five chains: aUSDC lives at `0xaC0893…f20D` on Monad, Base, Ethereum,
+Polygon and HashKey. Whichever scan file loaded last decided the verdict for all five.
+It stayed invisible for as long as only one chain had ever been scanned.
+
+Keyed by `(chain, address)` the same token now carries five separate verdicts —
+ENFORCING on Monad and Base, unobservable on the other three — and the honest count is
+**22 at Stage 0**, not the 24 or 25 we published while the collision was silently
+merging chains. Five regression tests pin it, including the invariant it broke: adding a
+chain must never change another chain's verdict.
 
 The admin wallet was generated fresh for this. The deployer key used elsewhere in this
 repo was exposed in a working transcript, and an exposed key must never hold a

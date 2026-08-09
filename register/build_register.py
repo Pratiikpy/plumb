@@ -187,13 +187,24 @@ def load_sources():
 
 
 def scan_index(scans):
-    """token(lower) -> the prober's verdict about whether its gate fires."""
+    """(chain, token) -> the prober's verdict about whether its gate fires.
+
+    Keyed by chain AND address. Keying by address alone silently merged the same
+    A-Token deployed on several chains — aUSDC lives at 0xaC0893…f20D on both Monad
+    and Base — so whichever scan file loaded last decided the verdict for both.
+
+    It stayed invisible while only Monad had ever been probed. The moment the other
+    five chains were scanned, Stage 0 fell from 25 to 20: newly added evidence was
+    overwriting older evidence rather than joining it. Adding data must never demote
+    a token, and when it does the index is wrong, not the data.
+    """
     idx = {}
     for d in scans:
         for r in d.get("results", []):
             t = (r.get("token") or "").lower()
+            c = (r.get("chain") or d.get("chain") or "").lower()
             if t:
-                idx[t] = r
+                idx[(c, t)] = r
     return idx
 
 
@@ -306,7 +317,9 @@ def main(argv=None) -> int:
         for r in d.get("results", []):
             tok = (r.get("token") or "").lower()
             in_scope = r.get("category") == "atoken"
-            sc = scans.get(tok)
+            # Chain-qualified: see scan_index. A bare address lookup here would
+            # reintroduce the cross-chain collision the index was fixed to prevent.
+            sc = scans.get(((chain or "").lower(), tok))
             ass = assess(tok, r, sc, disclosure_known=False)
             st = stage_of(ass) if in_scope else {
                 "stage": None, "label": "Out of scope", "blocked_at": None,

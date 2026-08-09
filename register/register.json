@@ -1,5 +1,5 @@
 {
-  "generated": "2026-08-09T04:46:34Z",
+  "generated": "2026-08-09T04:55:22Z",
   "chains": [
     "base",
     "bsc",
@@ -64,8 +64,8 @@
   "implementations": 70,
   "implementation_unknown": 0,
   "by_stage": {
-    "Stage 0": 25,
-    "No stage": 258
+    "Stage 0": 22,
+    "No stage": 261
   },
   "ladder": {
     "0": {
@@ -1157,152 +1157,6 @@
     {
       "token": "0xaC0893567D43C3E7e6e35a72803df05416C1f20D",
       "symbol": "ausdc",
-      "chain": "ethereum",
-      "network": "Ethereum Sepolia",
-      "in_scope": true,
-      "stage": {
-        "stage": 0,
-        "label": "Stage 0",
-        "blocked_at": 1,
-        "blocking": [
-          {
-            "key": "checks_substance",
-            "question": "Is the credential checked for substance \u2014 KYC, expiry \u2014 not just existence?",
-            "answer": "no"
-          },
-          {
-            "key": "disclosure_stated",
-            "question": "Are the insolvency waterfall and price basis stated on-chain?",
-            "answer": "unknown"
-          }
-        ],
-        "why_no_stage": null
-      },
-      "implementation": {
-        "id": "78bdd43dfea44d28",
-        "kind": "erc1967-proxy",
-        "siblings": null,
-        "size": 122
-      },
-      "conformance": {
-        "verdict": "NON_CONFORMANT",
-        "passed": 6,
-        "failed": 10,
-        "not_observable": 11,
-        "not_applicable": 0,
-        "failed_ids": [
-          "IFACE-IDENTITY-REGISTRY",
-          "IFACE-COMPLIANCE",
-          "IFACE-PAUSED",
-          "IFACE-IS-FROZEN",
-          "IFACE-FROZEN-TOKENS",
-          "IFACE-ONCHAINID",
-          "IFACE-VERSION",
-          "IFACE-OWNER",
-          "IFACE-IS-AGENT",
-          "CTRL-POSITIVE"
-        ]
-      },
-      "gate": {
-        "verdict": "ENFORCING",
-        "known": true
-      },
-      "identity_registry": null,
-      "compliance": null,
-      "provenance": {
-        "fabricated_balance": false,
-        "notes": [],
-        "holder": "0x888895E314BF33CEeBCF5320279061aed3a5E2bd",
-        "receiver": null
-      },
-      "assessment": {
-        "erc20_answers": true,
-        "gate_observable": true,
-        "unobservable_because": null,
-        "refuses_uncredentialed": true,
-        "checks_substance": false,
-        "disclosure_stated": null,
-        "refusals_durable": null,
-        "exit_exists": null,
-        "no_seizure": null
-      }
-    },
-    {
-      "token": "0xaC0893567D43C3E7e6e35a72803df05416C1f20D",
-      "symbol": "ausdc",
-      "chain": "hashkey",
-      "network": "HashKey Chain Testnet",
-      "in_scope": true,
-      "stage": {
-        "stage": 0,
-        "label": "Stage 0",
-        "blocked_at": 1,
-        "blocking": [
-          {
-            "key": "checks_substance",
-            "question": "Is the credential checked for substance \u2014 KYC, expiry \u2014 not just existence?",
-            "answer": "no"
-          },
-          {
-            "key": "disclosure_stated",
-            "question": "Are the insolvency waterfall and price basis stated on-chain?",
-            "answer": "unknown"
-          }
-        ],
-        "why_no_stage": null
-      },
-      "implementation": {
-        "id": "78bdd43dfea44d28",
-        "kind": "erc1967-proxy",
-        "siblings": 2,
-        "size": 122
-      },
-      "conformance": {
-        "verdict": "NON_CONFORMANT",
-        "passed": 6,
-        "failed": 10,
-        "not_observable": 11,
-        "not_applicable": 0,
-        "failed_ids": [
-          "IFACE-IDENTITY-REGISTRY",
-          "IFACE-COMPLIANCE",
-          "IFACE-PAUSED",
-          "IFACE-IS-FROZEN",
-          "IFACE-FROZEN-TOKENS",
-          "IFACE-ONCHAINID",
-          "IFACE-VERSION",
-          "IFACE-OWNER",
-          "IFACE-IS-AGENT",
-          "CTRL-POSITIVE"
-        ]
-      },
-      "gate": {
-        "verdict": "ENFORCING",
-        "known": true
-      },
-      "identity_registry": null,
-      "compliance": null,
-      "provenance": {
-        "fabricated_balance": false,
-        "notes": [],
-        "holder": "0x888895E314BF33CEeBCF5320279061aed3a5E2bd",
-        "receiver": null
-      },
-      "assessment": {
-        "erc20_answers": true,
-        "gate_observable": true,
-        "unobservable_because": null,
-        "refuses_uncredentialed": true,
-        "checks_substance": false,
-        "disclosure_stated": null,
-        "refusals_durable": null,
-        "exit_exists": null,
-        "no_seizure": null
-      }
-    },
-    {
-      "token": "0xaC0893567D43C3E7e6e35a72803df05416C1f20D",
-      "symbol": "ausdc",
       "chain": "monad",
       "network": "Monad Testnet",
       "in_scope": true,
@@ -1359,79 +1213,6 @@
         "notes": [],
         "holder": "0x03681955065AF6EA51660dd63e7634fd0dE4d0a8",
         "receiver": "0xBe58C5eE13bE6a4aD8C9735c10a2967ED528CfBB"
-      },
-      "assessment": {
-        "erc20_answers": true,
-        "gate_observable": true,
-        "unobservable_because": null,
-        "refuses_uncredentialed": true,
-        "checks_substance": false,
-        "disclosure_stated": null,
-        "refusals_durable": null,
-        "exit_exists": null,
-        "no_seizure": null
-      }
-    },
-    {
-      "token": "0xaC0893567D43C3E7e6e35a72803df05416C1f20D",
-      "symbol": "ausdc",
-      "chain": "polygon",
-      "network": "Polygon Amoy",
-      "in_scope": true,
-      "stage": {
-        "stage": 0,
-        "label": "Stage 0",
-        "blocked_at": 1,
-        "blocking": [
-          {
-            "key": "checks_substance",
-            "question": "Is the credential checked for substance \u2014 KYC, expiry \u2014 not just existence?",
-            "answer": "no"
-          },
-          {
-            "key": "disclosure_stated",
-            "question": "Are the insolvency waterfall and price basis stated on-chain?",
-            "answer": "unknown"
-          }
-        ],
-        "why_no_stage": null
-      },
-      "implementation": {
-        "id": "78bdd43dfea44d28",
-        "kind": "erc1967-proxy",
-        "siblings": 2,
-        "size": 122
-      },
-      "conformance": {
-        "verdict": "NON_CONFORMANT",
-        "passed": 6,
-        "failed": 10,
-        "not_observable": 11,
-        "not_applicable": 0,
-        "failed_ids": [
-          "IFACE-IDENTITY-REGISTRY",
-          "IFACE-COMPLIANCE",
-          "IFACE-PAUSED",
-          "IFACE-IS-FROZEN",
-          "IFACE-FROZEN-TOKENS",
-          "IFACE-ONCHAINID",
-          "IFACE-VERSION",
-          "IFACE-OWNER",
-          "IFACE-IS-AGENT",
-          "CTRL-POSITIVE"
-        ]
-      },
-      "gate": {
-        "verdict": "ENFORCING",
-        "known": true
-      },
-      "identity_registry": null,
-      "compliance": null,
-      "provenance": {
-        "fabricated_balance": false,
-        "notes": [],
-        "holder": "0x888895E314BF33CEeBCF5320279061aed3a5E2bd",
-        "receiver": null
       },
       "assessment": {
         "erc20_answers": true,
@@ -2527,8 +2308,8 @@
         ]
       },
       "gate": {
-        "verdict": null,
-        "known": false
+        "verdict": "GATE_NOT_OBSERVABLE",
+        "known": true
       },
       "identity_registry": null,
       "compliance": null,
@@ -4425,8 +4206,8 @@
         ]
       },
       "gate": {
-        "verdict": null,
-        "known": false
+        "verdict": "NO_SUPPLY",
+        "known": true
       },
       "identity_registry": null,
       "compliance": null,
@@ -4439,7 +4220,7 @@
       "assessment": {
         "erc20_answers": true,
         "gate_observable": null,
-        "unobservable_because": "no_credentialed_holder_known",
+        "unobservable_because": "no_supply",
         "refuses_uncredentialed": null,
         "checks_substance": false,
         "disclosure_stated": null,
@@ -5933,8 +5714,8 @@
         ]
       },
       "gate": {
-        "verdict": null,
-        "known": false
+        "verdict": "NO_SUPPLY",
+        "known": true
       },
       "identity_registry": null,
       "compliance": null,
@@ -5947,7 +5728,7 @@
       "assessment": {
         "erc20_answers": true,
         "gate_observable": null,
-        "unobservable_because": "no_credentialed_holder_known",
+        "unobservable_because": "no_supply",
         "refuses_uncredentialed": null,
         "checks_substance": false,
         "disclosure_stated": null,
@@ -6000,8 +5781,8 @@
         ]
       },
       "gate": {
-        "verdict": null,
-        "known": false
+        "verdict": "NO_SUPPLY",
+        "known": true
       },
       "identity_registry": null,
       "compliance": null,
@@ -6014,7 +5795,7 @@
       "assessment": {
         "erc20_answers": true,
         "gate_observable": null,
-        "unobservable_because": "no_credentialed_holder_known",
+        "unobservable_because": "no_supply",
         "refuses_uncredentialed": null,
         "checks_substance": false,
         "disclosure_stated": null,
@@ -6067,8 +5848,8 @@
         ]
       },
       "gate": {
-        "verdict": null,
-        "known": false
+        "verdict": "NO_SUPPLY",
+        "known": true
       },
       "identity_registry": null,
       "compliance": null,
@@ -6081,7 +5862,7 @@
       "assessment": {
         "erc20_answers": true,
         "gate_observable": null,
-        "unobservable_because": "no_credentialed_holder_known",
+        "unobservable_because": "no_supply",
         "refuses_uncredentialed": null,
         "checks_substance": false,
         "disclosure_stated": null,
@@ -6340,8 +6121,8 @@
         ]
       },
       "gate": {
-        "verdict": null,
-        "known": false
+        "verdict": "GATE_NOT_OBSERVABLE",
+        "known": true
       },
       "identity_registry": null,
       "compliance": null,
@@ -10904,8 +10685,8 @@
         ]
       },
       "gate": {
-        "verdict": null,
-        "known": false
+        "verdict": "NO_SUPPLY",
+        "known": true
       },
       "identity_registry": null,
       "compliance": null,
@@ -10918,7 +10699,7 @@
       "assessment": {
         "erc20_answers": true,
         "gate_observable": null,
-        "unobservable_because": "no_credentialed_holder_known",
+        "unobservable_because": "no_supply",
         "refuses_uncredentialed": null,
         "checks_substance": false,
         "disclosure_stated": null,
@@ -17228,8 +17009,8 @@
         ]
       },
       "gate": {
-        "verdict": null,
-        "known": false
+        "verdict": "NO_SUPPLY",
+        "known": true
       },
       "identity_registry": null,
       "compliance": null,
@@ -17242,7 +17023,7 @@
       "assessment": {
         "erc20_answers": true,
         "gate_observable": null,
-        "unobservable_because": "no_credentialed_holder_known",
+        "unobservable_because": "no_supply",
         "refuses_uncredentialed": null,
         "checks_substance": false,
         "disclosure_stated": null,
@@ -17564,8 +17345,212 @@
         ]
       },
       "gate": {
-        "verdict": null,
-        "known": false
+        "verdict": "GATE_NOT_OBSERVABLE",
+        "known": true
+      },
+      "identity_registry": null,
+      "compliance": null,
+      "provenance": {
+        "fabricated_balance": false,
+        "notes": [],
+        "holder": "0x888895E314BF33CEeBCF5320279061aed3a5E2bd",
+        "receiver": null
+      },
+      "assessment": {
+        "erc20_answers": true,
+        "gate_observable": null,
+        "unobservable_because": "gate_not_reachable",
+        "refuses_uncredentialed": true,
+        "checks_substance": false,
+        "disclosure_stated": null,
+        "refusals_durable": null,
+        "exit_exists": null,
+        "no_seizure": null
+      }
+    },
+    {
+      "token": "0xaC0893567D43C3E7e6e35a72803df05416C1f20D",
+      "symbol": "ausdc",
+      "chain": "ethereum",
+      "network": "Ethereum Sepolia",
+      "in_scope": true,
+      "stage": {
+        "stage": null,
+        "label": "No stage",
+        "blocked_at": 0,
+        "blocking": [
+          {
+            "key": "gate_observable",
+            "question": "Can a stranger observe this token's transfer gate reach a decision?",
+            "answer": "unknown"
+          }
+        ],
+        "why_no_stage": "The gate could not be observed, so no grade is defensible. This is a statement about our access, not a failure by the token."
+      },
+      "implementation": {
+        "id": "78bdd43dfea44d28",
+        "kind": "erc1967-proxy",
+        "siblings": null,
+        "size": 122
+      },
+      "conformance": {
+        "verdict": "NON_CONFORMANT",
+        "passed": 6,
+        "failed": 10,
+        "not_observable": 11,
+        "not_applicable": 0,
+        "failed_ids": [
+          "IFACE-IDENTITY-REGISTRY",
+          "IFACE-COMPLIANCE",
+          "IFACE-PAUSED",
+          "IFACE-IS-FROZEN",
+          "IFACE-FROZEN-TOKENS",
+          "IFACE-ONCHAINID",
+          "IFACE-VERSION",
+          "IFACE-OWNER",
+          "IFACE-IS-AGENT",
+          "CTRL-POSITIVE"
+        ]
+      },
+      "gate": {
+        "verdict": "GATE_NOT_OBSERVABLE",
+        "known": true
+      },
+      "identity_registry": null,
+      "compliance": null,
+      "provenance": {
+        "fabricated_balance": false,
+        "notes": [],
+        "holder": "0x888895E314BF33CEeBCF5320279061aed3a5E2bd",
+        "receiver": null
+      },
+      "assessment": {
+        "erc20_answers": true,
+        "gate_observable": null,
+        "unobservable_because": "gate_not_reachable",
+        "refuses_uncredentialed": true,
+        "checks_substance": false,
+        "disclosure_stated": null,
+        "refusals_durable": null,
+        "exit_exists": null,
+        "no_seizure": null
+      }
+    },
+    {
+      "token": "0xaC0893567D43C3E7e6e35a72803df05416C1f20D",
+      "symbol": "ausdc",
+      "chain": "hashkey",
+      "network": "HashKey Chain Testnet",
+      "in_scope": true,
+      "stage": {
+        "stage": null,
+        "label": "No stage",
+        "blocked_at": 0,
+        "blocking": [
+          {
+            "key": "gate_observable",
+            "question": "Can a stranger observe this token's transfer gate reach a decision?",
+            "answer": "unknown"
+          }
+        ],
+        "why_no_stage": "The gate could not be observed, so no grade is defensible. This is a statement about our access, not a failure by the token."
+      },
+      "implementation": {
+        "id": "78bdd43dfea44d28",
+        "kind": "erc1967-proxy",
+        "siblings": 2,
+        "size": 122
+      },
+      "conformance": {
+        "verdict": "NON_CONFORMANT",
+        "passed": 6,
+        "failed": 10,
+        "not_observable": 11,
+        "not_applicable": 0,
+        "failed_ids": [
+          "IFACE-IDENTITY-REGISTRY",
+          "IFACE-COMPLIANCE",
+          "IFACE-PAUSED",
+          "IFACE-IS-FROZEN",
+          "IFACE-FROZEN-TOKENS",
+          "IFACE-ONCHAINID",
+          "IFACE-VERSION",
+          "IFACE-OWNER",
+          "IFACE-IS-AGENT",
+          "CTRL-POSITIVE"
+        ]
+      },
+      "gate": {
+        "verdict": "GATE_NOT_OBSERVABLE",
+        "known": true
+      },
+      "identity_registry": null,
+      "compliance": null,
+      "provenance": {
+        "fabricated_balance": false,
+        "notes": [],
+        "holder": "0x888895E314BF33CEeBCF5320279061aed3a5E2bd",
+        "receiver": null
+      },
+      "assessment": {
+        "erc20_answers": true,
+        "gate_observable": null,
+        "unobservable_because": "gate_not_reachable",
+        "refuses_uncredentialed": true,
+        "checks_substance": false,
+        "disclosure_stated": null,
+        "refusals_durable": null,
+        "exit_exists": null,
+        "no_seizure": null
+      }
+    },
+    {
+      "token": "0xaC0893567D43C3E7e6e35a72803df05416C1f20D",
+      "symbol": "ausdc",
+      "chain": "polygon",
+      "network": "Polygon Amoy",
+      "in_scope": true,
+      "stage": {
+        "stage": null,
+        "label": "No stage",
+        "blocked_at": 0,
+        "blocking": [
+          {
+            "key": "gate_observable",
+            "question": "Can a stranger observe this token's transfer gate reach a decision?",
+            "answer": "unknown"
+          }
+        ],
+        "why_no_stage": "The gate could not be observed, so no grade is defensible. This is a statement about our access, not a failure by the token."
+      },
+      "implementation": {
+        "id": "78bdd43dfea44d28",
+        "kind": "erc1967-proxy",
+        "siblings": 2,
+        "size": 122
+      },
+      "conformance": {
+        "verdict": "NON_CONFORMANT",
+        "passed": 6,
+        "failed": 10,
+        "not_observable": 11,
+        "not_applicable": 0,
+        "failed_ids": [
+          "IFACE-IDENTITY-REGISTRY",
+          "IFACE-COMPLIANCE",
+          "IFACE-PAUSED",
+          "IFACE-IS-FROZEN",
+          "IFACE-FROZEN-TOKENS",
+          "IFACE-ONCHAINID",
+          "IFACE-VERSION",
+          "IFACE-OWNER",
+          "IFACE-IS-AGENT",
+          "CTRL-POSITIVE"
+        ]
+      },
+      "gate": {
+        "verdict": "GATE_NOT_OBSERVABLE",
+        "known": true
       },
       "identity_registry": null,
       "compliance": null,
@@ -17631,8 +17616,8 @@
         ]
       },
       "gate": {
-        "verdict": null,
-        "known": false
+        "verdict": "GATE_NOT_OBSERVABLE",
+        "known": true
       },
       "identity_registry": null,
       "compliance": null,
@@ -17698,8 +17683,8 @@
         ]
       },
       "gate": {
-        "verdict": null,
-        "known": false
+        "verdict": "GATE_NOT_OBSERVABLE",
+        "known": true
       },
       "identity_registry": null,
       "compliance": null,
@@ -17766,8 +17751,8 @@
         ]
       },
       "gate": {
-        "verdict": null,
-        "known": false
+        "verdict": "GATE_NOT_OBSERVABLE",
+        "known": true
       },
       "identity_registry": null,
       "compliance": null,
@@ -17833,8 +17818,8 @@
         ]
       },
       "gate": {
-        "verdict": null,
-        "known": false
+        "verdict": "NO_SUPPLY",
+        "known": true
       },
       "identity_registry": null,
       "compliance": null,
@@ -17847,7 +17832,7 @@
       "assessment": {
         "erc20_answers": true,
         "gate_observable": null,
-        "unobservable_because": "no_credentialed_holder_known",
+        "unobservable_because": "no_supply",
         "refuses_uncredentialed": null,
         "checks_substance": false,
         "disclosure_stated": null,
@@ -17900,8 +17885,8 @@
         ]
       },
       "gate": {
-        "verdict": null,
-        "known": false
+        "verdict": "NO_SUPPLY",
+        "known": true
       },
       "identity_registry": null,
       "compliance": null,
@@ -17914,7 +17899,7 @@
       "assessment": {
         "erc20_answers": true,
         "gate_observable": null,
-        "unobservable_because": "no_credentialed_holder_known",
+        "unobservable_because": "no_supply",
         "refuses_uncredentialed": null,
         "checks_substance": false,
         "disclosure_stated": null,
@@ -18997,8 +18982,8 @@
         ]
       },
       "gate": {
-        "verdict": null,
-        "known": false
+        "verdict": "NO_SUPPLY",
+        "known": true
       },
       "identity_registry": null,
       "compliance": null,
@@ -19011,7 +18996,7 @@
       "assessment": {
         "erc20_answers": true,
         "gate_observable": null,
-        "unobservable_because": "no_credentialed_holder_known",
+        "unobservable_because": "no_supply",
         "refuses_uncredentialed": null,
         "checks_substance": false,
         "disclosure_stated": null,

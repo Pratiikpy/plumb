@@ -15,6 +15,10 @@ Built for **Cleanverse Build: Trusted Assets** (Monad Foundation), **Track 1 —
 | History (the archive) | **https://plumb.vercel.app/register/history** |
 | The ruler, graded | **https://plumb.vercel.app/register/vectors** |
 | Proof deck | **https://plumb.vercel.app/proof-deck** |
+| Methodology | **https://plumb.vercel.app/register/methodology** |
+| Demo film | [`brand/demo/plumb-demo.mp4`](brand/demo/plumb-demo.mp4) — 95s, 12.7 MB, every scene asserts against the live site before it records |
+| Slide deck | [`brand/plumb-deck.pdf`](brand/plumb-deck.pdf) — 13 slides, figures checked against `register.json` |
+| QA report | [`qa/QA-REPORT.md`](qa/QA-REPORT.md) — findings by severity, and what was not tested |
 
 ---
 
@@ -85,7 +89,7 @@ never grades.
 ## What it measured
 
 **317 tokens across 6 EVM chains. 283 permissioned. 70 distinct
-implementations behind them. 25 reached Stage 0. None reached Stage 1.**
+implementations behind them. 22 reached Stage 0. None reached Stage 1.**
 
 Our own newly issued A-Token is one of them, graded by the same vectors — it is in
 the table because the universe is derived from Cleanverse's API, not curated by us.
