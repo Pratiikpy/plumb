@@ -4,25 +4,102 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Plumb — what was refused</title>
+<link rel="preconnect" href="/fonts">
+<link rel="stylesheet" href="/fonts/faces.css">
+<link rel="preload" as="font" type="font/woff2" href="/fonts/Outfit-600.woff2" crossorigin>
 <style>
+  /* The blank. tokens, verbatim — the same set register/render.py uses, so the two
+     surfaces are one system rather than two that resemble each other.
+     This page previously carried its own palette: a #fbfbfa ground, a #16150f ink and
+     a BLUE #1f4fd8 primary button. The kit is explicit that Ink carries primary CTAs
+     and that Cipher Green is reserved for proof, live state and confirmation — a blue
+     button is off-system, and off-system on the first page a judge sees. */
   :root{
-    --bg:#fbfbfa; --panel:#fff; --ink:#16150f; --muted:#6b6862; --line:#e3e0d8;
-    --allow:#1a7f52; --refuse:#b3261e; --mech:#8a6d1f; --unk:#5b5852;
-    --accent:#1f4fd8; --focus:#1f4fd8;
-    --mono:ui-monospace,"SF Mono",Menlo,Consolas,monospace;
+    --paper:#FFFFFF; --halo:#FAFAF7; --veil:#F8FAFC;
+    --ink:#0A0A0A; --stone:#1D1D1F; --line:#E5E7EB;
+    --graphite:#4B5563; --fog:#6B7280;
+    --cipher:#059669; --cipher-text:#047857; --redline:#C2410C;
+    /* Semantic, mapped onto the kit. Allowed is proof, so it is Cipher. Refused is
+       risk, so it is Redline. Mechanical is NOT a gate decision and must never read
+       as one, so it stays neutral. */
+    --allow:var(--cipher-text); --refuse:var(--redline);
+    --mech:var(--graphite); --unk:var(--fog);
+    --accent:var(--ink); --focus:var(--cipher);
+    --bg:var(--halo); --panel:var(--paper); --muted:var(--graphite);
+    --sans:"Outfit",system-ui,-apple-system,"Segoe UI",sans-serif;
+    --mono:"JetBrains Mono",ui-monospace,"Cascadia Mono",Consolas,monospace;
+    --r-sm:8px; --r-md:12px; --r-lg:20px;
   }
   @media (prefers-color-scheme:dark){
-    :root{ --bg:#131311; --panel:#1b1b18; --ink:#f0eee7; --muted:#9d9a92; --line:#2f2e2a;
-      --allow:#4ec98d; --refuse:#ff8a80; --mech:#e0bc5a; --unk:#a5a29a; --accent:#8ab0ff; --focus:#8ab0ff; }
+    :root{ --paper:#0A0A0A; --halo:#121212; --veil:#161618; --ink:#F5F5F4; --stone:#E7E5E4;
+      --line:#2A2A2E; --graphite:#A1A1AA; --fog:#8A8A96;
+      --cipher:#34D399; --cipher-text:#34D399; --redline:#FB923C;
+      --allow:var(--cipher-text); --refuse:var(--redline);
+      --mech:var(--graphite); --unk:var(--fog);
+      --accent:var(--ink); --focus:var(--cipher);
+      --bg:var(--paper); --panel:var(--halo); --muted:var(--graphite); }
   }
-  :root[data-theme=dark]{ --bg:#131311; --panel:#1b1b18; --ink:#f0eee7; --muted:#9d9a92; --line:#2f2e2a;
-    --allow:#4ec98d; --refuse:#ff8a80; --mech:#e0bc5a; --unk:#a5a29a; --accent:#8ab0ff; --focus:#8ab0ff; }
-  :root[data-theme=light]{ --bg:#fbfbfa; --panel:#fff; --ink:#16150f; --muted:#6b6862; --line:#e3e0d8;
-    --allow:#1a7f52; --refuse:#b3261e; --mech:#8a6d1f; --unk:#5b5852; --accent:#1f4fd8; --focus:#1f4fd8; }
+  :root[data-theme=dark]{ --paper:#0A0A0A; --halo:#121212; --veil:#161618; --ink:#F5F5F4;
+    --stone:#E7E5E4; --line:#2A2A2E; --graphite:#A1A1AA; --fog:#8A8A96;
+    --cipher:#34D399; --cipher-text:#34D399; --redline:#FB923C;
+    --allow:var(--cipher-text); --refuse:var(--redline);
+    --mech:var(--graphite); --unk:var(--fog);
+    --accent:var(--ink); --focus:var(--cipher);
+    --bg:var(--paper); --panel:var(--halo); --muted:var(--graphite); }
+  :root[data-theme=light]{ --paper:#FFFFFF; --halo:#FAFAF7; --veil:#F8FAFC; --ink:#0A0A0A;
+    --stone:#1D1D1F; --line:#E5E7EB; --graphite:#4B5563; --fog:#6B7280;
+    --cipher:#059669; --cipher-text:#047857; --redline:#C2410C;
+    --allow:var(--cipher-text); --refuse:var(--redline);
+    --mech:var(--graphite); --unk:var(--fog);
+    --accent:var(--ink); --focus:var(--cipher);
+    --bg:var(--halo); --panel:var(--paper); --muted:var(--graphite); }
+
+
+  /* ---- masthead + hero, on the kit's scale -------------------------------- */
+  .masthead{display:flex;align-items:center;justify-content:space-between;gap:20px;
+    flex-wrap:wrap;padding:26px 0 22px;border-bottom:1px solid var(--line)}
+  .mark{display:flex;align-items:center;gap:11px;color:var(--ink)}
+  .wordmark{font-size:25px;font-weight:600;letter-spacing:-.05em;line-height:1}
+  .wordmark span{color:var(--cipher)}
+  nav.site{display:flex;align-items:center;gap:8px;flex-wrap:wrap}
+  .navlink{font-family:var(--mono);font-size:10.5px;letter-spacing:.14em;
+    text-transform:uppercase;color:var(--graphite);text-decoration:none;
+    padding:8px 13px;border:1px solid var(--line);border-radius:999px;
+    background:var(--paper);transition:border-color .12s,color .12s}
+  .navlink:hover{border-color:var(--ink);color:var(--ink)}
+
+  /* Display scale from the kit: 0.96 leading, -0.045em tracking, 600. */
+  .hero{padding:48px 0 0}
+  .hero h1{font-size:clamp(30px,5vw,58px);font-weight:600;letter-spacing:-.045em;
+    line-height:1.0;margin:18px 0 0;max-width:20ch;text-wrap:balance;color:var(--ink)}
+  .pill{display:inline-flex;align-items:center;gap:7px;font-family:var(--mono);
+    font-size:10.5px;letter-spacing:.1em;text-transform:uppercase;padding:6px 12px;
+    border-radius:999px;border:1px solid var(--line);color:var(--graphite);
+    background:var(--halo)}
+  .pill.live{color:var(--cipher-text);border-color:var(--cipher)}
+  p.sub{font-size:17px;line-height:1.62;color:var(--graphite);max-width:64ch;
+    margin:22px 0 0}
+  p.sub strong{color:var(--ink);font-weight:600}
+
+  /* A footer, because the page simply stopped before. */
+  footer.site{margin-top:56px;padding:26px 0 60px;border-top:1px solid var(--line);
+    display:flex;justify-content:space-between;gap:16px;flex-wrap:wrap;
+    color:var(--fog);font-size:13.5px}
+  footer.site a{color:var(--graphite);text-decoration:none;margin-left:18px}
+  footer.site a:hover{color:var(--ink)}
+  @media(max-width:640px){
+    .masthead{padding:18px 0 16px}
+    .hero{padding:34px 0 28px}
+    footer.site a{margin:0 18px 0 0}
+  }
 
   *{box-sizing:border-box}
+  /* The `font:` shorthand used to sit here and reset font-family back to
+     ui-sans-serif, so every attempt to set the brand face was silently undone by the
+     line beneath it. Longhand only. */
   body{margin:0;background:var(--bg);color:var(--ink);
-    font:15px/1.55 ui-sans-serif,system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;}
+    font-family:var(--sans);font-size:15.5px;line-height:1.6;
+    -webkit-font-smoothing:antialiased;text-rendering:optimizeLegibility}
   .wrap{max-width:1080px;margin:0 auto;padding:32px 20px 80px}
   a{color:var(--accent)}
   :focus-visible{outline:2px solid var(--focus);outline-offset:2px;border-radius:3px}
@@ -32,8 +109,11 @@
   .sub{color:var(--muted);max-width:62ch;margin:6px 0 26px}
   .sub strong{color:var(--ink);font-weight:600}
 
-  .panel{background:var(--panel);border:1px solid var(--line);border-radius:10px;
-    padding:18px 20px;margin-bottom:18px}
+  /* The kit's radii and a real gap between the hero and the first panel — the
+     sub-copy used to run straight into the CONNECT box with no breathing room. */
+  .panel{background:var(--panel);border:1px solid var(--line);border-radius:var(--r-md);
+    padding:22px 24px;margin-bottom:18px}
+  .hero + .panel{margin-top:44px}
   h2{font-size:13px;text-transform:uppercase;letter-spacing:.08em;color:var(--muted);
     margin:0 0 14px;font-weight:600}
 
@@ -55,7 +135,15 @@
   /* A 42-character address does not fit a 390px screen at 13px mono. Shrinking the
      type is better than clipping the value a visitor needs in order to verify it. */
   @media(max-width:520px){ #ledger{font-size:11px} }
-  button{background:var(--accent);color:#fff;border-color:transparent;cursor:pointer;font-weight:500}
+  /* The primary CTA is Ink on Paper, and BOTH sides must invert with the theme. This
+     hardcoded color:#fff while its background followed --ink, so in dark mode the
+     button became white text on a white fill — the single most important control on
+     the page, invisible. */
+  button{background:var(--accent);color:var(--paper);border-color:transparent;
+    cursor:pointer;font-weight:500;border-radius:var(--r-sm);
+    transition:opacity .12s}
+  button:hover{opacity:.88}
+  button:focus-visible{outline:2px solid var(--focus);outline-offset:2px}
   button.ghost{background:transparent;color:var(--ink)}
   button:hover{filter:brightness(1.08)}
 
@@ -94,19 +182,29 @@ nav.site .where{font-family:var(--mono,ui-monospace,monospace);font-size:11px;
 <body>
 <div class="wrap">
 
-<header>
-  <h1>Plumb</h1>
-  <button class="ghost" id="theme" aria-label="Toggle colour theme">◐ theme</button>
+<header class="masthead">
+  <div class="mark">
+    <svg viewBox="0 0 512 512" width="30" height="30" aria-hidden="true">
+      <path d="M256 84 V300" stroke="currentColor" stroke-width="30" stroke-linecap="round"/>
+      <circle cx="256" cy="84" r="34" fill="currentColor"/>
+      <path d="M256 292 L312 350 L256 462 L200 350 Z" fill="var(--cipher)"/>
+    </svg>
+    <span class="wordmark">plumb<span>.</span></span>
+  </div>
+  <nav class="site" aria-label="Plumb surfaces">
+    <a class="navlink" href="/register/">The Register</a>
+    <a class="navlink" href="/proof">Every flow, proven</a>
+    <a class="navlink" href="/proof-deck">Proof deck</a>
+    <button class="ghost" id="theme" aria-label="Toggle colour theme">◐ theme</button>
+  </nav>
 </header>
 
-<!-- The other two surfaces were unreachable from here: the proof deck and the
-     register both existed and nothing on the landing page pointed at them. -->
-<nav class="site" aria-label="Plumb surfaces">
-  <a class="navlink" href="/register/">The Register</a>
-  <a class="navlink" href="/proof">Every flow, proven</a>
-      <a class="navlink" href="/proof-deck">Proof deck</a>
-  <span class="where">every permissioned token, measured · every feature, shown working</span>
-</nav>
+<!-- The hero the kit calls for: kicker, one declarative line, one sub. The page used
+     to open on a 22px wordmark and a five-line paragraph, with no headline at all —
+     nothing told a reader in one sentence what they were looking at. -->
+<section class="hero">
+  <span class="pill live">● Live · Monad testnet 10143</span>
+  <h1>A refusal that reverts<br>leaves no evidence it happened.</h1>
 
 <p class="sub">
   Every compliance system on-chain can prove what it <em>permitted</em>. None can prove
@@ -115,6 +213,8 @@ nav.site .where{font-family:var(--mono,ui-monospace,monospace);font-size:11px;
   a ledger that records <strong>refusals as durably as allows</strong>, and translates
   each refusal from a hex selector into plain English.
 </p>
+</section>
+
 
 <section class="panel" aria-labelledby="h-conn">
   <h2 id="h-conn">Connect</h2>
@@ -218,6 +318,15 @@ nav.site .where{font-family:var(--mono,ui-monospace,monospace);font-size:11px;
   Read-only client. No wallet connection, no signing, no telemetry, no external requests
   beyond the RPC endpoint you enter. Every figure is re-derivable —
   <code>cast call &lt;ledger&gt; "tallyByAsset(address)" &lt;asset&gt; --rpc-url &lt;rpc&gt;</code>
+</footer>
+
+<footer class="site">
+  <span>Read-only measurements at a named block. Not a rating, not an audit. Testnet.</span>
+  <span>
+    <a href="/register/">The Register</a>
+    <a href="/proof">Every flow, proven</a>
+    <a href="https://github.com/Pratiikpy/plumb">Source</a>
+  </span>
 </footer>
 </div>
 

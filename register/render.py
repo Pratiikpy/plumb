@@ -349,7 +349,13 @@ def page(title, body, desc=""):
 <html lang="en"><head><meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <meta name="description" content="{esc(desc)}">
-<title>{esc(title)}</title><style>{CSS}</style></head><body>
+<title>{esc(title)}</title>
+<!-- Self-hosted brand typefaces. Every page here declared Outfit and JetBrains
+     Mono and none of them ever loaded either file, so all 317 rendered in
+     system-ui. Declaring a family is not loading it. -->
+<link rel="stylesheet" href="/fonts/faces.css">
+<link rel="preload" as="font" type="font/woff2" href="/fonts/Outfit-600.woff2" crossorigin>
+<style>{CSS}</style></head><body>
 {body}
 <script>{JS}</script></body></html>"""
 
@@ -1095,6 +1101,24 @@ def main(argv=None) -> int:
         if r["token"]:
             build_token(d, r, a.out)
     shutil.copy(a.data, os.path.join(a.out, "register.json"))
+
+    # The typefaces travel with the site. Every page links /fonts/faces.css, which
+    # resolves to ui/fonts/ on the deployed tree — but `run.sh register-serve` serves
+    # register/site as its own root, where that path 404s and the whole register
+    # silently falls back to system-ui. The acceptance suite caught it: "no page links
+    # to a file that was not generated". Copying them here makes the same absolute
+    # path correct in both contexts.
+    fonts_src = os.path.join(os.path.dirname(HERE), "ui", "fonts")
+    if os.path.isdir(fonts_src):
+        fonts_dst = os.path.join(a.out, "fonts")
+        os.makedirs(fonts_dst, exist_ok=True)
+        for f in os.listdir(fonts_src):
+            shutil.copy2(os.path.join(fonts_src, f), os.path.join(fonts_dst, f))
+        print(f"    fonts       {len(os.listdir(fonts_dst))} files copied so the "
+              "register renders in its own typeface when served standalone")
+    else:
+        sys.stderr.write("  WARNING: ui/fonts is missing; the register will fall back "
+                         "to system-ui, which is a visual regression, not a crash.\n")
 
     written = sum(len([f for f in files if f.endswith(".html")])
                   for _, _, files in os.walk(a.out))

@@ -340,7 +340,13 @@ bad = []
 for p in glob.glob('site/**/*.html', recursive=True):
     h = io.open(p, encoding='utf-8').read()
     for href in re.findall(r'href="([^"#:]+)"', h):
-        t = os.path.normpath(os.path.join(os.path.dirname(p), href))
+        # A leading slash means SITE root, not filesystem root. os.path.join throws
+        # away everything to the left of an absolute path, so /fonts/faces.css was
+        # resolved against C:\ and reported dead while sitting in site/fonts/.
+        if href.startswith('/'):
+            t = os.path.normpath(os.path.join('site', href.lstrip('/')))
+        else:
+            t = os.path.normpath(os.path.join(os.path.dirname(p), href))
         if not os.path.exists(t):
             bad.append((p, href))
 if bad:
