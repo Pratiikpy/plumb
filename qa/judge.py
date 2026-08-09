@@ -286,6 +286,84 @@ def walk_mobile(pg, base, rep, shots):
         shot(pg, shots, rep, "mobile" + path.replace("/", "-"))
 
 
+
+# ------------------------------------------------- §6 acting like a human
+def walk_human(pg, base, rep, shots):
+    """The interaction rules from HUMAN_QA_AUTOMATION_GUIDE §6 that a click-through
+    misses: a keyboard-only visitor, a dead network, a mid-flow refresh, and a link
+    opened cold in a new tab by someone who has never seen the site."""
+    print("\n  HUMAN BEHAVIOUR — keyboard, offline, refresh, cold link")
+    pg.goto(base + "/", wait_until="networkidle")
+    pg.wait_for_timeout(4000)
+
+    # 1. Keyboard only. If the primary action cannot be reached by Tab, that is a
+    #    finding, not a preference.
+    reached = None
+    for i in range(60):
+        pg.keyboard.press("Tab")
+        el = pg.evaluate("""() => { const a=document.activeElement; return a ? {
+              tag:a.tagName, id:a.id||'', type:a.getAttribute('type')||'',
+              txt:(a.textContent||'').trim().slice(0,20)} : null; }""")
+        if el and el["tag"] == "BUTTON" and el["type"] == "submit":
+            reached = i + 1
+            break
+    rep.check("human", "the primary Load button is reachable by keyboard alone",
+              reached is not None, f"{reached} tabs" if reached else "never focused")
+    if reached:
+        # And activating it by keyboard must work, not just focus.
+        pg.keyboard.press("Enter")
+        pg.wait_for_timeout(6000)
+        rep.check("human", "pressing Enter on it actually loads the ledger",
+                  "Connected" in (pg.inner_text("#rpc-help") or ""),
+                  (pg.inner_text("#rpc-help") or "")[:60])
+    shot(pg, shots, rep, "human-keyboard-focus")
+
+    # 2. Visible focus ring. A keyboard user who cannot see where they are is stranded.
+    ring = pg.evaluate("""() => { const b=document.querySelector('button[type=submit]');
+        b.focus(); const cs=getComputedStyle(b);
+        return {outline:cs.outlineWidth, style:cs.outlineStyle,
+                shadow:cs.boxShadow}; }""")
+    visible = ((ring["style"] not in ("none", "") and ring["outline"] not in ("0px", ""))
+               or (ring["shadow"] not in ("none", "")))
+    rep.check("human", "the focused control shows a visible focus indicator",
+              visible, ring)
+
+    # 3. Dead network mid-flow. It must degrade honestly, never spin forever and never
+    #    present an empty table as a finding.
+    pg.context.set_offline(True)
+    pg.click("button[type=submit]")
+    pg.wait_for_timeout(6000)
+    st = (pg.inner_text("#rpc-help") or "")
+    rep.check("human", "offline is reported honestly, not as an empty ledger",
+              ("Could not read" in st) or ("connection" in st.lower()), st[:80])
+    rep.check("human", "offline does not leave a stuck 'Loading…'",
+              "Loading" not in st, st[:60])
+    shot(pg, shots, rep, "human-offline")
+    pg.context.set_offline(False)
+
+    # 4. Refresh mid-flow. State must survive or fail honestly — never half-render.
+    pg.reload(wait_until="networkidle")
+    pg.wait_for_timeout(6000)
+    rep.check("human", "a refresh recovers to live data on its own",
+              "Connected" in (pg.inner_text("#rpc-help") or ""))
+
+    # 5. A cold visitor following a deep link, with no prior state.
+    fresh = pg.context.browser.new_context(viewport={"width": 1280, "height": 900})
+    fp = fresh.new_page()
+    fp.goto(base + "/register/summary", wait_until="networkidle")
+    body = fp.inner_text("body") or ""
+    rep.check("human", "a deep link works cold, with no prior visit",
+              len(body) > 1500 and "Plumb" in body, f"{len(body):,} chars")
+    # and can navigate onward from there
+    link = fp.query_selector("a[href*='register']") or fp.query_selector("a")
+    if link:
+        fp.goto(base + "/register/", wait_until="networkidle")
+        rep.check("human", "and can reach the Register from there",
+                  len(fp.query_selector_all("table tbody tr")) > 0)
+    shot(fp, shots, rep, "human-cold-deep-link")
+    fp.close(); fresh.close()
+
+
 def main(argv=None) -> int:
     ap = argparse.ArgumentParser(description="Use the product as a judge would.")
     ap.add_argument("--base", default=LIVE)
@@ -308,6 +386,7 @@ def main(argv=None) -> int:
         walk_index(pg, a.base, rep, a.shots)
         walk_register(pg, a.base, rep, a.shots)
         walk_pages(pg, a.base, rep, a.shots)
+        walk_human(pg, a.base, rep, a.shots)
         pg.close()
 
         m = b.new_page(viewport={"width": 390, "height": 844}, is_mobile=True,

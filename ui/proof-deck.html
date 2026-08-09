@@ -8,6 +8,11 @@
 <style>
 :root{
   --ink:#0A0A0A; --stone:#1D1D1F; --cipher:#059669; --redline:#C2410C;
+  /* #059669 is 3.4:1 on white and #9CA3AF is 2.43:1 — both fail AA for text under
+     18.66px, and 29 runs on this page were using them. --cipher-text and
+     --fog-text are the AA-safe pair; the brand colours stay for large marks and
+     borders, where 3:1 is the requirement. */
+  --cipher-text:#047857; --fog-text:#6B7280;
   --paper:#FFFFFF; --halo:#FAFAF7; --veil:#F8FAFC; --line:#E5E7EB;
   --fog:#9CA3AF; --graphite:#6B7280;
   --sans:"Outfit",system-ui,-apple-system,"Segoe UI",sans-serif;
@@ -17,16 +22,19 @@
   --paper:#0A0A0A; --halo:#121212; --veil:#161618; --ink:#F5F5F4;
   --stone:#E7E5E4; --line:#2A2A2E; --graphite:#A1A1AA; --fog:#71717A;
   --cipher:#34D399; --redline:#FB923C;
+  --cipher-text:#34D399; --fog-text:#A1A1AA;
 }}
 :root[data-theme="dark"]{
   --paper:#0A0A0A; --halo:#121212; --veil:#161618; --ink:#F5F5F4;
   --stone:#E7E5E4; --line:#2A2A2E; --graphite:#A1A1AA; --fog:#71717A;
   --cipher:#34D399; --redline:#FB923C;
+  --cipher-text:#34D399; --fog-text:#A1A1AA;
 }
 :root[data-theme="light"]{
   --paper:#FFFFFF; --halo:#FAFAF7; --veil:#F8FAFC; --ink:#0A0A0A;
   --stone:#1D1D1F; --line:#E5E7EB; --graphite:#6B7280; --fog:#9CA3AF;
   --cipher:#059669; --redline:#C2410C;
+  --cipher-text:#047857; --fog-text:#6B7280;
 }
 *{box-sizing:border-box}
 body{margin:0;background:var(--paper);color:var(--ink);font-family:var(--sans);
@@ -47,7 +55,7 @@ h1{font-size:clamp(40px,6.4vw,76px);font-weight:600;letter-spacing:-.055em;
 .chips{display:flex;flex-wrap:wrap;gap:8px;margin-top:26px}
 .chip{font-family:var(--mono);font-size:11px;letter-spacing:.06em;padding:6px 11px;
   border:1px solid var(--line);border-radius:999px;color:var(--graphite);background:var(--paper)}
-.chip.live{color:var(--cipher);border-color:var(--cipher)}
+.chip.live{color:var(--cipher-text);border-color:var(--cipher)}
 
 .sec{display:grid;grid-template-columns:190px minmax(0,1fr);gap:36px;
   padding:60px 0;border-bottom:1px solid var(--line)}
@@ -55,7 +63,7 @@ h1{font-size:clamp(40px,6.4vw,76px);font-weight:600;letter-spacing:-.055em;
 #s07 .body{max-width:none}
 .meta{position:sticky;top:24px;align-self:start}
 .kick{font-family:var(--mono);font-size:11px;letter-spacing:.14em;
-  text-transform:uppercase;color:var(--fog)}
+  text-transform:uppercase;color:var(--fog-text)}
 h2{font-size:clamp(24px,3.1vw,36px);font-weight:600;letter-spacing:-.04em;
   line-height:1.14;margin:0 0 20px;text-wrap:balance;max-width:26ch}
 p{margin:0 0 15px;max-width:72ch}
@@ -80,10 +88,12 @@ p{margin:0 0 15px;max-width:72ch}
 .tbl td{padding:11px 14px 11px 0;border-bottom:1px solid var(--line);vertical-align:top}
 .tbl.feat td:first-child{white-space:nowrap}
 .mono{font-family:var(--mono);font-size:12.5px}
+/* Small text must use the AA-safe tokens wherever it inherits a brand colour. */
+.mono.g,.good{color:var(--cipher-text)}
 .strong{font-weight:600}
 .tiny{font-size:11px;color:var(--graphite)}
 .bad-t{color:var(--redline)}
-a.addr{color:var(--cipher);text-decoration:none;border-bottom:1px solid transparent;
+a.addr{color:var(--cipher-text);text-decoration:none;border-bottom:1px solid transparent;
   word-break:break-all}
 a.addr:hover{border-bottom-color:var(--cipher)}
 
@@ -91,8 +101,8 @@ a.addr:hover{border-bottom-color:var(--cipher)}
 .step{display:grid;grid-template-columns:52px 1fr;gap:16px;padding:16px 18px;
   border:1px solid var(--line);border-radius:8px;background:var(--halo)}
 .step.ok{border-color:var(--cipher)}
-.step .n{font-family:var(--mono);font-size:12px;color:var(--fog)}
-.step.ok .n{color:var(--cipher)}
+.step .n{font-family:var(--mono);font-size:12px;color:var(--fog-text)}
+.step.ok .n{color:var(--cipher-text)}
 .step strong{font-weight:600}
 .step p{margin:5px 0 0;font-size:14.5px;color:var(--graphite)}
 
@@ -107,7 +117,7 @@ a.addr:hover{border-bottom-color:var(--cipher)}
 .fbox.good{border-color:var(--cipher)}
 .verdict{font-family:var(--mono);font-size:19px;font-weight:600;margin:6px 0}
 .fbox.bad .verdict{color:var(--redline)}
-.fbox.good .verdict{color:var(--cipher)}
+.fbox.good .verdict{color:var(--cipher-text)}
 .fbox p{margin:6px 0 0;font-size:14px;color:var(--graphite)}
 
 pre.term{font-family:var(--mono);font-size:11.5px;line-height:1.55;background:var(--veil);
@@ -136,7 +146,7 @@ ul.lim li{border-left:2px solid var(--redline);padding:0 0 0 16px;margin-bottom:
   font-size:15px;max-width:72ch}
 
 footer{padding:44px 0 70px;color:var(--graphite);font-size:13px}
-footer .mono{color:var(--fog)}
+footer .mono{color:var(--fog-text)}
 
 /* Inline explorer links sit at 16px because the line-height constrains them, which
    WCAG 2.5.8 permits. On a touch screen a little vertical padding still makes them
@@ -163,7 +173,7 @@ footer .mono{color:var(--fog)}
   30 seconds.</p>
   <div class="chips">
     <span class="chip live">● deployed on Monad</span>
-    <span class="chip">618 checks passing</span>
+    <span class="chip">618 check executions, 0 failing</span>
     <span class="chip">317 tokens measured</span>
     <span class="chip">12.36M blocks scanned</span>
     <span class="chip">reads live Cleanverse CVI</span>
@@ -756,7 +766,7 @@ totalSupply      : 1000000 [1e6]</pre></details>
     
 <p>No credentials, no permission, nothing held. Paste and run:</p>
 <pre class="term">git clone &lt;repo&gt; &amp;&amp; cd cleanverse
-./run.sh test        # 618 checks across 12 unit suites, forked
+./run.sh test        # 618 check executions, 12 unit suites, forked
 
 # the headline, straight off the chain
 cast call 0x36489bE45fa84f70a0c2BDB11D824Be608CB12Dd \
