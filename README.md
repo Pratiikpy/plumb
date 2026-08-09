@@ -13,7 +13,7 @@ else's actually do — and publishes the answer.
 [![Chains](https://img.shields.io/badge/chains-6%20EVM-4B5563?style=flat-square)](#deployed-chains)
 [![License](https://img.shields.io/badge/license-MIT-4B5563?style=flat-square)](#)
 
-**[Live App](https://plumb.vercel.app)** · **[The Register](https://plumb.vercel.app/register)** · **[Every Flow, Proven](https://plumb.vercel.app/proof)** · **[Proof Deck](https://plumb.vercel.app/proof-deck)** · **[Demo Film](https://youtu.be/nHZAm1E1ehc)**
+**[Live App](https://plumb.vercel.app)** · **[The Register](https://plumb.vercel.app/register)** · **[Every Flow, Proven](https://plumb.vercel.app/proof)** · **[Proof Deck](https://plumb.vercel.app/proof-deck)** · **[Demo Film](https://youtu.be/nHZAm1E1ehc)** · **[Notion write-up](https://comfortable-goal-205.notion.site/Plumb-Cleanverse-RWA-build-3b49c0ce787681e4b4f6c4961133ed13)**
 
 </div>
 
