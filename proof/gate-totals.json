@@ -8,7 +8,16 @@
   "forge_local_skipped": 11,
   "judge_checks": 56,
   "judge_passed": 56,
-  "total_check_executions": 626,
+  "log_complete": true,
+  "run_ids": {
+    "begin": [
+      "46334-1786251912"
+    ],
+    "end": [
+      "46334-1786251912"
+    ]
+  },
+  "total_check_executions": 631,
   "unit_per_suite": [
     42,
     21,
@@ -21,10 +30,10 @@
     13,
     12,
     20,
-    81
+    86
   ],
   "unit_suites": 12,
-  "unit_tests": 324,
+  "unit_tests": 329,
   "visual_defects": 0,
   "visual_screenshots": 32
 }

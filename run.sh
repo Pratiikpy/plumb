@@ -74,6 +74,13 @@ need(){ command -v "$1" >/dev/null 2>&1 || die "$1 not found. Install foundry: h
 # ------------------------------------------------------------------ tests
 _run_suites(){
   local fail=0
+  # A run id, printed at the start and again at the end. gate_totals requires exactly
+  # one matching pair, which a truncated log cannot have and two interleaved runs
+  # cannot fake. Counting sections against results does not work: cut a log short and
+  # both numbers shrink together and stay consistent, which is how a partial log once
+  # recorded 63 unit tests across 2 suites as a complete, passing run.
+  local runid="$$-$(date +%s 2>/dev/null || echo nodate)"
+  printf 'GATE-BEGIN %s\n' "$runid"
   say "probe — unit"
   ( cd probe && $PY -W error::ResourceWarning -m unittest discover -s test ) || fail=1
   say "probe — user acceptance"
@@ -190,6 +197,7 @@ sys.exit(0 if s.connect_ex(('127.0.0.1',$REGISTER_QA_PORT))==0 else 1)" && break
     fail=1
   fi
   echo
+  printf 'GATE-END %s\n' "$runid"
   [ $fail -eq 0 ] && printf '\033[32m  ALL SUITES PASSED\033[0m\n' \
                   || printf '\033[31m  SOMETHING FAILED — do not publish from this build\033[0m\n'
   return $fail
@@ -204,11 +212,19 @@ sys.exit(0 if s.connect_ex(('127.0.0.1',$REGISTER_QA_PORT))==0 else 1)" && break
 # Totals are recorded only from a log that says ALL SUITES PASSED, so a green count
 # can never come from a red run.
 cmd_test(){
-  _run_suites 2>&1 | tee .gate.log
+  # A per-run log. Two gates once wrote .gate.log simultaneously and the totals
+  # recorder read the interleaved result as a complete run: 63 unit tests across 2
+  # suites instead of 324 across 12, stamped as passing because the success banner
+  # was in the tail. .gate.log is still written as a stable path for humans, but the
+  # totals are read from the private copy that only this run touched.
+  local log=".gate-$$.log"
+  _run_suites 2>&1 | tee "$log"
   local st=${PIPESTATUS[0]}
+  cp -f "$log" .gate.log 2>/dev/null
   if [ "$st" -eq 0 ]; then
-    $PY tools/gate_totals.py .gate.log || return 1
+    $PY tools/gate_totals.py "$log" || { rm -f "$log"; return 1; }
   fi
+  rm -f "$log"
   return "$st"
 }
 

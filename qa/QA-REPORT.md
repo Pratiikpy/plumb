@@ -36,9 +36,9 @@ Not signed off: anything implying mainnet, and the four items in §5.
 | Offline degradation | L2 | GREEN | Reports a connection problem, never an empty ledger |
 | Demo film | — | GREEN | 7 scenes, 95s, every scene asserts before it films; no blank stretch |
 
-**Totals:** 324 unit tests · 143 acceptance checks · 102 Foundry tests (77 mock, 25
+**Totals:** 329 unit tests · 143 acceptance checks · 102 Foundry tests (77 mock, 25
 forked against live Cleanverse) · 56 judge checks · 648 page-viewport visits · 32
-visual-QA screenshots. **One BLOCKER, five HIGH and two MED found and fixed; four
+visual-QA screenshots. **Two BLOCKER, five HIGH and two MED found and fixed; four
 items remain open and are listed below — none of them silently.**
 
 ## 3. Findings
@@ -83,6 +83,26 @@ at scene cuts.
 ever been pointed at Monad, so 181 Base A-Tokens were reported as gates we could not
 observe when the truth was that we had never looked. *Fix:* run it — 3 ENFORCING, 115
 no supply, 63 genuinely unobservable. One token earned Stage 0 as a result, 24 → 25.
+
+### BLOCKER — fixed (third pass)
+
+**B2. The totals recorder published fabricated numbers, and its first guard was
+fake.** Two gate runs wrote `.gate.log` at once. `gate_totals.py` parsed the
+interleaved result and recorded **63 unit tests across 2 suites** — against a real 329
+across 12 — then stamped `all_suites_passed: true`, because the success banner was in
+the tail. It did this three times as the file was re-parsed (290 → 345 → 406
+executions). The live proof deck showed 626 only because it had been built earlier;
+the next publish would have put a fabricated figure on a judge-facing page.
+
+The first fix was itself wrong: it compared section headers against result counts, but
+a truncated log shrinks both together and stays consistent, so the check passed on the
+very log it was written to reject. *Real fix:* the gate prints a run id at the start
+and again at the end, and a log without exactly one matching pair is refused. Each run
+also writes its own `.gate-$$.log` so concurrent runs cannot corrupt one another.
+
+Root cause was operator error — starting gate runs while others were still alive — but
+a recorder that cannot tell a partial log from a complete one is a product defect, and
+it is fixed as one.
 
 ### MED — fixed
 

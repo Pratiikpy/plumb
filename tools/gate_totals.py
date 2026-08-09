@@ -72,6 +72,22 @@ def parse(log: str) -> dict:
 
     d["all_suites_passed"] = "ALL SUITES PASSED" in t
 
+    # A log can carry the success banner and still be incomplete. Two gate runs wrote
+    # .gate.log at once and this recorded unit_tests=63 across 2 suites from the
+    # interleaved result — against a real 324 across 12 — while stamping
+    # all_suites_passed, because the banner was present in the tail. The next publish
+    # would have put "290 check executions" on a judge-facing page.
+    #
+    # Counting sections against results does NOT detect truncation: cut a log short
+    # and both numbers shrink together, staying consistent. The gate prints a run id
+    # at the start and again at the end, so a complete log has exactly one matching
+    # pair — which a truncated log cannot have and two interleaved runs cannot fake.
+    begins = re.findall(r"^GATE-BEGIN (\S+)\s*$", t, re.M)
+    ends = re.findall(r"^GATE-END (\S+)\s*$", t, re.M)
+    d["run_ids"] = {"begin": begins, "end": ends}
+    d["log_complete"] = (len(begins) == 1 and len(ends) == 1
+                         and begins[0] == ends[0])
+
     # The headline a page can print. Only summed from parts that were found, so a
     # partial log yields a smaller honest number instead of a confident wrong one.
     #
@@ -116,6 +132,17 @@ def main(argv=None) -> int:
             "  REFUSING to record totals: that log does not say ALL SUITES PASSED.\n"
             "  Publishing counts from a failed run would advertise a green gate\n"
             "  that never happened.\n")
+        return 1
+
+    if not d.get("log_complete"):
+        sys.stderr.write(
+            f"  REFUSING to record totals: the log is incomplete.\n"
+            f"  Run-id markers found: {d.get('run_ids')}.\n"
+            "  A complete log carries exactly one GATE-BEGIN and one GATE-END with\n"
+            "  the same id.\n"
+            "  Usually two gate runs wrote the same log at once. Re-run the gate on\n"
+            "  its own. A partial log with a success banner is exactly how a wrong\n"
+            "  total reaches a published page.\n")
         return 1
 
     os.makedirs(os.path.dirname(OUT), exist_ok=True)

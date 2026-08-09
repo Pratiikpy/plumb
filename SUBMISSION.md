@@ -317,11 +317,11 @@ Every rule that could flatter us is a failing test.
   every requirement here is individually re-runnable instead. Verifiability replaces
   brand.
 
-**Enforced by 324 Python unit tests across 12 suites, 143 user-acceptance checks
+**Enforced by 329 Python unit tests across 12 suites, 143 user-acceptance checks
 across 5 suites, 102 Foundry tests — 77 against mocks and 25 forked against live
 Cleanverse — and an automated visual QA pass over every page in two themes and two
 widths, 0 defects.** Each honesty rule was deliberately broken to confirm its test
-fails: **26 mutations, 26 caught.** A test that cannot fail protects nothing.
+fails: **28 mutations, 28 caught.** A test that cannot fail protects nothing.
 
 **And a 48-check judge walkthrough, because rendering is not working.** Visual QA
 passed every page while the flagship feature was broken for everyone but us: the

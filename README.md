@@ -61,7 +61,7 @@ ui/                 the refusal-ledger reader and the proof deck
 No pip dependencies for anything that produces evidence.
 
 ```bash
-./run.sh test                 # the gate: 324 unit tests, 143 acceptance checks,
+./run.sh test                 # the gate: 329 unit tests, 143 acceptance checks,
                               # 102 Foundry tests (77 mock + 25 forked against
                               # live Cleanverse), visual QA over every page, and a
                               # 48-check judge walkthrough that drives the live
@@ -103,7 +103,7 @@ than those tokens.
 ## The rules this codebase enforces on itself
 
 Every one of these is a failing test, not a paragraph of intent. Each was
-deliberately broken to confirm its test fires: **26 mutations, 26 caught.**
+deliberately broken to confirm its test fires: **28 mutations, 28 caught.**
 
 - **A positive control gates every negative claim.** Nothing is called decorative
   until a transfer the same contract *does* allow has passed first.
