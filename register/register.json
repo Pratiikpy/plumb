@@ -1,5 +1,5 @@
 {
-  "generated": "2026-08-08T15:31:05Z",
+  "generated": "2026-08-09T04:46:34Z",
   "chains": [
     "base",
     "bsc",
@@ -61,11 +61,11 @@
   "tokens": 317,
   "in_scope": 283,
   "out_of_scope": 34,
-  "implementations": 68,
+  "implementations": 70,
   "implementation_unknown": 0,
   "by_stage": {
-    "Stage 0": 24,
-    "No stage": 259
+    "Stage 0": 25,
+    "No stage": 258
   },
   "ladder": {
     "0": {
@@ -1109,7 +1109,7 @@
       "implementation": {
         "id": "78bdd43dfea44d28",
         "kind": "erc1967-proxy",
-        "siblings": 30,
+        "siblings": 29,
         "size": 122
       },
       "conformance": {
@@ -1474,6 +1474,77 @@
         "kind": "direct",
         "siblings": 1,
         "size": 7323
+      },
+      "conformance": {
+        "verdict": "NON_CONFORMANT",
+        "passed": 8,
+        "failed": 8,
+        "not_observable": 11,
+        "not_applicable": 0,
+        "failed_ids": [
+          "IFACE-IDENTITY-REGISTRY",
+          "IFACE-COMPLIANCE",
+          "IFACE-PAUSED",
+          "IFACE-IS-FROZEN",
+          "IFACE-FROZEN-TOKENS",
+          "IFACE-ONCHAINID",
+          "IFACE-VERSION",
+          "IFACE-IS-AGENT"
+        ]
+      },
+      "gate": {
+        "verdict": "ENFORCING",
+        "known": true
+      },
+      "identity_registry": null,
+      "compliance": null,
+      "provenance": {
+        "fabricated_balance": false,
+        "notes": [],
+        "holder": "0x83C130ed9fb92830F09ea2b30E49009EF03065Bb",
+        "receiver": "0x03681955065AF6EA51660dd63e7634fd0dE4d0a8"
+      },
+      "assessment": {
+        "erc20_answers": true,
+        "gate_observable": true,
+        "unobservable_because": null,
+        "refuses_uncredentialed": true,
+        "checks_substance": false,
+        "disclosure_stated": null,
+        "refusals_durable": null,
+        "exit_exists": null,
+        "no_seizure": null
+      }
+    },
+    {
+      "token": "0x7a78912533b43c483621200b4919806c0b855e5b",
+      "symbol": "cBOND2",
+      "chain": "base",
+      "network": "Base Sepolia",
+      "in_scope": true,
+      "stage": {
+        "stage": 0,
+        "label": "Stage 0",
+        "blocked_at": 1,
+        "blocking": [
+          {
+            "key": "checks_substance",
+            "question": "Is the credential checked for substance \u2014 KYC, expiry \u2014 not just existence?",
+            "answer": "no"
+          },
+          {
+            "key": "disclosure_stated",
+            "question": "Are the insolvency waterfall and price basis stated on-chain?",
+            "answer": "unknown"
+          }
+        ],
+        "why_no_stage": null
+      },
+      "implementation": {
+        "id": "e3848831ed4bd3c9",
+        "kind": "direct",
+        "siblings": 1,
+        "size": 7653
       },
       "conformance": {
         "verdict": "NON_CONFORMANT",
@@ -2102,7 +2173,7 @@
       "implementation": {
         "id": "78bdd43dfea44d28",
         "kind": "erc1967-proxy",
-        "siblings": 30,
+        "siblings": 29,
         "size": 122
       },
       "conformance": {
@@ -2169,7 +2240,7 @@
       "implementation": {
         "id": "78bdd43dfea44d28",
         "kind": "erc1967-proxy",
-        "siblings": 30,
+        "siblings": 29,
         "size": 122
       },
       "conformance": {
@@ -2236,7 +2307,7 @@
       "implementation": {
         "id": "78bdd43dfea44d28",
         "kind": "erc1967-proxy",
-        "siblings": 30,
+        "siblings": 29,
         "size": 122
       },
       "conformance": {
@@ -2303,7 +2374,7 @@
       "implementation": {
         "id": "78bdd43dfea44d28",
         "kind": "erc1967-proxy",
-        "siblings": 30,
+        "siblings": 29,
         "size": 122
       },
       "conformance": {
@@ -2641,7 +2712,7 @@
       "implementation": {
         "id": "5f623aa3e9743fab",
         "kind": "erc1967-proxy",
-        "siblings": 63,
+        "siblings": 62,
         "size": 122
       },
       "conformance": {
@@ -2708,7 +2779,7 @@
       "implementation": {
         "id": "5f623aa3e9743fab",
         "kind": "erc1967-proxy",
-        "siblings": 63,
+        "siblings": 62,
         "size": 122
       },
       "conformance": {
@@ -2775,7 +2846,7 @@
       "implementation": {
         "id": "5f623aa3e9743fab",
         "kind": "erc1967-proxy",
-        "siblings": 63,
+        "siblings": 62,
         "size": 122
       },
       "conformance": {
@@ -2842,7 +2913,7 @@
       "implementation": {
         "id": "78bdd43dfea44d28",
         "kind": "erc1967-proxy",
-        "siblings": 30,
+        "siblings": 29,
         "size": 122
       },
       "conformance": {
@@ -2909,7 +2980,7 @@
       "implementation": {
         "id": "78bdd43dfea44d28",
         "kind": "erc1967-proxy",
-        "siblings": 30,
+        "siblings": 29,
         "size": 122
       },
       "conformance": {
@@ -2976,7 +3047,7 @@
       "implementation": {
         "id": "5f623aa3e9743fab",
         "kind": "erc1967-proxy",
-        "siblings": 63,
+        "siblings": 62,
         "size": 122
       },
       "conformance": {
@@ -3602,7 +3673,7 @@
       "implementation": {
         "id": "5f623aa3e9743fab",
         "kind": "erc1967-proxy",
-        "siblings": 63,
+        "siblings": 62,
         "size": 122
       },
       "conformance": {
@@ -5231,7 +5302,7 @@
       "implementation": {
         "id": "78bdd43dfea44d28",
         "kind": "erc1967-proxy",
-        "siblings": 30,
+        "siblings": 29,
         "size": 122
       },
       "conformance": {
@@ -5298,7 +5369,7 @@
       "implementation": {
         "id": "78bdd43dfea44d28",
         "kind": "erc1967-proxy",
-        "siblings": 30,
+        "siblings": 29,
         "size": 122
       },
       "conformance": {
@@ -5365,7 +5436,7 @@
       "implementation": {
         "id": "78bdd43dfea44d28",
         "kind": "erc1967-proxy",
-        "siblings": 30,
+        "siblings": 29,
         "size": 122
       },
       "conformance": {
@@ -5571,7 +5642,7 @@
       "implementation": {
         "id": "5f623aa3e9743fab",
         "kind": "erc1967-proxy",
-        "siblings": 63,
+        "siblings": 62,
         "size": 122
       },
       "conformance": {
@@ -5704,7 +5775,7 @@
       "implementation": {
         "id": "5f623aa3e9743fab",
         "kind": "erc1967-proxy",
-        "siblings": 63,
+        "siblings": 62,
         "size": 122
       },
       "conformance": {
@@ -6039,9 +6110,9 @@
         "why_no_stage": "The gate could not be observed, so no grade is defensible. This is a statement about our access, not a failure by the token."
       },
       "implementation": {
-        "id": "78bdd43dfea44d28",
-        "kind": "erc1967-proxy",
-        "siblings": 30,
+        "id": "0x5a520e9992d30416c33e2dcdc2d8f3befce426da",
+        "kind": "erc1967-proxy (target unreadable)",
+        "siblings": 1,
         "size": 122
       },
       "conformance": {
@@ -6467,8 +6538,8 @@
         ]
       },
       "gate": {
-        "verdict": null,
-        "known": false
+        "verdict": "GATE_NOT_OBSERVABLE",
+        "known": true
       },
       "identity_registry": null,
       "compliance": null,
@@ -6533,8 +6604,8 @@
         ]
       },
       "gate": {
-        "verdict": null,
-        "known": false
+        "verdict": "NO_SUPPLY",
+        "known": true
       },
       "identity_registry": null,
       "compliance": null,
@@ -6547,7 +6618,7 @@
       "assessment": {
         "erc20_answers": true,
         "gate_observable": null,
-        "unobservable_because": "no_credentialed_holder_known",
+        "unobservable_because": "no_supply",
         "refuses_uncredentialed": null,
         "checks_substance": false,
         "disclosure_stated": null,
@@ -6599,8 +6670,8 @@
         ]
       },
       "gate": {
-        "verdict": null,
-        "known": false
+        "verdict": "GATE_NOT_OBSERVABLE",
+        "known": true
       },
       "identity_registry": null,
       "compliance": null,
@@ -6665,8 +6736,8 @@
         ]
       },
       "gate": {
-        "verdict": null,
-        "known": false
+        "verdict": "NO_SUPPLY",
+        "known": true
       },
       "identity_registry": null,
       "compliance": null,
@@ -6679,7 +6750,7 @@
       "assessment": {
         "erc20_answers": true,
         "gate_observable": null,
-        "unobservable_because": "no_credentialed_holder_known",
+        "unobservable_because": "no_supply",
         "refuses_uncredentialed": null,
         "checks_substance": false,
         "disclosure_stated": null,
@@ -6731,8 +6802,8 @@
         ]
       },
       "gate": {
-        "verdict": null,
-        "known": false
+        "verdict": "NO_SUPPLY",
+        "known": true
       },
       "identity_registry": null,
       "compliance": null,
@@ -6745,7 +6816,7 @@
       "assessment": {
         "erc20_answers": true,
         "gate_observable": null,
-        "unobservable_because": "no_credentialed_holder_known",
+        "unobservable_because": "no_supply",
         "refuses_uncredentialed": null,
         "checks_substance": false,
         "disclosure_stated": null,
@@ -6929,8 +7000,8 @@
         ]
       },
       "gate": {
-        "verdict": null,
-        "known": false
+        "verdict": "GATE_NOT_OBSERVABLE",
+        "known": true
       },
       "identity_registry": null,
       "compliance": null,
@@ -6995,8 +7066,8 @@
         ]
       },
       "gate": {
-        "verdict": null,
-        "known": false
+        "verdict": "NO_SUPPLY",
+        "known": true
       },
       "identity_registry": null,
       "compliance": null,
@@ -7009,7 +7080,7 @@
       "assessment": {
         "erc20_answers": true,
         "gate_observable": null,
-        "unobservable_because": "no_credentialed_holder_known",
+        "unobservable_because": "no_supply",
         "refuses_uncredentialed": null,
         "checks_substance": false,
         "disclosure_stated": null,
@@ -7061,8 +7132,8 @@
         ]
       },
       "gate": {
-        "verdict": null,
-        "known": false
+        "verdict": "NO_SUPPLY",
+        "known": true
       },
       "identity_registry": null,
       "compliance": null,
@@ -7075,7 +7146,7 @@
       "assessment": {
         "erc20_answers": true,
         "gate_observable": null,
-        "unobservable_because": "no_credentialed_holder_known",
+        "unobservable_because": "no_supply",
         "refuses_uncredentialed": null,
         "checks_substance": false,
         "disclosure_stated": null,
@@ -7193,8 +7264,8 @@
         ]
       },
       "gate": {
-        "verdict": null,
-        "known": false
+        "verdict": "GATE_NOT_OBSERVABLE",
+        "known": true
       },
       "identity_registry": null,
       "compliance": null,
@@ -7325,8 +7396,8 @@
         ]
       },
       "gate": {
-        "verdict": null,
-        "known": false
+        "verdict": "GATE_NOT_OBSERVABLE",
+        "known": true
       },
       "identity_registry": null,
       "compliance": null,
@@ -7391,8 +7462,8 @@
         ]
       },
       "gate": {
-        "verdict": null,
-        "known": false
+        "verdict": "GATE_NOT_OBSERVABLE",
+        "known": true
       },
       "identity_registry": null,
       "compliance": null,
@@ -7457,8 +7528,8 @@
         ]
       },
       "gate": {
-        "verdict": null,
-        "known": false
+        "verdict": "GATE_NOT_OBSERVABLE",
+        "known": true
       },
       "identity_registry": null,
       "compliance": null,
@@ -7523,8 +7594,8 @@
         ]
       },
       "gate": {
-        "verdict": null,
-        "known": false
+        "verdict": "NO_SUPPLY",
+        "known": true
       },
       "identity_registry": null,
       "compliance": null,
@@ -7537,7 +7608,7 @@
       "assessment": {
         "erc20_answers": true,
         "gate_observable": null,
-        "unobservable_because": "no_credentialed_holder_known",
+        "unobservable_because": "no_supply",
         "refuses_uncredentialed": null,
         "checks_substance": false,
         "disclosure_stated": null,
@@ -7589,8 +7660,8 @@
         ]
       },
       "gate": {
-        "verdict": null,
-        "known": false
+        "verdict": "GATE_NOT_OBSERVABLE",
+        "known": true
       },
       "identity_registry": null,
       "compliance": null,
@@ -7655,8 +7726,8 @@
         ]
       },
       "gate": {
-        "verdict": null,
-        "known": false
+        "verdict": "GATE_NOT_OBSERVABLE",
+        "known": true
       },
       "identity_registry": null,
       "compliance": null,
@@ -7721,8 +7792,8 @@
         ]
       },
       "gate": {
-        "verdict": null,
-        "known": false
+        "verdict": "GATE_NOT_OBSERVABLE",
+        "known": true
       },
       "identity_registry": null,
       "compliance": null,
@@ -7787,8 +7858,8 @@
         ]
       },
       "gate": {
-        "verdict": null,
-        "known": false
+        "verdict": "GATE_NOT_OBSERVABLE",
+        "known": true
       },
       "identity_registry": null,
       "compliance": null,
@@ -7919,8 +7990,8 @@
         ]
       },
       "gate": {
-        "verdict": null,
-        "known": false
+        "verdict": "GATE_NOT_OBSERVABLE",
+        "known": true
       },
       "identity_registry": null,
       "compliance": null,
@@ -8028,7 +8099,7 @@
       "implementation": {
         "id": "78bdd43dfea44d28",
         "kind": "erc1967-proxy",
-        "siblings": 30,
+        "siblings": 29,
         "size": 122
       },
       "conformance": {
@@ -8095,7 +8166,7 @@
       "implementation": {
         "id": "78bdd43dfea44d28",
         "kind": "erc1967-proxy",
-        "siblings": 30,
+        "siblings": 29,
         "size": 122
       },
       "conformance": {
@@ -8231,7 +8302,7 @@
       "implementation": {
         "id": "5f623aa3e9743fab",
         "kind": "erc1967-proxy",
-        "siblings": 63,
+        "siblings": 62,
         "size": 122
       },
       "conformance": {
@@ -8298,14 +8369,14 @@
       "implementation": {
         "id": "5f623aa3e9743fab",
         "kind": "erc1967-proxy",
-        "siblings": 63,
+        "siblings": 62,
         "size": 122
       },
       "conformance": {
         "verdict": "NON_CONFORMANT",
-        "passed": 4,
-        "failed": 9,
-        "not_observable": 14,
+        "passed": 6,
+        "failed": 10,
+        "not_observable": 11,
         "not_applicable": 0,
         "failed_ids": [
           "IFACE-IDENTITY-REGISTRY",
@@ -8316,26 +8387,27 @@
           "IFACE-ONCHAINID",
           "IFACE-VERSION",
           "IFACE-OWNER",
-          "IFACE-IS-AGENT"
+          "IFACE-IS-AGENT",
+          "CTRL-POSITIVE"
         ]
       },
       "gate": {
-        "verdict": null,
-        "known": false
+        "verdict": "GATE_NOT_OBSERVABLE",
+        "known": true
       },
       "identity_registry": null,
       "compliance": null,
       "provenance": {
         "fabricated_balance": false,
         "notes": [],
-        "holder": null,
-        "receiver": null
+        "holder": "0x03681955065AF6EA51660dd63e7634fd0dE4d0a8",
+        "receiver": "0xBe58C5eE13bE6a4aD8C9735c10a2967ED528CfBB"
       },
       "assessment": {
         "erc20_answers": true,
         "gate_observable": null,
-        "unobservable_because": "no_credentialed_holder_known",
-        "refuses_uncredentialed": null,
+        "unobservable_because": "gate_not_reachable",
+        "refuses_uncredentialed": true,
         "checks_substance": false,
         "disclosure_stated": null,
         "refusals_durable": null,
@@ -8365,7 +8437,7 @@
       "implementation": {
         "id": "5f623aa3e9743fab",
         "kind": "erc1967-proxy",
-        "siblings": 63,
+        "siblings": 62,
         "size": 122
       },
       "conformance": {
@@ -8704,7 +8776,7 @@
       "implementation": {
         "id": "5f623aa3e9743fab",
         "kind": "erc1967-proxy",
-        "siblings": 63,
+        "siblings": 62,
         "size": 122
       },
       "conformance": {
@@ -9230,7 +9302,7 @@
       "implementation": {
         "id": "5f623aa3e9743fab",
         "kind": "erc1967-proxy",
-        "siblings": 63,
+        "siblings": 62,
         "size": 122
       },
       "conformance": {
@@ -9943,7 +10015,7 @@
       "implementation": {
         "id": "78bdd43dfea44d28",
         "kind": "erc1967-proxy",
-        "siblings": 30,
+        "siblings": 29,
         "size": 122
       },
       "conformance": {
@@ -10138,7 +10210,7 @@
       "implementation": {
         "id": "5f623aa3e9743fab",
         "kind": "erc1967-proxy",
-        "siblings": 63,
+        "siblings": 62,
         "size": 122
       },
       "conformance": {
@@ -10269,7 +10341,7 @@
       "implementation": {
         "id": "5f623aa3e9743fab",
         "kind": "erc1967-proxy",
-        "siblings": 63,
+        "siblings": 62,
         "size": 122
       },
       "conformance": {
@@ -10336,7 +10408,7 @@
       "implementation": {
         "id": "5f623aa3e9743fab",
         "kind": "erc1967-proxy",
-        "siblings": 63,
+        "siblings": 62,
         "size": 122
       },
       "conformance": {
@@ -10542,7 +10614,7 @@
       "implementation": {
         "id": "5f623aa3e9743fab",
         "kind": "erc1967-proxy",
-        "siblings": 63,
+        "siblings": 62,
         "size": 122
       },
       "conformance": {
@@ -10609,7 +10681,7 @@
       "implementation": {
         "id": "5f623aa3e9743fab",
         "kind": "erc1967-proxy",
-        "siblings": 63,
+        "siblings": 62,
         "size": 122
       },
       "conformance": {
@@ -10746,7 +10818,7 @@
       "implementation": {
         "id": "78bdd43dfea44d28",
         "kind": "erc1967-proxy",
-        "siblings": 30,
+        "siblings": 29,
         "size": 122
       },
       "conformance": {
@@ -11863,7 +11935,7 @@
       "implementation": {
         "id": "78bdd43dfea44d28",
         "kind": "erc1967-proxy",
-        "siblings": 30,
+        "siblings": 29,
         "size": 122
       },
       "conformance": {
@@ -11994,7 +12066,7 @@
       "implementation": {
         "id": "78bdd43dfea44d28",
         "kind": "erc1967-proxy",
-        "siblings": 30,
+        "siblings": 29,
         "size": 122
       },
       "conformance": {
@@ -12061,7 +12133,7 @@
       "implementation": {
         "id": "78bdd43dfea44d28",
         "kind": "erc1967-proxy",
-        "siblings": 30,
+        "siblings": 29,
         "size": 122
       },
       "conformance": {
@@ -12320,7 +12392,7 @@
       "implementation": {
         "id": "5f623aa3e9743fab",
         "kind": "erc1967-proxy",
-        "siblings": 63,
+        "siblings": 62,
         "size": 122
       },
       "conformance": {
@@ -12456,7 +12528,7 @@
       "implementation": {
         "id": "5f623aa3e9743fab",
         "kind": "erc1967-proxy",
-        "siblings": 63,
+        "siblings": 62,
         "size": 122
       },
       "conformance": {
@@ -12592,7 +12664,7 @@
       "implementation": {
         "id": "5f623aa3e9743fab",
         "kind": "erc1967-proxy",
-        "siblings": 63,
+        "siblings": 62,
         "size": 122
       },
       "conformance": {
@@ -12659,7 +12731,7 @@
       "implementation": {
         "id": "5f623aa3e9743fab",
         "kind": "erc1967-proxy",
-        "siblings": 63,
+        "siblings": 62,
         "size": 122
       },
       "conformance": {
@@ -12796,7 +12868,7 @@
       "implementation": {
         "id": "5f623aa3e9743fab",
         "kind": "erc1967-proxy",
-        "siblings": 63,
+        "siblings": 62,
         "size": 122
       },
       "conformance": {
@@ -12863,7 +12935,7 @@
       "implementation": {
         "id": "5f623aa3e9743fab",
         "kind": "erc1967-proxy",
-        "siblings": 63,
+        "siblings": 62,
         "size": 122
       },
       "conformance": {
@@ -13000,7 +13072,7 @@
       "implementation": {
         "id": "5f623aa3e9743fab",
         "kind": "erc1967-proxy",
-        "siblings": 63,
+        "siblings": 62,
         "size": 122
       },
       "conformance": {
@@ -13067,7 +13139,7 @@
       "implementation": {
         "id": "5f623aa3e9743fab",
         "kind": "erc1967-proxy",
-        "siblings": 63,
+        "siblings": 62,
         "size": 122
       },
       "conformance": {
@@ -13204,7 +13276,7 @@
       "implementation": {
         "id": "5f623aa3e9743fab",
         "kind": "erc1967-proxy",
-        "siblings": 63,
+        "siblings": 62,
         "size": 122
       },
       "conformance": {
@@ -13340,7 +13412,7 @@
       "implementation": {
         "id": "5f623aa3e9743fab",
         "kind": "erc1967-proxy",
-        "siblings": 63,
+        "siblings": 62,
         "size": 122
       },
       "conformance": {
@@ -13407,7 +13479,7 @@
       "implementation": {
         "id": "5f623aa3e9743fab",
         "kind": "erc1967-proxy",
-        "siblings": 63,
+        "siblings": 62,
         "size": 122
       },
       "conformance": {
@@ -13544,7 +13616,7 @@
       "implementation": {
         "id": "5f623aa3e9743fab",
         "kind": "erc1967-proxy",
-        "siblings": 63,
+        "siblings": 62,
         "size": 122
       },
       "conformance": {
@@ -13681,7 +13753,7 @@
       "implementation": {
         "id": "5f623aa3e9743fab",
         "kind": "erc1967-proxy",
-        "siblings": 63,
+        "siblings": 62,
         "size": 122
       },
       "conformance": {
@@ -13748,7 +13820,7 @@
       "implementation": {
         "id": "5f623aa3e9743fab",
         "kind": "erc1967-proxy",
-        "siblings": 63,
+        "siblings": 62,
         "size": 122
       },
       "conformance": {
@@ -13885,7 +13957,7 @@
       "implementation": {
         "id": "5f623aa3e9743fab",
         "kind": "erc1967-proxy",
-        "siblings": 63,
+        "siblings": 62,
         "size": 122
       },
       "conformance": {
@@ -13952,7 +14024,7 @@
       "implementation": {
         "id": "5f623aa3e9743fab",
         "kind": "erc1967-proxy",
-        "siblings": 63,
+        "siblings": 62,
         "size": 122
       },
       "conformance": {
@@ -14019,7 +14091,7 @@
       "implementation": {
         "id": "5f623aa3e9743fab",
         "kind": "erc1967-proxy",
-        "siblings": 63,
+        "siblings": 62,
         "size": 122
       },
       "conformance": {
@@ -14154,9 +14226,9 @@
         "why_no_stage": "The gate could not be observed, so no grade is defensible. This is a statement about our access, not a failure by the token."
       },
       "implementation": {
-        "id": "5f623aa3e9743fab",
-        "kind": "erc1967-proxy",
-        "siblings": 63,
+        "id": "bc48609e76467948",
+        "kind": "direct",
+        "siblings": 1,
         "size": 122
       },
       "conformance": {
@@ -14223,7 +14295,7 @@
       "implementation": {
         "id": "5f623aa3e9743fab",
         "kind": "erc1967-proxy",
-        "siblings": 63,
+        "siblings": 62,
         "size": 122
       },
       "conformance": {
@@ -14360,7 +14432,7 @@
       "implementation": {
         "id": "5f623aa3e9743fab",
         "kind": "erc1967-proxy",
-        "siblings": 63,
+        "siblings": 62,
         "size": 122
       },
       "conformance": {
@@ -14427,7 +14499,7 @@
       "implementation": {
         "id": "5f623aa3e9743fab",
         "kind": "erc1967-proxy",
-        "siblings": 63,
+        "siblings": 62,
         "size": 122
       },
       "conformance": {
@@ -14564,7 +14636,7 @@
       "implementation": {
         "id": "5f623aa3e9743fab",
         "kind": "erc1967-proxy",
-        "siblings": 63,
+        "siblings": 62,
         "size": 122
       },
       "conformance": {
@@ -14631,7 +14703,7 @@
       "implementation": {
         "id": "5f623aa3e9743fab",
         "kind": "erc1967-proxy",
-        "siblings": 63,
+        "siblings": 62,
         "size": 122
       },
       "conformance": {
@@ -14767,7 +14839,7 @@
       "implementation": {
         "id": "5f623aa3e9743fab",
         "kind": "erc1967-proxy",
-        "siblings": 63,
+        "siblings": 62,
         "size": 122
       },
       "conformance": {
@@ -14834,7 +14906,7 @@
       "implementation": {
         "id": "5f623aa3e9743fab",
         "kind": "erc1967-proxy",
-        "siblings": 63,
+        "siblings": 62,
         "size": 122
       },
       "conformance": {
@@ -14971,7 +15043,7 @@
       "implementation": {
         "id": "5f623aa3e9743fab",
         "kind": "erc1967-proxy",
-        "siblings": 63,
+        "siblings": 62,
         "size": 122
       },
       "conformance": {
@@ -15038,7 +15110,7 @@
       "implementation": {
         "id": "5f623aa3e9743fab",
         "kind": "erc1967-proxy",
-        "siblings": 63,
+        "siblings": 62,
         "size": 122
       },
       "conformance": {
@@ -15175,7 +15247,7 @@
       "implementation": {
         "id": "5f623aa3e9743fab",
         "kind": "erc1967-proxy",
-        "siblings": 63,
+        "siblings": 62,
         "size": 122
       },
       "conformance": {
@@ -15242,7 +15314,7 @@
       "implementation": {
         "id": "5f623aa3e9743fab",
         "kind": "erc1967-proxy",
-        "siblings": 63,
+        "siblings": 62,
         "size": 122
       },
       "conformance": {
@@ -15378,7 +15450,7 @@
       "implementation": {
         "id": "5f623aa3e9743fab",
         "kind": "erc1967-proxy",
-        "siblings": 63,
+        "siblings": 62,
         "size": 122
       },
       "conformance": {
@@ -15445,7 +15517,7 @@
       "implementation": {
         "id": "5f623aa3e9743fab",
         "kind": "erc1967-proxy",
-        "siblings": 63,
+        "siblings": 62,
         "size": 122
       },
       "conformance": {
@@ -15581,7 +15653,7 @@
       "implementation": {
         "id": "5f623aa3e9743fab",
         "kind": "erc1967-proxy",
-        "siblings": 63,
+        "siblings": 62,
         "size": 122
       },
       "conformance": {
@@ -15648,7 +15720,7 @@
       "implementation": {
         "id": "5f623aa3e9743fab",
         "kind": "erc1967-proxy",
-        "siblings": 63,
+        "siblings": 62,
         "size": 122
       },
       "conformance": {
@@ -15784,7 +15856,7 @@
       "implementation": {
         "id": "5f623aa3e9743fab",
         "kind": "erc1967-proxy",
-        "siblings": 63,
+        "siblings": 62,
         "size": 122
       },
       "conformance": {
@@ -15920,7 +15992,7 @@
       "implementation": {
         "id": "5f623aa3e9743fab",
         "kind": "erc1967-proxy",
-        "siblings": 63,
+        "siblings": 62,
         "size": 122
       },
       "conformance": {
@@ -16057,7 +16129,7 @@
       "implementation": {
         "id": "5f623aa3e9743fab",
         "kind": "erc1967-proxy",
-        "siblings": 63,
+        "siblings": 62,
         "size": 122
       },
       "conformance": {
@@ -16124,7 +16196,7 @@
       "implementation": {
         "id": "5f623aa3e9743fab",
         "kind": "erc1967-proxy",
-        "siblings": 63,
+        "siblings": 62,
         "size": 122
       },
       "conformance": {
@@ -16260,7 +16332,7 @@
       "implementation": {
         "id": "5f623aa3e9743fab",
         "kind": "erc1967-proxy",
-        "siblings": 63,
+        "siblings": 62,
         "size": 122
       },
       "conformance": {
@@ -16327,7 +16399,7 @@
       "implementation": {
         "id": "5f623aa3e9743fab",
         "kind": "erc1967-proxy",
-        "siblings": 63,
+        "siblings": 62,
         "size": 122
       },
       "conformance": {
@@ -16394,7 +16466,7 @@
       "implementation": {
         "id": "5f623aa3e9743fab",
         "kind": "erc1967-proxy",
-        "siblings": 63,
+        "siblings": 62,
         "size": 122
       },
       "conformance": {
@@ -16531,7 +16603,7 @@
       "implementation": {
         "id": "5f623aa3e9743fab",
         "kind": "erc1967-proxy",
-        "siblings": 63,
+        "siblings": 62,
         "size": 122
       },
       "conformance": {
@@ -16598,7 +16670,7 @@
       "implementation": {
         "id": "5f623aa3e9743fab",
         "kind": "erc1967-proxy",
-        "siblings": 63,
+        "siblings": 62,
         "size": 122
       },
       "conformance": {
@@ -16665,7 +16737,7 @@
       "implementation": {
         "id": "78bdd43dfea44d28",
         "kind": "erc1967-proxy",
-        "siblings": 30,
+        "siblings": 29,
         "size": 122
       },
       "conformance": {
@@ -16732,7 +16804,7 @@
       "implementation": {
         "id": "78bdd43dfea44d28",
         "kind": "erc1967-proxy",
-        "siblings": 30,
+        "siblings": 29,
         "size": 122
       },
       "conformance": {
@@ -16799,7 +16871,7 @@
       "implementation": {
         "id": "78bdd43dfea44d28",
         "kind": "erc1967-proxy",
-        "siblings": 30,
+        "siblings": 29,
         "size": 122
       },
       "conformance": {
@@ -16866,7 +16938,7 @@
       "implementation": {
         "id": "78bdd43dfea44d28",
         "kind": "erc1967-proxy",
-        "siblings": 30,
+        "siblings": 29,
         "size": 122
       },
       "conformance": {
@@ -16933,7 +17005,7 @@
       "implementation": {
         "id": "78bdd43dfea44d28",
         "kind": "erc1967-proxy",
-        "siblings": 30,
+        "siblings": 29,
         "size": 122
       },
       "conformance": {
@@ -17000,7 +17072,7 @@
       "implementation": {
         "id": "78bdd43dfea44d28",
         "kind": "erc1967-proxy",
-        "siblings": 30,
+        "siblings": 29,
         "size": 122
       },
       "conformance": {
@@ -17067,7 +17139,7 @@
       "implementation": {
         "id": "5f623aa3e9743fab",
         "kind": "erc1967-proxy",
-        "siblings": 63,
+        "siblings": 62,
         "size": 122
       },
       "conformance": {
@@ -17089,8 +17161,8 @@
         ]
       },
       "gate": {
-        "verdict": null,
-        "known": false
+        "verdict": "NO_SUPPLY",
+        "known": true
       },
       "identity_registry": null,
       "compliance": null,
@@ -17103,7 +17175,7 @@
       "assessment": {
         "erc20_answers": true,
         "gate_observable": null,
-        "unobservable_because": "no_credentialed_holder_known",
+        "unobservable_because": "no_supply",
         "refuses_uncredentialed": null,
         "checks_substance": false,
         "disclosure_stated": null,
@@ -17201,7 +17273,7 @@
       "implementation": {
         "id": "5f623aa3e9743fab",
         "kind": "erc1967-proxy",
-        "siblings": 63,
+        "siblings": 62,
         "size": 122
       },
       "conformance": {
@@ -17223,8 +17295,8 @@
         ]
       },
       "gate": {
-        "verdict": null,
-        "known": false
+        "verdict": "GATE_NOT_OBSERVABLE",
+        "known": true
       },
       "identity_registry": null,
       "compliance": null,
@@ -17268,7 +17340,7 @@
       "implementation": {
         "id": "5f623aa3e9743fab",
         "kind": "erc1967-proxy",
-        "siblings": 63,
+        "siblings": 62,
         "size": 122
       },
       "conformance": {
@@ -17335,7 +17407,7 @@
       "implementation": {
         "id": "78bdd43dfea44d28",
         "kind": "erc1967-proxy",
-        "siblings": 30,
+        "siblings": 29,
         "size": 122
       },
       "conformance": {
@@ -17402,7 +17474,7 @@
       "implementation": {
         "id": "5f623aa3e9743fab",
         "kind": "erc1967-proxy",
-        "siblings": 63,
+        "siblings": 62,
         "size": 122
       },
       "conformance": {
@@ -17852,72 +17924,6 @@
       }
     },
     {
-      "token": "0x7a78912533b43c483621200b4919806c0b855e5b",
-      "symbol": "cBOND2",
-      "chain": "base",
-      "network": "Base Sepolia",
-      "in_scope": true,
-      "stage": {
-        "stage": null,
-        "label": "No stage",
-        "blocked_at": 0,
-        "blocking": [
-          {
-            "key": "gate_observable",
-            "question": "Can a stranger observe this token's transfer gate reach a decision?",
-            "answer": "unknown"
-          }
-        ],
-        "why_no_stage": "The gate could not be observed, so no grade is defensible. This is a statement about our access, not a failure by the token."
-      },
-      "implementation": {
-        "id": "e3848831ed4bd3c9",
-        "kind": "direct",
-        "siblings": 1,
-        "size": 7653
-      },
-      "conformance": {
-        "verdict": "NON_CONFORMANT",
-        "passed": 8,
-        "failed": 8,
-        "not_observable": 11,
-        "not_applicable": 0,
-        "failed_ids": [
-          "IFACE-IDENTITY-REGISTRY",
-          "IFACE-COMPLIANCE",
-          "IFACE-PAUSED",
-          "IFACE-IS-FROZEN",
-          "IFACE-FROZEN-TOKENS",
-          "IFACE-ONCHAINID",
-          "IFACE-VERSION",
-          "IFACE-IS-AGENT"
-        ]
-      },
-      "gate": {
-        "verdict": null,
-        "known": false
-      },
-      "identity_registry": null,
-      "compliance": null,
-      "provenance": {
-        "fabricated_balance": false,
-        "notes": [],
-        "holder": "0x83C130ed9fb92830F09ea2b30E49009EF03065Bb",
-        "receiver": "0x03681955065AF6EA51660dd63e7634fd0dE4d0a8"
-      },
-      "assessment": {
-        "erc20_answers": true,
-        "gate_observable": null,
-        "unobservable_because": "gate_not_reachable",
-        "refuses_uncredentialed": true,
-        "checks_substance": false,
-        "disclosure_stated": null,
-        "refusals_durable": null,
-        "exit_exists": null,
-        "no_seizure": null
-      }
-    },
-    {
       "token": "0xe482db1c83bb1a22c93642ad2494845dd367a369",
       "symbol": "csETH",
       "chain": "base",
@@ -17960,8 +17966,8 @@
         ]
       },
       "gate": {
-        "verdict": null,
-        "known": false
+        "verdict": "NO_SUPPLY",
+        "known": true
       },
       "identity_registry": null,
       "compliance": null,
@@ -17974,7 +17980,7 @@
       "assessment": {
         "erc20_answers": true,
         "gate_observable": null,
-        "unobservable_because": "no_credentialed_holder_known",
+        "unobservable_because": "no_supply",
         "refuses_uncredentialed": null,
         "checks_substance": false,
         "disclosure_stated": null,
@@ -18026,8 +18032,8 @@
         ]
       },
       "gate": {
-        "verdict": null,
-        "known": false
+        "verdict": "NO_SUPPLY",
+        "known": true
       },
       "identity_registry": null,
       "compliance": null,
@@ -18040,7 +18046,7 @@
       "assessment": {
         "erc20_answers": true,
         "gate_observable": null,
-        "unobservable_because": "no_credentialed_holder_known",
+        "unobservable_because": "no_supply",
         "refuses_uncredentialed": null,
         "checks_substance": false,
         "disclosure_stated": null,
@@ -18694,7 +18700,7 @@
       "implementation": {
         "id": "78bdd43dfea44d28",
         "kind": "erc1967-proxy",
-        "siblings": 30,
+        "siblings": 29,
         "size": 122
       },
       "conformance": {
@@ -19036,7 +19042,7 @@
       "implementation": {
         "id": "78bdd43dfea44d28",
         "kind": "erc1967-proxy",
-        "siblings": 30,
+        "siblings": 29,
         "size": 122
       },
       "conformance": {
@@ -19173,7 +19179,7 @@
       "implementation": {
         "id": "78bdd43dfea44d28",
         "kind": "erc1967-proxy",
-        "siblings": 30,
+        "siblings": 29,
         "size": 122
       },
       "conformance": {
@@ -19356,7 +19362,7 @@
       "implementation": {
         "id": "78bdd43dfea44d28",
         "kind": "erc1967-proxy",
-        "siblings": 30,
+        "siblings": 29,
         "size": 122
       },
       "conformance": {
@@ -20513,7 +20519,7 @@
       "implementation": {
         "id": "78bdd43dfea44d28",
         "kind": "erc1967-proxy",
-        "siblings": 30,
+        "siblings": 29,
         "size": 122
       },
       "conformance": {
@@ -20635,7 +20641,7 @@
       "implementation": {
         "id": "78bdd43dfea44d28",
         "kind": "erc1967-proxy",
-        "siblings": 30,
+        "siblings": 29,
         "size": 122
       },
       "conformance": {

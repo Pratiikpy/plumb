@@ -205,6 +205,9 @@ Track 1 asks for CVA in the core flow from issuance. We issued one.
 | Request | `IA20260808223456233580` · `applyStatus: ISSUED` |
 | Compliance rule | `min_tier: 10`, read back from Cleanverse's own `/atoken/rules` |
 | Admin | `0x0FBDC3209F52bcc999039d67F03F5c888400cFb2`, holds `DEFAULT_ADMIN_ROLE` on chain |
+| `MINTER_ROLE` granted | `0x0098b1cb01bab2a2a601d942248f1a8d84b0e2126310863abd13fb71140cb9d8` |
+| **Minted** | `0x78254411879cc09ba2682f28269f9cec98d231e8e66a2eefccb5e956f93d5138` — 1.000000 PVRWB to the tier-20 holder |
+| Supply now | `totalSupply 1000000`, all of it held by a credentialed address |
 
 Every step is verified rather than assumed: the contract answers `name`, `symbol` and
 `decimals` on Base Sepolia; the admin wallet's `hasRole(DEFAULT_ADMIN_ROLE)` returns
@@ -215,6 +218,22 @@ credentialed address and **2 (no A-Pass)** for an uncredentialed one.
 The `min_tier: 10` floor is the point. It is the substance requirement Cleanverse's
 deployed gate does not itself make, and the one the Register records as unmeasured
 across all {{graded}} permissioned tokens. Our asset enforces it.
+
+The asset is not an empty shell: `MINTER_ROLE` was granted and 1.000000 PVRWB minted
+to the credentialed holder, so the token has real supply held by a real A-Pass. That
+also made its gate driveable — the conformance sweep now finds a genuine holder for it
+with **no fabricated balance**, and its conformance rose from 4 passed to 6.
+
+**It still reads "No stage" in our own Register, and we left it that way.** The gate
+prober's holder discovery did not find the mint, so no gate verdict exists for it, and
+"we could not look" is never Stage 0 — including for us. Editing our own row would cost
+the table the only thing that makes it worth reading.
+
+**Running that prober on Base for the first time was itself a finding.** It supports
+six chains and had only ever been run on Monad, so 181 Base A-Tokens were being reported
+as gates we could not observe when the truth was that we had never pointed the
+instrument at them. Run properly: 3 ENFORCING, 115 no supply, 63 still unobservable —
+and one more token earned Stage 0, taking the table from 24 to 25.
 
 The admin wallet was generated fresh for this. The deployer key used elsewhere in this
 repo was exposed in a working transcript, and an exposed key must never hold a

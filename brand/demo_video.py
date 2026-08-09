@@ -229,6 +229,39 @@ def scenes(base):
     ]
 
 
+
+def first_painted_second(path, limit=14.0, step=0.5):
+    """The timestamp where a scene stops being a blank page.
+
+    Playwright records from the instant the context opens, so a scene that waits
+    for a live chain read films the wait: the first cut of this demo held 3.5
+    seconds of pure white between its title card and any content. Nothing in the
+    pipeline noticed, because the file was the right length and the right size.
+
+    Rather than hand-trim one scene, every scene is measured and its blank lead-in
+    dropped. Returns 0.0 when the scene is never flat, so a legitimately pale
+    screen is not mistaken for an empty one.
+    """
+    try:
+        from PIL import Image, ImageStat
+    except ImportError:
+        return 0.0
+    import tempfile
+    t = 0.0
+    with tempfile.TemporaryDirectory() as tmp:
+        while t < limit:
+            f = os.path.join(tmp, "f.png")
+            r = subprocess.run(["ffmpeg", "-y", "-hide_banner", "-loglevel", "error",
+                                "-ss", str(t), "-i", path, "-frames:v", "1", f],
+                               capture_output=True)
+            if r.returncode or not os.path.exists(f):
+                return max(0.0, t - step)
+            if ImageStat.Stat(Image.open(f).convert("L")).stddev[0] >= 2.5:
+                return max(0.0, t - step)      # keep a beat before the paint
+            t += step
+    return 0.0
+
+
 def main(argv=None) -> int:
     p = argparse.ArgumentParser(description="Record the Plumb demo.")
     p.add_argument("--base", default="https://plumb.vercel.app")
@@ -277,7 +310,10 @@ def main(argv=None) -> int:
             cpath = os.path.join(raw, f"{name}-card.mp4")
             card(cpath, title, sub, dark=(name in ("05-archive",)))
             spath = os.path.join(raw, f"{name}-body.mp4")
-            ff("-i", dest, "-r", "30", "-vf",
+            lead = first_painted_second(dest)
+            if lead > 0:
+                print(f"                 trimmed {lead:.1f}s of blank lead-in")
+            ff("-ss", str(lead), "-i", dest, "-r", "30", "-vf",
                f"scale={W}:{H}:force_original_aspect_ratio=decrease,"
                f"pad={W}:{H}:(ow-iw)/2:(oh-ih)/2:color=0x0A0A0A",
                "-pix_fmt", "yuv420p", "-an", spath)

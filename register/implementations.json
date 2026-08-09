@@ -574,8 +574,8 @@
       "chain": "base",
       "symbol": "LW14685623",
       "in_scope": true,
-      "impl": "78bdd43dfea44d28",
-      "kind": "erc1967-proxy",
+      "impl": "0x5a520e9992d30416c33e2dcdc2d8f3befce426da",
+      "kind": "erc1967-proxy (target unreadable)",
       "size": 122
     },
     "0x2740fdfd7eb26085424b2b79ac28992691645c82": {
@@ -1174,8 +1174,8 @@
       "chain": "base",
       "symbol": "VBCWT02",
       "in_scope": true,
-      "impl": "5f623aa3e9743fab",
-      "kind": "erc1967-proxy",
+      "impl": "bc48609e76467948",
+      "kind": "direct",
       "size": 122
     },
     "0x647b6f324b4cda38f5998e3bdbddc5b21d2952cc": {
@@ -2950,10 +2950,6 @@
           "symbol": "VBCWT01"
         },
         {
-          "token": "0xaef6b2899447d0c151a56b6f0e006503b51e3798",
-          "symbol": "VBCWT02"
-        },
-        {
           "token": "0x647b6f324b4cda38f5998e3bdbddc5b21d2952cc",
           "symbol": "VBHMH01"
         },
@@ -3098,7 +3094,7 @@
           "symbol": "PVRWB"
         }
       ],
-      "in_scope": 63
+      "in_scope": 62
     },
     {
       "chain": "base",
@@ -3220,13 +3216,9 @@
         {
           "token": "0x958450b4896788ae0ac9d3766471b100653798fd",
           "symbol": "AL14615115"
-        },
-        {
-          "token": "0x504a34499d967169bb1f16d52d3cd8cae9ab3f80",
-          "symbol": "LW14685623"
         }
       ],
-      "in_scope": 27
+      "in_scope": 26
     },
     {
       "chain": "base",
@@ -3774,6 +3766,18 @@
     },
     {
       "chain": "base",
+      "impl": "0x5a520e9992d30416c33e2dcdc2d8f3befce426da",
+      "kind": "erc1967-proxy (target unreadable)",
+      "members": [
+        {
+          "token": "0x504a34499d967169bb1f16d52d3cd8cae9ab3f80",
+          "symbol": "LW14685623"
+        }
+      ],
+      "in_scope": 1
+    },
+    {
+      "chain": "base",
       "impl": "0b95a434b1e28874",
       "kind": "direct",
       "members": [
@@ -3987,6 +3991,18 @@
         }
       ],
       "in_scope": 0
+    },
+    {
+      "chain": "base",
+      "impl": "bc48609e76467948",
+      "kind": "direct",
+      "members": [
+        {
+          "token": "0xaef6b2899447d0c151a56b6f0e006503b51e3798",
+          "symbol": "VBCWT02"
+        }
+      ],
+      "in_scope": 1
     },
     {
       "chain": "base",
@@ -4401,7 +4417,7 @@
   "summary": {
     "tokens": 310,
     "in_scope_tokens": 277,
-    "in_scope_implementations": 66,
+    "in_scope_implementations": 68,
     "largest_group": 81,
     "unreadable": 0
   },

@@ -34,11 +34,12 @@ Not signed off: anything implying mainnet, and the four items in §5.
 | Proof deck | L0+ | GREEN | Contrast fixed to AA in both themes |
 | Keyboard-only operation | L2 | GREEN | Load reachable in 6 tabs, Enter fires it, focus ring visible |
 | Offline degradation | L2 | GREEN | Reports a connection problem, never an empty ledger |
-| Demo film | — | GREEN | 7 scenes, 106s, every scene asserts before it films |
+| Demo film | — | GREEN | 7 scenes, 95s, every scene asserts before it films; no blank stretch |
 
 **Totals:** 324 unit tests · 143 acceptance checks · 102 Foundry tests (77 mock, 25
 forked against live Cleanverse) · 56 judge checks · 648 page-viewport visits · 32
-visual-QA screenshots · 0 defects outstanding.
+visual-QA screenshots. **One BLOCKER, five HIGH and two MED found and fixed; four
+items remain open and are listed below — none of them silently.**
 
 ## 3. Findings
 
@@ -69,6 +70,20 @@ and the page was doing it. *Fix:* relabelled to "check executions".
 of which opened the product's own front page. *Fix:* scene 00 is the live ledger, and
 it asserts a translated refusal is on screen before it records.
 
+### HIGH — fixed (second pass)
+
+**H4. The demo film held 3.5 seconds of pure white.** Playwright records from the
+instant the context opens, so the scene that waits for a live chain read filmed the
+wait. Nothing noticed: the file was the right length and the right size. *Fix:* every
+scene's blank lead-in is now measured and trimmed at assembly, not just the one that
+showed it. 95s film, no blank stretch anywhere — 5 isolated single frames remain, all
+at scene cuts.
+
+**H5. The gate prober had never been run on Base.** It supports six chains and had only
+ever been pointed at Monad, so 181 Base A-Tokens were reported as gates we could not
+observe when the truth was that we had never looked. *Fix:* run it — 3 ENFORCING, 115
+no supply, 63 genuinely unobservable. One token earned Stage 0 as a result, 24 → 25.
+
 ### MED — fixed
 
 **M1. Both connect fields were truncated** — `https://testnet-rpc.m` and
@@ -80,6 +95,12 @@ below 520px so all 42 characters fit.
 exempts targets constrained by line-height — but padding was added for touch anyway.
 
 ### Open — not fixed
+
+**O0. Our own A-Token reads "No stage" and we left it there.** It has real supply and a
+credentialed holder, and the conformance sweep finds it with no fabricated balance — but
+the gate prober's holder discovery did not pick up the fresh mint, so no gate verdict
+exists. "We could not look" is never Stage 0, including for us. Editing our own row
+would cost the table the only property that makes it worth reading.
 
 **O1. Stage 1 is empty across the whole register, including our own token.** Credential
 *substance* needs an identity registry and no deployed A-Token exposes one. Honest, and

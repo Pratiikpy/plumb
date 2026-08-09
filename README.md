@@ -84,8 +84,8 @@ never grades.
 
 ## What it measured
 
-**317 tokens across 6 EVM chains. 283 permissioned. 68 distinct
-implementations behind them. 24 reached Stage 0. None reached Stage 1.**
+**317 tokens across 6 EVM chains. 283 permissioned. 70 distinct
+implementations behind them. 25 reached Stage 0. None reached Stage 1.**
 
 Our own newly issued A-Token is one of them, graded by the same vectors — it is in
 the table because the universe is derived from Cleanverse's API, not curated by us.
