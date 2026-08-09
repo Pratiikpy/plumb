@@ -138,6 +138,12 @@ ul.lim li{border-left:2px solid var(--redline);padding:0 0 0 16px;margin-bottom:
 footer{padding:44px 0 70px;color:var(--graphite);font-size:13px}
 footer .mono{color:var(--fog)}
 
+/* Inline explorer links sit at 16px because the line-height constrains them, which
+   WCAG 2.5.8 permits. On a touch screen a little vertical padding still makes them
+   easier to hit without disturbing the line box. */
+@media(hover:none){
+  a.addr{padding:3px 0}
+}
 @media(max-width:860px){
   .sec{grid-template-columns:1fr;gap:14px;padding:44px 0}
   .meta{position:static}
@@ -157,7 +163,7 @@ footer .mono{color:var(--fog)}
   30 seconds.</p>
   <div class="chips">
     <span class="chip live">● deployed on Monad</span>
-    <span class="chip">570 checks passing</span>
+    <span class="chip">618 checks passing</span>
     <span class="chip">317 tokens measured</span>
     <span class="chip">12.36M blocks scanned</span>
     <span class="chip">reads live Cleanverse CVI</span>
@@ -750,7 +756,7 @@ totalSupply      : 1000000 [1e6]</pre></details>
     
 <p>No credentials, no permission, nothing held. Paste and run:</p>
 <pre class="term">git clone &lt;repo&gt; &amp;&amp; cd cleanverse
-./run.sh test        # 570 checks across 12 unit suites, forked
+./run.sh test        # 618 checks across 12 unit suites, forked
 
 # the headline, straight off the chain
 cast call 0x36489bE45fa84f70a0c2BDB11D824Be608CB12Dd \

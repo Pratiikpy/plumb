@@ -292,6 +292,31 @@ Cleanverse — and an automated visual QA pass over every page in two themes and
 widths, 0 defects.** Each honesty rule was deliberately broken to confirm its test
 fails: **26 mutations, 26 caught.** A test that cannot fail protects nothing.
 
+**And a 48-check judge walkthrough, because rendering is not working.** Visual QA
+passed every page while the flagship feature was broken for everyone but us: the
+index shipped an RPC default of `127.0.0.1:8546` and a ledger address that was never
+deployed, so a visitor's first click reached *their own* localhost and the table read
+"No decisions recorded" — an unanswered question dressed as an answer, on the project
+that exists to say those differ. `qa/judge.py` clicks what a judge clicks and asserts
+what came back: live chain reads, filters that narrow (317 → 283 → 34), search that
+narrows (317 → 6), headers that reorder, a tooltip that opens, a theme that repaints,
+and a wrong address that reports a failure instead of an empty ledger. It counts
+neither HTTP 200 nor an unchanged result as a pass. Every step is screenshotted.
+
+**Then we used it with real money.** Five transactions from three wallets on Monad
+testnet, each predicted with the view function before being sent: an issuance to a
+live tier-20 credential, an attested permit between two real holders, an attested
+refusal to an uncredentialed recipient, and two `send()` calls from throwaway wallets.
+All five succeeded — **including every refusal**, which is the thesis in one column.
+The ledger went 4 → 8 decisions and the site reads them back translated into English.
+Full receipts in `qa/end-to-end-transactions.md`.
+
+That run also corrected us. Two refusals we predicted as compliance failures were
+recorded as **mechanical**, because those wallets held no tokens and would have failed
+whatever their credentials said. `TransferDesk._classify` does that on purpose, and
+the invariant the README states — *insufficient balance never inflates a refusal
+count* — caught our own prediction.
+
 **And we found 11 of ours that could not fail.** The Foundry count was 88 until the
 fork suites were actually run. One used `modifier onlyFork { if (block.chainid !=
 10143) return; _; }`, so off-fork every test in it returned immediately and forge

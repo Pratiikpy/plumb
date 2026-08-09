@@ -59,7 +59,9 @@ No pip dependencies for anything that produces evidence.
 ```bash
 ./run.sh test                 # the gate: 324 unit tests, 143 acceptance checks,
                               # 102 Foundry tests (77 mock + 25 forked against
-                              # live Cleanverse), visual QA over every page
+                              # live Cleanverse), visual QA over every page, and a
+                              # 48-check judge walkthrough that drives the live
+                              # product rather than checking that it renders
 ./run.sh register             # derive the universe, measure, assemble, render
 ./run.sh register-snapshot    # append one immutable, chain-anchored snapshot
 ./run.sh register-serve       # read it locally
@@ -131,6 +133,15 @@ deliberately broken to confirm its test fires: **26 mutations, 26 caught.**
   assertions never ran. Both now skip visibly and both run forked in the gate, where a
   skip fails the build. Running them found five real breakages, including a live
   credential edited on chain since it was written.
+- **Rendering is not working, and we proved that the hard way.** Visual QA passed
+  every page while the flagship feature was broken for everyone but us: the index
+  shipped an RPC default of `127.0.0.1:8546` and a ledger address that was never
+  deployed, so a visitor's first click reached *their own* localhost, failed, and the
+  table read "No decisions recorded." An unanswered question dressed as an answer —
+  on the one project that exists to say those are different things. `qa/judge.py` now
+  drives the live product as a judge does: it clicks, types, filters, sorts, toggles
+  and reads back live chain state, and it refuses to count HTTP 200 or an unchanged
+  result as a pass.
 - **No published sentence may contain a control character.** `"\1"` in a non-raw Python
   string, meant as a backreference, inserted byte `0x01` and deleted two words from the
   README, the one-page summary and the live site. Every check passed, because every

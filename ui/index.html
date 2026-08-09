@@ -46,7 +46,15 @@
   label{display:block;font-size:12px;color:var(--muted);margin-bottom:5px}
   input,select,button{font:inherit;padding:9px 11px;border-radius:7px;
     border:1px solid var(--line);background:var(--panel);color:var(--ink)}
-  input{min-width:min(420px,100%);font-family:var(--mono);font-size:13px}
+  /* The RPC URL and the ledger address are the two things a visitor must be able
+     to READ to trust what they are looking at, and both were truncated to
+     "https://testnet-rpc.m" and "0x85D4fb97f61756c1934". min-width on the input was
+     defeated by the wrapping flex item, so the field grows with the row instead. */
+  form > div{flex:1 1 300px;min-width:0}
+  input{width:100%;min-width:0;font-family:var(--mono);font-size:13px}
+  /* A 42-character address does not fit a 390px screen at 13px mono. Shrinking the
+     type is better than clipping the value a visitor needs in order to verify it. */
+  @media(max-width:520px){ #ledger{font-size:11px} }
   button{background:var(--accent);color:#fff;border-color:transparent;cursor:pointer;font-weight:500}
   button.ghost{background:transparent;color:var(--ink)}
   button:hover{filter:brightness(1.08)}
@@ -112,12 +120,19 @@ nav.site .where{font-family:var(--mono,ui-monospace,monospace);font-size:11px;
   <form id="cfg" autocomplete="off">
     <div>
       <label for="rpc">RPC endpoint</label>
-      <input id="rpc" value="http://127.0.0.1:8546" spellcheck="false"
+      <!-- The public Monad testnet, not a local fork. These fields shipped pointing
+           at http://127.0.0.1:8546 and a ledger address that was never deployed, so
+           a visitor's first click reached THEIR OWN localhost, failed, and the table
+           said "No decisions recorded." For a project whose entire thesis is that an
+           unanswered question must never look like an answer, that was the worst
+           possible default. -->
+      <input id="rpc" value="https://testnet-rpc.monad.xyz" spellcheck="false"
              aria-describedby="rpc-help">
     </div>
     <div>
       <label for="ledger">RefusalLedger address</label>
-      <input id="ledger" value="0xC0BF43A4Ca27e0976195E6661b099742f10507e5" spellcheck="false">
+      <!-- The live RefusalLedger on Monad testnet, verified by reading its code. -->
+      <input id="ledger" value="0x85D4fb97f61756c1934Ce7C0d2A26B51fA7813A2" spellcheck="false">
     </div>
     <button type="submit">Load</button>
     <button type="button" class="ghost" id="demo">Load sample data</button>
@@ -375,6 +390,12 @@ async function load(){
 }
 
 $("#cfg").addEventListener("submit", e => { e.preventDefault(); load(); });
+
+// Load on arrival. The evidence is the product, and requiring a click before any of
+// it appears meant a visitor's first impression was five empty counters and an empty
+// table — indistinguishable from a ledger with nothing in it. The status line still
+// reports exactly what happened, so a failed read is never mistaken for an empty one.
+load();
 
 $("#demo").onclick = () => {
   render([

@@ -40,9 +40,18 @@ def parse(log: str) -> dict:
         d["unit_suites"] = len(unit)
         d["unit_per_suite"] = unit
 
+    # The judge walkthrough also prints PASS lines, and counting them as
+    # user-acceptance checks pushed that figure from 143 to 191 — a number the README
+    # quotes. They are a different kind of check against a different surface, so they
+    # are counted separately and subtracted rather than quietly merged.
+    judge = re.search(r"(\d+) of (\d+) checks passed", t)
+    if judge:
+        d["judge_passed"] = int(judge.group(1))
+        d["judge_checks"] = int(judge.group(2))
+
     # User-acceptance checks: one PASS line per check.
-    acc = len(re.findall(r"\bPASS ", t))
-    if acc:
+    acc = len(re.findall(r"\bPASS ", t)) - d.get("judge_passed", 0)
+    if acc > 0:
         d["acceptance_checks"] = acc
 
     # Foundry, local then forked. The forked run is matched by contract name, so
@@ -72,7 +81,8 @@ def parse(log: str) -> dict:
     # Foundry tests. Calling it "checks passing" would overstate coverage by
     # exactly that much, which is the kind of small lie nobody ever catches.
     parts = [d.get(k) for k in
-             ("unit_tests", "acceptance_checks", "forge_local", "forge_forked")]
+             ("unit_tests", "acceptance_checks", "forge_local", "forge_forked",
+              "judge_checks")]
     if all(p is not None for p in parts):
         d["total_check_executions"] = sum(parts)
     # Distinct Foundry tests, which is what a page should quote.
@@ -116,8 +126,8 @@ def main(argv=None) -> int:
     print(f"\n  GATE TOTALS -> {os.path.relpath(OUT, ROOT)}")
     print("  " + "-" * 58)
     for k in ("unit_tests", "unit_suites", "acceptance_checks", "forge_local",
-              "forge_forked", "forge_distinct", "visual_screenshots",
-              "total_check_executions"):
+              "forge_forked", "forge_distinct", "judge_checks",
+              "visual_screenshots", "total_check_executions"):
         if d.get(k) is not None:
             print(f"    {k:<22} {d[k]}")
     print()

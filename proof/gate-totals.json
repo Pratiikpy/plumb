@@ -6,7 +6,9 @@
   "forge_forked_skipped": 0,
   "forge_local": 78,
   "forge_local_skipped": 11,
-  "total_check_executions": 570,
+  "judge_checks": 48,
+  "judge_passed": 48,
+  "total_check_executions": 618,
   "unit_per_suite": [
     42,
     21,

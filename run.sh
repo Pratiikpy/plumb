@@ -144,6 +144,15 @@ sys.exit(0 if s.connect_ex(('127.0.0.1',$REGISTER_QA_PORT))==0 else 1)" && break
   # moved to 292 / 259 / 48 / 24 — the most prominent numbers in the deck were the
   # only ones nothing checked. And the PDF, which is what actually gets sent, had
   # drifted a day behind deck.html.
+  # Rendering is not working. Visual QA passed every page while the flagship feature
+  # was broken for everyone but us: the index shipped an RPC default of
+  # 127.0.0.1:8546 and a ledger address that was never deployed, so a visitor's first
+  # click hit their own localhost and the table said "No decisions recorded" — an
+  # unanswered question dressed as an answer, on the one project that exists to say
+  # those are different. This drives the live product as a judge does.
+  say "qa — judge walkthrough of the live product"
+  $PY qa/judge.py || fail=1
+
   say "brand — deck fit, contrast and figures"
   $PY brand/check_deck.py || fail=1
   $PY brand/build_deck.py --check || fail=1

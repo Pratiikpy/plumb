@@ -530,6 +530,12 @@ ul.lim li{{border-left:2px solid var(--redline);padding:0 0 0 16px;margin-bottom
 footer{{padding:44px 0 70px;color:var(--graphite);font-size:13px}}
 footer .mono{{color:var(--fog)}}
 
+/* Inline explorer links sit at 16px because the line-height constrains them, which
+   WCAG 2.5.8 permits. On a touch screen a little vertical padding still makes them
+   easier to hit without disturbing the line box. */
+@media(hover:none){{
+  a.addr{{padding:3px 0}}
+}}
 @media(max-width:860px){{
   .sec{{grid-template-columns:1fr;gap:14px;padding:44px 0}}
   .meta{{position:static}}
