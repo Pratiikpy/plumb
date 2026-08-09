@@ -2,8 +2,12 @@
   "base": "https://plumb.vercel.app",
   "scenes": [
     {
+      "scene": "00-refusal",
+      "shows": "8 decisions on chain"
+    },
+    {
       "scene": "01-table",
-      "shows": "292 rows"
+      "shows": "317 rows"
     },
     {
       "scene": "02-verdict",
@@ -26,6 +30,6 @@
       "shows": "figures substituted from the data"
     }
   ],
-  "duration_seconds": "70.200000",
+  "duration_seconds": "106.033333",
   "output": "C:\\Users\\prate\\cleanverse\\brand\\demo\\plumb-demo.mp4"
 }

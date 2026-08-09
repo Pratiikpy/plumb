@@ -31,6 +31,19 @@ import argparse, glob, io, json, os, shutil, subprocess, sys
 HERE = os.path.dirname(os.path.abspath(__file__))
 ROOT = os.path.dirname(HERE)
 OUT = os.path.join(HERE, "demo")
+
+# Subtitles quote real figures, so they come from the data. This film opened with
+# "292 tokens" for as long as the register said 317, because the sentence was typed.
+def _figs():
+    try:
+        with io.open(os.path.join(ROOT, "register", "register.json"), encoding="utf-8") as f:
+            d = json.load(f)
+        return d["tokens"], d["in_scope"], len(d.get("chains") or [])
+    except Exception:
+        return None, None, None
+
+
+TOKENS, GRADED, CHAINS = _figs()
 W, H = 1440, 900
 
 
@@ -81,6 +94,32 @@ def card(path, title, subtitle, seconds=2.6, dark=True):
 
 def scenes(base):
     """(name, title, subtitle, driver). The driver asserts, then performs."""
+
+    def s0(p):
+        """The thesis, on the live chain: a refusal that survived its transaction.
+
+        This film had six scenes and none of them opened the product's own front
+        page — the reader that shows a refusal, on chain, translated out of a hex
+        selector. That page is the entire argument, and it was missing from the demo
+        while the demo toured the table built to measure everyone else.
+        """
+        p.goto(f"{base}/", wait_until="networkidle")
+        p.evaluate("document.documentElement.setAttribute('data-theme','light')")
+        p.wait_for_timeout(7000)                    # a real chain read, not a fixture
+        status = p.inner_text("#rpc-help")
+        assert "Connected" in status, f"the ledger did not load: {status!r}"
+        total = int(p.inner_text("#s-total"))
+        assert total > 0, "the live ledger is empty"
+        body = p.inner_text("#rows")
+        assert "no A-Pass credential" in body, "no translated refusal on screen"
+        assert "RefusedMechanical" in body, "mechanical refusals are not distinguished"
+        p.wait_for_timeout(1600)
+        for y in (300, 640, 980):
+            p.evaluate(f"scrollTo({{top:{y},behavior:'smooth'}})")
+            p.wait_for_timeout(1500)
+        p.evaluate("scrollTo({top:0,behavior:'smooth'})")
+        p.wait_for_timeout(1100)
+        return f"{total} decisions on chain"
 
     def s1(p):
         p.goto(f"{base}/register/", wait_until="networkidle")
@@ -173,8 +212,10 @@ def scenes(base):
         return "figures substituted from the data"
 
     return [
+        ("00-refusal", "A refusal that survived its own transaction",
+         "Read back from Monad, translated out of a hex selector", s0),
         ("01-table", "Every permissioned token, measured",
-         "292 tokens, six chains, one versioned vector set", s1),
+         f"{TOKENS} tokens, {CHAINS} chains, one versioned vector set", s1),
         ("02-verdict", "A verdict never travels alone",
          "Each one carries the qualifier that makes it honest", s2),
         ("03-token", "The ladder, walked",
