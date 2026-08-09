@@ -1,35 +1,26 @@
 {
   "base": "https://plumb.vercel.app",
-  "scenes": [
+  "recorded_with": "brand/demo4k/record-plumb.mjs (Playwright recordVideo, 1600x900 native) + brand/demo4k/build-assembly.mjs (zoom-punch crops, captions, title/close cards, ffmpeg 4K lanczos upscale)",
+  "structure": [
+    { "scene": "00-cold-open", "shows": "the refused-row zoom-punch, silent, no branding — 4.3s on the live ledger table (5 of 7 recent rows refused, each with a real reason) before any logo appears" },
+    { "scene": "title-card", "shows": "plumb. / Cleanverse Build, Track 1 RWA / the hero thesis — now lands as the answer to what was just shown" },
     {
-      "scene": "00-refusal",
-      "shows": "8 decisions on chain"
+      "scene": "01-hero", "shows": "the live ledger on load — 8 decisions read straight off Monad testnet, captioned: why an on-chain refusal record is the audit trail a regulator actually asks for, zoom-punch on a refused row"
+    },
+    { "scene": "02-readme", "shows": "the GitHub README — badges, brief" },
+    {
+      "scene": "03-proof",
+      "shows": "/proof, one continuous scroll captioned end to end — the refusal that survived its own transaction, then CVA (zoom-punch on the minted PVRWB token's totalSupply) and CVI (zoom-punch on Cleanverse's live registry address), explicitly bridged as cause and effect, then the on-chain transaction index"
     },
     {
-      "scene": "01-table",
-      "shows": "317 rows"
+      "scene": "04-register",
+      "shows": "/register — 317 tokens graded, filtered to PVRWB (zoom-punch on its row), the same token just minted in scene 03, graded by the same ruler as everyone else"
     },
-    {
-      "scene": "02-verdict",
-      "shows": "tooltip, sort, filter"
-    },
-    {
-      "scene": "03-token",
-      "shows": "ASSAYUSD"
-    },
-    {
-      "scene": "04-ruler",
-      "shows": "22 of 27 proven"
-    },
-    {
-      "scene": "05-archive",
-      "shows": "the archive"
-    },
-    {
-      "scene": "06-summary",
-      "shows": "figures substituted from the data"
-    }
+    { "scene": "05-outro", "shows": "back to the ledger" },
+    { "scene": "closing-card", "shows": "recap stats (8 tx all 0x1, 317 tokens graded, 1 A-Token minted, 2 chains live) + links" }
   ],
-  "duration_seconds": "94.566667",
+  "duration_seconds": "114.366667",
+  "resolution": "3840x2160",
+  "audio": "none — background music generation was attempted via ElevenLabs and blocked by an invalid API key (401 unauthorized on the configured MCP connection); video ships silent until that's reconfigured and regenerated",
   "output": "C:\\Users\\prate\\cleanverse\\brand\\demo\\plumb-demo.mp4"
 }

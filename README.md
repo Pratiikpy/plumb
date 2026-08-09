@@ -13,7 +13,7 @@ else's actually do — and publishes the answer.
 [![Chains](https://img.shields.io/badge/chains-6%20EVM-4B5563?style=flat-square)](#deployed-chains)
 [![License](https://img.shields.io/badge/license-MIT-4B5563?style=flat-square)](#)
 
-**[Live App](https://plumb.vercel.app)** · **[The Register](https://plumb.vercel.app/register)** · **[Every Flow, Proven](https://plumb.vercel.app/proof)** · **[Proof Deck](https://plumb.vercel.app/proof-deck)** · **[Demo Film](brand/demo/plumb-demo.mp4)**
+**[Live App](https://plumb.vercel.app)** · **[The Register](https://plumb.vercel.app/register)** · **[Every Flow, Proven](https://plumb.vercel.app/proof)** · **[Proof Deck](https://plumb.vercel.app/proof-deck)** · **[Demo Film](https://youtu.be/nHZAm1E1ehc)**
 
 </div>
 
@@ -62,7 +62,7 @@ Plumb answers it three ways, all live and all on chain.
 | **[/register/history](https://plumb.vercel.app/register/history)** | The append-only archive |
 | **[/register/vectors](https://plumb.vercel.app/register/vectors)** | The ruler, graded |
 | **[/register/methodology](https://plumb.vercel.app/register/methodology)** | How every figure is derived |
-| [`brand/demo/plumb-demo.mp4`](brand/demo/plumb-demo.mp4) | Demo film — 95s, every scene asserts against the live site before it records |
+| [Demo film on YouTube](https://youtu.be/nHZAm1E1ehc) (also in-repo: [`brand/demo/plumb-demo.mp4`](brand/demo/plumb-demo.mp4)) | 4K, 114s, opens cold on the refused rows before any branding, then a captioned walkthrough: the live ledger, README, the CVI · CVA proof (with the minted A-Token), the Register grading its own token, scored close |
 | [`brand/plumb-deck.pdf`](brand/plumb-deck.pdf) | Slide deck — 13 slides, figures checked against `register.json` |
 | [`qa/QA-REPORT.md`](qa/QA-REPORT.md) | QA report — findings by severity, and what was not tested |
 

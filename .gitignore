@@ -69,6 +69,17 @@ probe/results/*.bak
 brand/demo/frames/
 brand/demo/raw/
 
+# The 4K recording tool (record-plumb.mjs + lib/) is the source; its raw webm and
+# duplicate mp4 output are regenerable and large. The one committed video lives at
+# brand/demo/plumb-demo.mp4.
+brand/demo4k/output/
+
+# TTF conversions of the brand woff2 fonts, for ffmpeg drawtext (which can't read
+# woff2). Regenerable from ui/fonts/*.woff2 via fonttools — see render-cards.mjs.
+# Binary, and repo_audit.py's control-character scanner doesn't know to skip .ttf,
+# so committing these trips a false-positive "corrupted text" failure.
+brand/demo4k/fonts/
+
 # Gate output, written by run.sh. Generated, never reviewed as source.
 .gate.log
 *.log
