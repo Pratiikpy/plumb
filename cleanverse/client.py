@@ -341,7 +341,14 @@ class Cleanverse:
 
     # -- the endpoints Plumb uses ------------------------------------------
     def query_apass(self, address, chain="monad"):
-        return self.call("query_apass", {"userAddress": address, "chain": chain})
+        """Retrieve A-Pass basic info by address. Per the v5.6 reference §Query
+        A-Pass: field is `address`, not `userAddress` — that key produces a
+        Chinese-language validation error, not a "not found". Path is
+        /api/cooperate/query_apass, not /api/skills/ (the base-path bug this
+        file's docstring already retracted once, apparently not fixed here).
+        Returns (ok, payload, how) to match every other method's call shape."""
+        ok, payload = self.coop("/query_apass", {"address": address, "chain": chain})
+        return ok, payload, f"{self.COOP} [api-id]"
 
     def verify_apass(self, token, sender, receiver, amount="1", chain="monad"):
         return self.call("verify_apass", {
